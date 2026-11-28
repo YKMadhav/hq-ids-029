@@ -1,0 +1,5 @@
+{
+ "cv_auc_fuzzers_vs_normal": 0.9469289587729449,
+ "n_fuzzers": 531,
+ "n_normal": 1577
+}

@@ -18,7 +18,7 @@ print('n fuzzers', len(fz), 'n normal', len(nm))
 # (a)
 sub = pd.concat([fz, nm]); y = (sub.attack_cat == 'Fuzzers').astype(int).values
 p = cross_val_predict(mk(0), sub[num].values, y, cv=StratifiedKFold(5, shuffle=True, random_state=0), method='predict_proba')[:, 1]
-print('(a) Fuzzers vs Normal supervised CV AUC = %.3f' % roc_auc_score(y, p))
+cv_auc = roc_auc_score(y, p); print('(a) Fuzzers vs Normal supervised CV AUC = %.3f' % cv_auc)
 # (b)
 rows = []
 for seed in range(5):
@@ -33,6 +33,7 @@ for seed in range(5):
         rows.append({'seed': seed, 'k_fuzzers': k, 'auc': roc_auc_score(np.r_[np.zeros(len(pb)), np.ones(len(pf))], np.r_[pb, pf]),
                      'recall_at_10pct_fpr': float((pf > thr).mean()), 'recall_at_0.5': float((pf > .5).mean())})
 r = pd.DataFrame(rows).groupby('k_fuzzers').mean().drop(columns='seed').round(3); print('(b)\n', r.to_string()); r.to_csv(os.path.join(REPO, 'results/qadv/fuzzers_learning_curve.csv'))
+import json; json.dump({'cv_auc_fuzzers_vs_normal': cv_auc, 'n_fuzzers': int(len(fz)), 'n_normal': int(len(nm))}, open(os.path.join(REPO, 'results/qadv/fuzzers_diagnostic.json'), 'w'), indent=1)
 # (c) features: Fuzzers vs Normal and vs Exploits, standardised mean difference on raw-scale medians
 sd = raw[num].std().replace(0, 1)
 d1 = ((fz[num].median() - nm[num].median()) / sd).abs().sort_values(ascending=False).head(8)

@@ -1,0 +1,10 @@
+\begin{tabular}{lrrrrr}
+\toprule
+Model & Random split, all fields & Random split, no TTL/window fields & Held-out family recall (mean of 5) & Unseen Fuzzers recall & Unseen Fuzzers, no TTL/window \\
+\midrule
+Random forest & 93.18\,$\pm$\,0.87 & 92.73\,$\pm$\,0.53 & 86.1 & 32.0 & 31.1 \\
+XGBoost & 93.25\,$\pm$\,0.96 & 92.89\,$\pm$\,1.36 & 85.3 & 28.4 & 26.4 \\
+Matched MLP & 92.51\,$\pm$\,0.99 & 91.99\,$\pm$\,0.93 & 85.1 & 41.4 & 30.3 \\
+Hybrid QNN & 92.69\,$\pm$\,0.55 & 92.12\,$\pm$\,0.62 & 85.5 & 36.3 & 36.0 \\
+\bottomrule
+\end{tabular}

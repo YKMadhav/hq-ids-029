@@ -300,6 +300,63 @@ def main() -> None:
     macro("pqcHardPki", fam["anomaly_hybrid_pki"], "{:.2f}"); macro("pqcHardLoss", fam["net_high_loss_pqc"], "{:.2f}")
     macro("pqcEasyShare", int((fam >= 0.99).sum()), "{:d}")
 
+
+    # ------------------------------------------------- grouped / artifact ablation, Fuzzers, drift, QUBO (added 2026-11-28)
+    ga = pd.read_csv(os.path.join(RES, "grouped_artifact_results.csv"))
+    GM = [("RandomForest", "Random forest"), ("XGBoost", "XGBoost"), ("MatchedMLP", "Matched MLP"), ("HybridVQC", "Hybrid QNN")]
+    rnd = ga[ga.protocol == "random"]; hold = ga[ga.protocol == "family_holdout"]
+    rows, drops = [], []
+    for key, lab in GM:
+        rf_, rn_ = rnd[(rnd.model == key) & (rnd.features == "full")], rnd[(rnd.model == key) & (rnd.features == "no_artifacts")]
+        hf_, hn_ = hold[(hold.model == key) & (hold.features == "full")], hold[(hold.model == key) & (hold.features == "no_artifacts")]
+        drops.append(pct(rf_.accuracy.mean() - rn_.accuracy.mean()))
+        fz_f = hf_[hf_.held_out_family == "Fuzzers"].attack_recall.mean(); fz_n = hn_[hn_.held_out_family == "Fuzzers"].attack_recall.mean()
+        rows.append([lab, pm(rf_.accuracy.mean(), rf_.accuracy.std()), pm(rn_.accuracy.mean(), rn_.accuracy.std()),
+                     f"{pct(hf_.attack_recall.mean()):.1f}", f"{pct(fz_f):.1f}", f"{pct(fz_n):.1f}"])
+    write("tab_grouped.tex", booktabs(["Model", "Random split, all fields", "Random split, no TTL/window fields",
+                                       "Held-out family recall (mean of 5)", "Unseen Fuzzers recall", "Unseen Fuzzers, no TTL/window"], rows, "lrrrrr"))
+    macro("artDropMin", min(drops), "{:.1f}"); macro("artDropMax", max(drops), "{:.1f}")
+    macro("grpFamilies", hold.held_out_family.nunique(), "{:d}"); macro("grpSeeds", rnd.seed.nunique(), "{:d}")
+    fzr = hold[(hold.held_out_family == "Fuzzers") & (hold.features == "full")].groupby("model").attack_recall.mean()
+    macro("fzRecLo", pct(fzr.min()), "{:.0f}"); macro("fzRecHi", pct(fzr.max()), "{:.0f}")
+    ofam = hold[(hold.held_out_family != "Fuzzers") & (hold.features == "full")].groupby("model").attack_recall.mean()
+    macro("otherRecLo", pct(ofam.min()), "{:.0f}")
+    fd = json.load(open(os.path.join(RES, "qadv", "fuzzers_diagnostic.json"))); fc = pd.read_csv(os.path.join(RES, "qadv", "fuzzers_learning_curve.csv")).set_index("k_fuzzers")
+    macro("fzCvAuc", fd["cv_auc_fuzzers_vs_normal"], "{:.3f}"); macro("fzUnseenAuc", fc.loc[0, "auc"], "{:.3f}")
+    macro("fzRecHalf", pct(fc.loc[0, "recall_at_0.5"]), "{:.0f}"); macro("fzRecFprTen", pct(fc.loc[0, "recall_at_10pct_fpr"]), "{:.0f}")
+    macro("fzNFuzzers", fd["n_fuzzers"], "{:d}")
+
+    dr = pd.read_csv(os.path.join(RES, "qadv", "item5_cic2017_days.csv")); dom = dr[dr.detector == "benign_shift_domain_AUC"].groupby("day").auc.mean()
+    macro("driftDomLo", dom.min(), "{:.2f}"); macro("driftDomHi", dom.max(), "{:.2f}"); macro("driftSeeds", dr.seed.nunique(), "{:d}")
+    al = dr[(dr.day != "Monday") & (dr.detector != "benign_shift_domain_AUC")].groupby("detector").benign_alarm_rate.mean()
+    macro("driftAlarmLo", pct(al.min()), "{:.0f}"); macro("driftAlarmHi", pct(al.max()), "{:.0f}")
+    qa = dr[dr.detector.str.startswith("OCSVM-Quantum") & (dr.day != "Monday")].auc.mean()
+    ra = dr[dr.detector.str.startswith("OCSVM-RBF") & (dr.day != "Monday")].auc.mean()
+    macro("driftFirstQk", qa, "{:.3f}"); macro("driftFirstRbf", ra, "{:.3f}")
+    th = pd.read_csv(os.path.join(RES, "qadv", "item5_cic2017_thursday.csv")); tt = th[(th.day == "Thursday") & (th.label == "ALL_ATTACKS")].groupby(["family", "config"]).auc.mean()
+    macro("driftThuQk", tt["Quantum"].max(), "{:.3f}"); macro("driftThuRbf", tt["RBF"].max(), "{:.3f}"); macro("driftThuLap", tt["Laplacian"].max(), "{:.3f}")
+    # false-alarm-rate test: paired bootstrap, quantum alarm minus best classical alarm among configs with TPR >= quantum TPR - 0.02
+    at = pd.read_csv(os.path.join(RES, "qadv", "item5_cic2017_alarm_test.csv")); at["cfg"] = at.family + ":" + at.config
+    rng_ = np.random.default_rng(0); lower_days = higher_days = 0
+    for dy in ("Wednesday", "Thursday", "Friday"):
+        g = at[(at.q == 0.95) & (at.day == dy)]; P = g.pivot_table(index="seed", columns="cfg", values=["alarm", "tpr"]); cis = []
+        for qc in [c for c in g.cfg.unique() if c.startswith("Quantum")]:
+            cls = [c for c in g.cfg.unique() if not c.startswith("Quantum") and P["tpr"][c].mean() >= P["tpr"][qc].mean() - 0.02]
+            if not cls: continue
+            bc = min(cls, key=lambda c: P["alarm"][c].mean()); d_ = (P["alarm"][qc] - P["alarm"][bc]).values
+            bs = [rng_.choice(d_, len(d_)).mean() for _ in range(2000)]; cis.append(tuple(np.percentile(bs, [2.5, 97.5])))
+        lower_days += int(any(hi < 0 for lo, hi in cis)); higher_days += int(bool(cis) and all(lo > 0 for lo, hi in cis))
+    macro("alarmLowerDays", lower_days, "{:d}"); macro("alarmHigherDays", higher_days, "{:d}"); macro("alarmSeeds", at.seed.nunique(), "{:d}")
+
+    qb = pd.read_csv(os.path.join(RES, "qadv", "qubo_featsel_results.csv")); nmax = qb.n.max(); qn = qb[qb.n == nmax]
+    macro("quboNmax", nmax, "{:d}"); macro("quboInst", qn.instance.nunique(), "{:d}")
+    macro("quboOptQaoa", int(qn[qn.method == "QAOA_p3"].found_opt.sum()), "{:d}"); macro("quboOptSa", int(qn[qn.method == "SA"].found_opt.sum()), "{:d}")
+    wide = qn.pivot(index="instance", columns="method", values="approx_ratio")
+    macro("quboWins", int((wide["QAOA_p2"] > wide["SA"]).sum()), "{:d}"); macro("quboGap", (wide["SA"] - wide["QAOA_p2"]).mean(), "{:.3f}")
+    macro("quboAccSpread", pct(qn.groupby("method").downstream_acc.mean().max() - qn.groupby("method").downstream_acc.mean().min()), "{:.1f}")
+    am = json.load(open(os.path.join(REPO, "data", "aligned_data_manifest.json")))["cic_verification"]
+    macro("alignRows", am["rows"], "{:d}"); macro("alignAmbig", am["label_ambiguous_in_raw"], "{:d}")
+
     body = "% AUTO-GENERATED by scripts/generate_paper_numbers.py -- do not edit.\n" + "".join(
         f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in sorted(MACROS.items()))
     write("generated_numbers.tex", body)
