@@ -172,3 +172,15 @@ shared by all kernels; test Tue-Fri (3,000 benign + <=1,500 attacks per day). On
   measured only on the original grid, depends on bandwidth choice (a calibration effect), and was not re-tested against the extended classical grid. Unconfirmed.
 - Takeaway: the dominant effect is benign drift plus kernel-width sensitivity to the attack type (best gamma/bandwidth differs by day for every family).
   Result: no robust quantum advantage under temporal drift; the quantum kernel is competitive, not better.
+
+## False-alarm-rate test under drift (pre-registered in the script docstring; `qadv/item5_cic2017_alarm_test.py`, 10 seeds)
+Question: does the quantum kernel's lower benign alarm rate at a Monday-fixed threshold survive an EXTENDED classical grid and an equal-detection
+comparison? Configs: quantum bw {.5,1,2}; RBF gamma {.1-30}; Laplacian {.1-10}; kNN k {5-50}; IsolationForest; Mahalanobis (8-d). Thresholds at the
+.90/.95/.99 quantile of held-out Monday benign scores; per-day benign alarm rate and attack TPR. Criterion: a quantum config with a lower alarm rate than
+every classical config whose TPR is within 0.02 of it, on >=2 of Wed/Thu/Fri, paired bootstrap CI excluding 0.
+- Result: criterion NOT met. Relative to equal-or-better-detection classical configs the quantum kernel has HIGHER alarm rates on Wednesday (+0.004 to +0.016)
+  and Thursday (+0.02 to +0.115, CIs exclude 0) and lower only on Friday (-0.01 to -0.07 vs kNN), i.e. 1 of 3 days.
+- Mean over Wed-Fri at q=.95 (alarm / TPR): quantum bw=1 0.102/0.365, bw=2 0.101/0.436; kNN k=30 0.099/0.403; Laplacian gamma=.3 0.097/0.481;
+  RBF gamma=1 0.117/0.676. Quantum configs are on or inside the classical Pareto front: the earlier lower alarm rate came from the quantum kernel being a
+  more conservative detector (lower TPR), not a better-calibrated one. Lead refuted.
+- Caveats: one dataset sample (private, 284k flows), 8-d PCA input, nu=0.05, bandwidths limited to {.5,1,2}; Thursday TPRs are low for every detector.
