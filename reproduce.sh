@@ -196,31 +196,18 @@ fi
 fi
 
 # ---------------------------------------------------------------------------
-# 6. Compile LaTeX manuscript
+# 6. Regenerate manuscript numbers and compile the LaTeX manuscript (paper/paper.tex)
 # ---------------------------------------------------------------------------
-# The manuscript is historical (see SCIENTIFIC_STATUS.md); compiling it is optional and must
-# never turn a finished experimental run into a failed one.
-if command -v pdflatex &>/dev/null && command -v kpsewhich &>/dev/null && [ -n "$(kpsewhich IEEEtran.cls 2>/dev/null)" ]; then
-    echo ""
-    echo "[Final] Compiling IEEE manuscript (paper_draft.tex) ..."
-    pdflatex -interaction=nonstopmode paper_draft.tex > /dev/null
-    pdflatex -interaction=nonstopmode paper_draft.tex 2>&1 | grep -E "Output written|Warning|Error"
-
-    PAGES=$("$PYTHON" -c "
-import re
-with open('paper_draft.log') as f:
-    text = f.read()
-m = re.findall(r'Output written on paper_draft\.pdf \((\d+) pages', text)
-print(m[-1] if m else 'Unknown')
-")
-    echo "Manuscript pages: ${PAGES}"
-    if [ "${PAGES}" -le 6 ]; then
-        echo "PASS: manuscript <= 6 pages."
-    else
-        echo "WARN: manuscript exceeds 6 pages (${PAGES} pages)."
-    fi
+# Optional: must never turn a finished experimental run into a failed one. Uses IEEEtran.cls when installed,
+# otherwise the article fallback built into paper.tex. The superseded drafts live in archive/stale_manuscripts/.
+echo ""
+echo "[Final] Regenerating manuscript numbers ..."
+"$PYTHON" scripts/generate_paper_numbers.py || echo "WARN: number generation failed (optional step)."
+if command -v pdflatex &>/dev/null; then
+    echo "[Final] Compiling paper/paper.tex ..."
+    ( cd paper && pdflatex -interaction=nonstopmode paper.tex > /dev/null && pdflatex -interaction=nonstopmode paper.tex 2>&1 | grep -E "Output written|Error" ) || echo "WARN: LaTeX compilation failed (optional step)."
 else
-    echo "[Final] pdflatex or IEEEtran.cls not available; skipping optional PDF compilation."
+    echo "[Final] pdflatex not available; skipping optional PDF compilation."
 fi
 
 echo ""

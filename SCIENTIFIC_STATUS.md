@@ -131,3 +131,8 @@ All fields of `data/*_aligned_5k.csv` are now reproducible from raw sources
 still differ between Argus and CICFlowMeter (`rate`, `swin/dwin`, `sinpkt/dinpkt`), so
 `field_semantics_verified` stays `false` and the cross-dataset results remain exploratory.
 See `data/ALIGNED_DATA_PROVENANCE.md`.
+
+## Housekeeping (2026-11-28)
+Superseded manuscripts (`paper_draft.*`, `PAPER_MANUSCRIPT_IEEE.md`) and their 10-failing-test file moved to
+`archive/stale_manuscripts/`. The live paper is `paper/paper.tex` (now with a related-work section; see `paper/BUILD.md`).
+`reproduce.sh` now regenerates paper numbers and compiles `paper/paper.tex`.
