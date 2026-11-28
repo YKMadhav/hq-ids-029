@@ -1,6 +1,7 @@
 % Manuscript for HQ-IDS-029. EVERY result number comes from paper/generated_numbers.tex or paper/tab_*.tex,
 % which scripts/generate_paper_numbers.py writes from results/. tests/test_paper_numbers.py rejects typed results.
-\IfFileExists{IEEEtran.cls}{\documentclass[conference]{IEEEtran}}{\documentclass[10pt,twocolumn]{article}\usepackage[margin=0.8in]{geometry}}
+\newif\ifieee
+\IfFileExists{IEEEtran.cls}{\ieeetrue\documentclass[conference]{IEEEtran}}{\ieeefalse\documentclass[10pt,twocolumn]{article}\usepackage[margin=0.8in]{geometry}}
 \usepackage{booktabs}
 \usepackage{amsmath}
 \usepackage{graphicx}
@@ -10,7 +11,11 @@
 \newcommand{\fit}[1]{\resizebox{\ifdim\width>\columnwidth\columnwidth\else\width\fi}{!}{#1}}
 
 \title{Does a Variational Quantum Layer Help Network Intrusion Detection? A Leakage-Audited, Controlled Negative Result on UNSW-NB15}
+\ifieee
+\author{\IEEEauthorblockN{[Author names to be added]}\IEEEauthorblockA{[Affiliation and e-mail to be added]}}
+\else
 \author{[Author names to be added]}
+\fi
 \date{}
 
 \begin{document}
@@ -24,6 +29,13 @@ Hybrid quantum--classical classifiers are frequently reported to match or beat c
 Quantum machine learning (QML) for intrusion detection is attractive because flows are low-dimensional once compressed and circuits are small enough to simulate~\cite{schuld2020circuit,cerezo2021variational}. Published comparisons are fragile for reasons that are not specific to quantum computing: single splits, tuned quantum models against untuned baselines, no trivial baselines, and datasets with well-known artifacts~\cite{arp2022dos,engelen2021troubleshooting,bowles2024better}. This paper asks one narrow question under a protocol designed to remove those weaknesses: \emph{does a trained variational circuit improve a classical network that is otherwise identical?}
 
 Contributions: (i) a leakage audit of UNSW-NB15~\cite{moustafa2015unsw} showing duplicate-induced contamination in both a 5{,}000-flow sample and the official split; (ii) a controlled ablation (trained / bypassed / frozen circuit) with matched classical backbone and paired bootstrap; (iii) trivial and ceiling baselines (majority class, one-split stump, exact-match lookup) that bound what any model can show; (iv) a fully scripted pipeline in which every reported number is machine-generated and two independent end-to-end runs are bit-identical.
+
+\section{Related Work}
+\textbf{Quantum machine learning for intrusion detection.} Variational and kernel-based quantum classifiers have been proposed for network intrusion detection, for example a dedicated quantum-ML intrusion detection system~\cite{abreu2024qmlids}, and for cyberattack analysis with quantum embeddings on UNSW-NB15, where one recent study works with a 200-flow subset and reports gains that do not carry over to the full data~\cite{sciammarelli2026quantum}. We do not re-evaluate those systems; we ask the controlled question of whether a trained circuit helps once leakage is removed and matched classical controls are tuned.
+
+\textbf{Why a quantum model may add nothing.} Supervised quantum models are kernel methods~\cite{schuld2021kernel}, with quantum feature maps defining the kernel~\cite{havlicek2019supervised,schuld2019feature}; classical random Fourier features~\cite{rahimi2007random} can approximate shallow variational models~\cite{landman2022classically}, and trainability can be limited by barren plateaus~\cite{mcclean2018barren}. These results motivate our use of classical kernel, nearest-neighbour and bypass controls with equally wide hyperparameter grids.
+
+\textbf{Methodological precedent.} Our protocol follows recommendations on benchmarking quantum models and avoiding evaluation pitfalls in security~\cite{bowles2024better,arp2022dos}, and the known problems of intrusion datasets~\cite{engelen2021troubleshooting}. One-class detectors use the support-estimation SVM~\cite{scholkopf2001estimating} and isolation forests~\cite{liu2008isolation}; the second evaluation dataset is CIC-IDS2017~\cite{sharafaldin2018toward}. The optimization experiment uses the Ising/QUBO encoding of combinatorial problems~\cite{lucas2014ising}, the quantum approximate optimization algorithm~\cite{farhi2014qaoa} and a relevance-minus-redundancy feature-selection objective~\cite{peng2005mrmr}.
 
 \section{Data and Protocol}
 \textbf{Dataset.} UNSW-NB15 official training (\offTrainRows{} flows, \offTrainAttackPct\% attack) and testing (\offTestRows{} flows, \offTestAttackPct\% attack after filtering) partitions~\cite{moustafa2015unsw}. Identifiers, labels, \texttt{attack\_cat} and the categorical fields \texttt{proto}, \texttt{service}, \texttt{state} are removed before tensor creation, leaving 39 numeric features. A smaller 5{,}000-flow sample is used for secondary experiments.
@@ -132,5 +144,19 @@ After removing duplicate-induced leakage and adding trivial baselines, a trained
 \bibitem{engelen2021troubleshooting} G.~Engelen, V.~Rimmer, and W.~Joosen, ``Troubleshooting an intrusion detection dataset: the CICIDS2017 case study,'' in \emph{Proc.\ Workshop on Traffic Measurements for Cybersecurity (WTMC)}, 2021.
 \bibitem{bowles2024better} J.~Bowles, S.~Ahmed, and M.~Schuld, ``Better than classical? The subtle art of benchmarking quantum machine learning models,'' arXiv:2403.07059, 2024.
 \bibitem{chen2016xgboost} T.~Chen and C.~Guestrin, ``XGBoost: a scalable tree boosting system,'' in \emph{Proc.\ KDD}, 2016.
+\bibitem{abreu2024qmlids} D.~Abreu, C.~E.~Rothenberg, and A.~Abelem, ``QML-IDS: Quantum machine learning intrusion detection system,'' arXiv:2410.16308, 2024.
+\bibitem{sciammarelli2026quantum} J.~A.~Sciammarelli and W.~Ahmed, ``Quantum AI for cybersecurity: a hybrid quantum-classical models for attack path analysis,'' arXiv:2601.02237, 2026.
+\bibitem{schuld2021kernel} M.~Schuld, ``Supervised quantum machine learning models are kernel methods,'' arXiv:2101.11020, 2021.
+\bibitem{havlicek2019supervised} V.~Havl\'{i}\v{c}ek \emph{et al.}, ``Supervised learning with quantum-enhanced feature spaces,'' \emph{Nature}, vol.~567, pp.~209--212, 2019.
+\bibitem{schuld2019feature} M.~Schuld and N.~Killoran, ``Quantum machine learning in feature Hilbert spaces,'' \emph{Phys.\ Rev.\ Lett.}, vol.~122, 040504, 2019.
+\bibitem{rahimi2007random} A.~Rahimi and B.~Recht, ``Random features for large-scale kernel machines,'' in \emph{Proc.\ NIPS}, 2007.
+\bibitem{landman2022classically} J.~Landman, S.~Thabet, C.~Dalyac, H.~Mhiri, and E.~Kashefi, ``Classically approximating variational quantum machine learning with random Fourier features,'' arXiv:2210.13200, 2022.
+\bibitem{mcclean2018barren} J.~R.~McClean, S.~Boixo, V.~N.~Smelyanskiy, R.~Babbush, and H.~Neven, ``Barren plateaus in quantum neural network training landscapes,'' \emph{Nat.\ Commun.}, vol.~9, 4812, 2018.
+\bibitem{scholkopf2001estimating} B.~Sch\"{o}lkopf, J.~C.~Platt, J.~Shawe-Taylor, A.~J.~Smola, and R.~C.~Williamson, ``Estimating the support of a high-dimensional distribution,'' \emph{Neural Comput.}, vol.~13, no.~7, pp.~1443--1471, 2001.
+\bibitem{liu2008isolation} F.~T.~Liu, K.~M.~Ting, and Z.-H.~Zhou, ``Isolation forest,'' in \emph{Proc.\ IEEE ICDM}, 2008.
+\bibitem{sharafaldin2018toward} I.~Sharafaldin, A.~H.~Lashkari, and A.~A.~Ghorbani, ``Toward generating a new intrusion detection dataset and intrusion traffic characterization,'' in \emph{Proc.\ ICISSP}, 2018.
+\bibitem{lucas2014ising} A.~Lucas, ``Ising formulations of many NP problems,'' \emph{Front.\ Phys.}, vol.~2, art.~5, 2014.
+\bibitem{farhi2014qaoa} E.~Farhi, J.~Goldstone, and S.~Gutmann, ``A quantum approximate optimization algorithm,'' arXiv:1411.4028, 2014.
+\bibitem{peng2005mrmr} H.~Peng, F.~Long, and C.~Ding, ``Feature selection based on mutual information: criteria of max-dependency, max-relevance, and min-redundancy,'' \emph{IEEE Trans.\ Pattern Anal.\ Mach.\ Intell.}, vol.~27, no.~8, pp.~1226--1238, 2005.
 \end{thebibliography}
 \end{document}
