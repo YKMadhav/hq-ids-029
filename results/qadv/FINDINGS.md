@@ -153,3 +153,22 @@ exact simulation cannot reach, and a hardware or tensor-network-QAOA run.
 - Temporal split: NOT done. The only CIC-IDS2017 file available (56,661 flows) has no timestamp or day column and the sandbox
   cannot download the original (network blocked). Faking day labels from attack families would confound attack type with day.
   Needs CIC-IDS2017 `MachineLearningCVE` day files (Mon-Fri CSVs) or `TrafficLabelling` CSVs with Timestamp, uploaded by the owner.
+
+## Day-wise temporal drift on CIC-IDS2017 (Monday-trained, benign-only; `qadv/item5_cic2017_days.py`, `item5_cic2017_grid.py`, `item5_cic2017_thursday.py`)
+Data: owner-made private sample (`scripts/make_cic2017_sample.py` on TrafficLabelling; 284,616 flows, NOT committed - licence). Day = file name.
+Within-day Timestamps are NOT used: this release has a 12h clock without AM/PM and day-first/month-first parsing is inconsistent (Tuesday parses as
+April), so only a day-level split is reliable; intra-day ordering is not. Monday is benign-only. Train 2,000 Monday benign flows, 8-d PCA input
+shared by all kernels; test Tue-Fri (3,000 benign + <=1,500 attacks per day). One-class detectors, nu=0.05.
+- Benign drift is real and detector-independent: a domain classifier separates Monday benign from Tue/Wed/Thu/Fri benign at AUC 0.685/0.596/0.648/0.642,
+  and benign false-alarm rate at a threshold fixed on held-out Monday benign (5% by construction) rises to ~7-16% on later days for every detector.
+- First pass, one fixed setting each (10 seeds): quantum kernel (bw 0.5) had the best mean AUC over Tue-Fri (0.852 vs RBF 0.837, kNN 0.808, IForest 0.818).
+- Fair grid (6 seeds, selection on TUESDAY, scored on Wed-Fri; `item5_cic2017_grid.csv`): mixed. Quantum minus best classical AUC: Wed -0.052 [-0.096,-0.022],
+  Thu +0.059 [+0.031,+0.087], Fri +0.009 [-0.026,+0.038]; FPR@95%TPR worse for quantum on Wed (+0.207) and Fri (+0.109), better on Thu (-0.099).
+- Thursday edge did NOT survive extending the classical grid past its edge (`item5_cic2017_thursday.csv`): best-of-grid Thursday AUC RBF gamma=0.1 = 0.932,
+  Laplacian gamma=0.1 = 0.912, quantum bw=2 = 0.910. The earlier "quantum wins Thursday" was an artefact of an RBF/Laplacian grid whose lower edge was gamma=1.
+  The same grid-edge artefact seen earlier on UNSW. Per attack label (Thursday: Brute Force/XSS/SQLi/Infiltration; Wednesday: four DoS types) the best classical
+  kernel is >= the best quantum kernel on 7 of 9 labels; the exceptions are SQL injection (n=21) and Wed GoldenEye, both tiny/noisy. Wednesday DoS: Laplacian/RBF 0.94 vs quantum 0.90.
+- The one persistent quantum-side difference: lower benign false-alarm rate at the Monday threshold (0.5-5.5 pts, significant Wed and Fri, 6 seeds). It was
+  measured only on the original grid, depends on bandwidth choice (a calibration effect), and was not re-tested against the extended classical grid. Unconfirmed.
+- Takeaway: the dominant effect is benign drift plus kernel-width sensitivity to the attack type (best gamma/bandwidth differs by day for every family).
+  Result: no robust quantum advantage under temporal drift; the quantum kernel is competitive, not better.
