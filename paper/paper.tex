@@ -90,10 +90,8 @@ Anomaly detectors trained on benign flows only separate unseen families poorly (
 \fit{\input{tab_zeroday}}\end{table}
 
 \subsection{Multiclass (exploratory)}
-On the 5{,}000-flow sample, tree ensembles lead all neural and quantum models in macro-F1 (Table~\ref{tab:mc}); rare classes (Worms, about five flows) are unestimable, so we regard this as exploratory.
+On the 5{,}000-flow sample, tree ensembles lead all neural and quantum models in macro-F1 (full table in \texttt{results/}; \texttt{paper/tab\_multiclass.tex}); rare classes (Worms, about five flows) are unestimable, so we regard this as exploratory.
 
-\begin{table}[t]\centering\caption{Multiclass, 5{,}000-flow sample, five seeds.}\label{tab:mc}\small
-\fit{\input{tab_multiclass}}\end{table}
 
 \section{Searching for a Quantum Advantage: Controlled Negative Results}
 Because the trained circuit gave no benefit, we asked whether any quantum model could, using exact simulation of four to twelve qubits and three pre-planned tests. All grids below were chosen with knowledge of the evaluation families and are therefore optimistic for quantum and classical detectors alike.
