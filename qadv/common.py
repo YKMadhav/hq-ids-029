@@ -1,12 +1,12 @@
 import sys, numpy as np, pandas as pd
-sys.path.insert(0, '/home/claude/hq-ids-029')
+import os; REPO=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, REPO)
 from src.determinism import seed_everything  # noqa
 from sklearn.preprocessing import MinMaxScaler
 
 DROP = {'id', 'label', 'attack_cat'}
 
 def load_unsw(path='data/UNSW_NB15_training-set.csv', dedup=True):
-    d = pd.read_csv('/home/claude/hq-ids-029/' + path)
+    d = pd.read_csv(REPO + '/' + path)
     if dedup:
         cols = [c for c in d.columns if c not in ('id',)]
         d = d.drop_duplicates(subset=cols).reset_index(drop=True)
@@ -22,7 +22,7 @@ def fpr_at_tpr(y, score, tpr=0.95):
 
 
 def load_cic(path='data/cicids2017_raw.csv'):
-    d = pd.read_csv('/home/claude/hq-ids-029/' + path, low_memory=False)
+    d = pd.read_csv(REPO + '/' + path, low_memory=False)
     d = d.replace([np.inf, -np.inf], np.nan).dropna().drop_duplicates().reset_index(drop=True)
     num = [c for c in d.select_dtypes('number').columns if c != 'Label']
     X = np.log1p(d[num].clip(lower=0).to_numpy(dtype=float))
@@ -33,7 +33,7 @@ def load_cic(path='data/cicids2017_raw.csv'):
 def load_pqc(dir_='data/pqc_oav'):
     """CIC-PQC_OAV v1 handshake features. 'family' = testbed scenario; normal scenarios -> 'Normal'.
     Exact duplicate feature vectors removed."""
-    base = '/home/claude/hq-ids-029/' + dir_
+    base = REPO + '/' + dir_
     f = pd.read_csv(base + '/ml_features_and_labels.csv'); m = pd.read_csv(base + '/scenario_manifest.csv')
     m['ID'] = m['ID'].str.replace('.pcap', '', regex=False)
     d = f.merge(m[['ID', 'scenario_id', 'anomaly_label']], on='ID', how='left')
