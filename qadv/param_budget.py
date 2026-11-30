@@ -6,7 +6,8 @@ from sklearn.decomposition import PCA
 from sklearn.metrics import roc_auc_score, accuracy_score
 torch.set_num_threads(1)
 NQ, SEEDS, NTR, NVA = 4, range(10), 6000, 1500
-LAYERS = [1, 2, 4, 8, 16, 24]          # VQC params = 8L + 5
+import os
+LAYERS = [int(x) for x in os.environ.get('LAYERS', '1,2,4,8,16,24').split(',')]          # VQC params = 8L + 5
 
 class VQC(nn.Module):
     def __init__(s, L):
@@ -78,12 +79,14 @@ def prep(Xa, ya, Xt, seed):
 def main(seeds, epochs, out):
     Xa, ya, _, num = load_unsw('data/UNSW_NB15_training-set.csv')
     Xt_, yt, _, num_t = load_unsw('data/UNSW_NB15_testing-set.csv')
-    assert num == num_t; rows = []
+    assert num == num_t; rows = pd.read_csv(out).to_dict('records') if os.path.exists(out) else []
+    done = {(r['seed'], r['budget'], r['model']) for r in rows}
     for seed in seeds:
         seed_everything(seed); Xtr, ytr, Xva, yva, Xte = prep(Xa, ya, Xt_, seed)
         for L in LAYERS:
             P = 8 * L + 5
             for name in ['VQC', 'RFF', 'TrainFourier', 'MLP']:
+                if (seed, P, name) in done: continue
                 best = None
                 for lr in (0.02, 0.1):
                     torch.manual_seed(seed); m = make_models(P, L)[name]; t0 = time.time()

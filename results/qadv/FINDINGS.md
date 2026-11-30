@@ -184,3 +184,17 @@ every classical config whose TPR is within 0.02 of it, on >=2 of Wed/Thu/Fri, pa
   RBF gamma=1 0.117/0.676. Quantum configs are on or inside the classical Pareto front: the earlier lower alarm rate came from the quantum kernel being a
   more conservative detector (lower TPR), not a better-calibrated one. Lead refuted.
 - Caveats: one dataset sample (private, 284k flows), 8-d PCA input, nu=0.05, bandwidths limited to {.5,1,2}; Thursday TPRs are low for every detector.
+
+## Parameter-budget comparison (accuracy per trainable parameter) — pre-registered, qadv/PARAM_BUDGET_PREREGISTRATION.md
+Official UNSW-NB15 train -> test, de-duplicated; 6,000 train flows/seed, 10 seeds, budgets 13/21/37/69/133/197 parameters; 4-qubit data re-uploading VQC vs RFF (trained readout only), trainable Fourier net, tanh MLP. Run as pre-registered.
+- Pre-registered criterion (VQC beats best classical at >= 3 of 6 budgets, paired 95% CI > 0): **NOT met**. VQC beats the best classical model at 2 of 6 budgets (37 params: +0.021 AUC; 69 params: +0.008) and LOSES significantly at 133 (-0.007) and 197 (-0.016) parameters.
+- **Post hoc control (labelled as such):** widening the classical grid (frequency scale {0.25..4}, lr {0.005..0.3}, validation-selected) erases both wins: VQC minus best classical = +0.011 (CI -0.001..+0.023) at 37 and +0.001 (-0.005..+0.007) at 69; 0 of 6 budgets with CI > 0, and the VQC is significantly worse at 13, 21, 133 and 197. Same pattern as the earlier UNSW and CIC grid-edge lessons: an apparent quantum win at a small budget disappears once the classical baseline is tuned as hard.
+- Latency (CPU, per sample, one thread): classical 0.1-0.4 us vs simulated VQC 3.6-65 us (20-200x slower; a simulator cost, not a hardware claim).
+- Caveats: the VQC grid (lr only, 40 epochs) was not widened symmetrically, so any residual VQC advantage would be if anything understated; only one circuit family tested; accuracy ceiling ~0.92 AUC for every model, set by the features.
+
+## QKD link telemetry (simulated) — pre-registered, qadv/QKD_PREREGISTRATION.md
+Decoy-state BB84 window statistics with real binomial shot noise, four attack types (intercept-resend, graded blinding, PNS, time-shift), 8 features, 10 seeds. Data are classical aggregates; this is NOT raw quantum-state data and the simulator is my design (a circularity risk in both directions).
+- T1 in-distribution: all models 0.98-0.99 AUC except logistic regression (0.88). Best quantum (quantum-kernel SVM 0.9893) is **slightly below** tuned RBF-SVM (0.9903), CI of the paired difference -0.0015..-0.0005.
+- T2 leave-one-attack-out zero-day: quantum-kernel SVM 0.886 vs RBF-SVM 0.868, difference +0.0175 with CI -0.022..+0.057 (n=10): **not significant**. Criterion (both tasks, CI > 0) not met.
+- Per held-out attack (AUC, quantum-kernel / RBF / RF / VQC): blinding 0.983/0.990/0.759/0.917; intercept 0.998/1.000/0.994/0.926; PNS 0.683/0.657/0.792/0.568; time-shift 0.879/0.827/0.781/0.925. The only held-out attack where a quantum model is clearly ahead of the tuned RBF-SVM is time-shift (VQC +0.10, kernel +0.05); on PNS the random forest wins, on blinding and intercept the RBF-SVM does. Linear models score below chance on unseen attacks (overall 0.43). T2 is high variance; no claim beyond "no demonstrated advantage".
+- Whether raw quantum states (tomography-level data) behave differently remains untested.
