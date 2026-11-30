@@ -97,3 +97,13 @@ update SCIENTIFIC_STATUS.md; push to a new `claude/...` branch and open a PR.
 - Delete stale branch `claude/audit-followup-2026-11-27` (session cannot).
 - Whether to regenerate manuscripts and fix README on the forensic branch, and whether to keep the cross-dataset section.
 - Confirm/edit the testbed-artifact feature list.
+
+---
+## Update 2026-11-30: four further directions executed (all negative; pre-registered where stated)
+Branch `claude/forensic-additions` (PR #1). Details and numbers: `results/qadv/FINDINGS.md`; paper paragraph "Accuracy per parameter, quantum-link telemetry, and a supervised temporal split".
+1. **Accuracy per parameter** (`qadv/PARAM_BUDGET_PREREGISTRATION.md`, `param_budget.py`, `analyze_param_budget.py`): VQC beat the best classical model at 2/6 budgets (37, 69 params) but lost at 133 and 197; the pre-registered criterion (>= 3/6) failed. POST HOC (`param_budget_tuned.py`): a wider classical grid removed both wins (0/6). Do not cite the 2/6 without that control.
+2. **QKD telemetry simulation** (`qadv/QKD_PREREGISTRATION.md`, `qkd_sim.py`, `qkd_eval.py`, `analyze_qkd.py`): classical aggregates only, not quantum states; quantum slightly below tuned RBF in-distribution, tied on zero-day. Raw quantum-state (tomography-level) data remains UNTESTED and is the only route left with a theoretical case for advantage; it needs a physics-grounded simulator written to a pre-registered spec (beware circularity).
+3. **Supervised temporal split on CIC-IDS2017** (`qadv/item6_cic2017_supervised_temporal.py`, `analyze_item6.py`; private data at /home/claude/private, not in repo): quantum-kernel SVM tied with tuned RBF on all 3 days; logistic regression best on Thursday (0.95) and below chance on Wednesday. CSE-CIC-IDS2018 NOT run (no data; `scripts/make_cic2018_sample.py` exists for the user).
+4. **Phase 4 checkpoints regenerated** (`scripts/save_phase4_checkpoints.py` took < 40 min on 2 cores, not the feared hours): scaled inference reproduces the committed numbers (0.7858 vs 0.7857); all models sit on the exact-lookup ceiling (99.8% of test vectors seen in training). `.pt` files are git-ignored.
+Housekeeping done: README overclaims removed; paper is 6 pages in the fallback article layout (real IEEEtran still untested); `qadv/common.py` no longer hard-codes /home/claude/hq-ids-029 (data must be copied into `data/`, git-ignored).
+Still open: DOI check of 11 from-memory references; real IEEEtran build; author names; user must delete branch `claude/audit-followup-2026-11-27` (proxy blocks it); optional CSE-CIC-IDS2018; the quantum-state-data route above.

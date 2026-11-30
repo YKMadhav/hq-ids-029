@@ -136,3 +136,6 @@ See `data/ALIGNED_DATA_PROVENANCE.md`.
 Superseded manuscripts (`paper_draft.*`, `PAPER_MANUSCRIPT_IEEE.md`) and their 10-failing-test file moved to
 `archive/stale_manuscripts/`. The live paper is `paper/paper.tex` (now with a related-work section; see `paper/BUILD.md`).
 `reproduce.sh` now regenerates paper numbers and compiles `paper/paper.tex`.
+
+## 2026-11-30 addendum
+Four more tests of "does the quantum layer help" were run (accuracy per parameter, simulated QKD telemetry, supervised temporal split on CIC-IDS2017, Phase 4 checkpoint regeneration). None met its pre-registered success criterion; the one apparent win (VQC at 37-69 parameters) disappeared when the classical grid was widened (post hoc). See `results/qadv/FINDINGS.md`.
