@@ -204,3 +204,15 @@ Train on benign+attack flows from all EARLIER days only, test on Wed/Thu/Fri; 10
 - Mean AUC (Wed / Thu / Fri): quantum-kernel SVM 0.785 / 0.724 / 0.874; tuned RBF-SVM 0.787 / 0.699 / 0.868; random forest 0.663 / 0.681 / 0.766; logistic regression 0.451 / 0.950 / 0.581.
 - Quantum minus RBF paired differences: -0.002 (CI -0.096..+0.092), +0.025 (-0.114..+0.164), +0.006 (-0.018..+0.029): **statistically tied on every day**. Quantum beats the random forest on Wed and Fri (CI > 0) but not on Thu. Pre-registered criterion (quantum above BOTH RBF and RF on >= 2 of 3 days with CI > 0) **not met**.
 - Logistic regression scores 0.950 on Thursday (better than every kernel model) and 0.451 on Wednesday (below chance): under temporal shift with unseen attack families the best model changes by day, so no single detector, quantum or classical, is robust. Fixed-recall FPR@95%TPR tells the same story.
+
+## Quantum-state input: exact copy-complexity bounds — pre-registered, qadv/qstate/PREREGISTRATION.md
+Task: decide clean vs attacked link from N copies of the received qubit (prior in the pre-registration). H(N) = Helstrom error (best over ALL quantum measurements, collective included); C(N) = best Bayes error over non-adaptive single-copy projective strategies (8 in-plane axes, any allocation). Quadrature is exact to ~1e-7 (doubling the grid changes nothing).
+| N | H(N) | C(N) | gap C-H | best trained VQC (L<=4) |
+|---|---|---|---|---|
+| 2 | 0.4273 | 0.4275 | 0.0001 | 0.4339 |
+| 3 | 0.4002 | 0.4008 | 0.0006 | 0.4125 |
+| 4 | 0.3780 | 0.3792 | 0.0013 | 0.4044 |
+- Pre-registered bar (gap >= 0.005 at >= 2 of N=2,3,4, AND a shallow circuit below C(N)): **not met**, on both counts. The best classical strategy is simply "measure every copy in X" at every N tested. The trained shallow circuits (L<=4) are WORSE than that classical bound by 0.006-0.026.
+- POST HOC scaling (`qadv/qstate/scaling.py`, classical search limited to <=2 axes for N>4): the gap grows roughly linearly: 0.0022 (N=5), 0.0032 (6), 0.0044 (7), 0.0055 (8). So collective measurements give a real but small information-theoretic edge that needs about 8 copies (an 8-qubit circuit realising the Helstrom measurement, far deeper than the shallow circuits tried) to reach 0.005 absolute (about 1.7% relative). Adaptive single-copy strategies were not evaluated and could shrink it.
+- Hardware: not warranted by the pre-registered gate. A demonstration pipeline (`hw_run.py`, HARDWARE_GUIDE.md) exists; local simulation: ideal VQC 0.426 vs classical 0.421; noisy fake backend N=2: 0.434 vs 0.429, N=3: 0.413 vs 0.400 (classical not worse). CI about +/-0.012 at the default size.
+- Caveat: the priors are my design (circularity); a different prior could change the gap, and a sensitivity sweep was not run.
