@@ -18,10 +18,14 @@ from qiskit.circuit import ParameterVector
 D_MAX, P_MAX, F_LO, F_HI = 0.30, 0.15, 0.05, 0.30          # same priors as PREREGISTRATION.md
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-def sample_bloch(rng, cls, n):
+DEFAULT_PRIOR = dict(attack='dephase', dmax=D_MAX, pmax=P_MAX, flo=F_LO, fhi=F_HI)
+
+def sample_bloch(rng, cls, n, prior=DEFAULT_PRIOR):
     """Bloch (x, z) of the received qubit for n independent link instances of class cls (0 clean, 1 attacked)."""
-    d, p = rng.uniform(0, D_MAX, n), rng.uniform(0, P_MAX, n)
-    f = rng.uniform(F_LO, F_HI, n) if cls == 1 else np.zeros(n)
+    d, p = rng.uniform(0, prior['dmax'], n), rng.uniform(0, prior['pmax'], n)
+    f = rng.uniform(prior['flo'], prior['fhi'], n)
+    if cls == 0: return np.stack([(1 - p) * np.cos(d), (1 - p) * np.sin(d)], 1)
+    if prior['attack'] == 'rotate': return np.stack([(1 - p) * np.cos(d + f), (1 - p) * np.sin(d + f)], 1)
     return np.stack([(1 - f) * (1 - p) * np.cos(d), (1 - p) * np.sin(d)], 1)
 
 def pure_angles(rng, xz, N):
@@ -47,11 +51,12 @@ def classical_circuit(N):
     for q in range(N): qc.h(q)                       # measure X: outcome 0 = '+'
     qc.measure(range(N), range(N)); return qc, a
 
-def bayes_table_X(N, G=60):
+def bayes_table_X(N, prior=DEFAULT_PRIOR, G=60):
     """decide[k] = 1 (attack) if likelihood of k '+' outcomes among N copies is higher for attacked than clean (quadrature of the prior)."""
-    d = (np.arange(G) + .5) * D_MAX / G; p = (np.arange(G) + .5) * P_MAX / G; f = (np.arange(G) + .5) * (F_HI - F_LO) / G + F_LO
+    d = (np.arange(G) + .5) * prior['dmax'] / G; p = (np.arange(G) + .5) * prior['pmax'] / G; f = (np.arange(G) + .5) * (prior['fhi'] - prior['flo']) / G + prior['flo']
     D, P = np.meshgrid(d, p, indexing='ij'); D3, P3, F3 = np.meshgrid(d, p, f, indexing='ij')
-    xc, xa = ((1 - P) * np.cos(D)).ravel(), ((1 - F3) * (1 - P3) * np.cos(D3)).ravel()
+    xc = ((1 - P) * np.cos(D)).ravel()
+    xa = ((1 - P3) * np.cos(D3 + F3)).ravel() if prior['attack'] == 'rotate' else ((1 - F3) * (1 - P3) * np.cos(D3)).ravel()
     L = []
     for x in (xc, xa):
         pp = (1 + x) / 2; L.append(np.array([math.comb(N, k) * np.mean(pp ** k * (1 - pp) ** (N - k)) for k in range(N + 1)]))
@@ -91,7 +96,7 @@ def bootstrap_ci(x, y, B=2000, rng=None):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--mode', choices=['ideal', 'fake', 'ibm'], default='ideal')
-    ap.add_argument('--key', default='N2_L2', help='entry of trained_params.json (N2_L2 or N3_L4)')
+    ap.add_argument('--key', default='N2_L2', help='entry of trained_params.json (N2_L2, N3_L4, H3_L6, H4_L8)')
     ap.add_argument('--circuits', type=int, default=1000, help='random link instances per class (K)')
     ap.add_argument('--shots', type=int, default=10, help='shots per instance (S)')
     ap.add_argument('--backend', default=None, help='IBM backend name, e.g. ibm_brisbane; default = least busy')
@@ -99,12 +104,12 @@ def main():
     ap.add_argument('--out', default=None)
     a = ap.parse_args()
     cfg = json.load(open(os.path.join(HERE, 'trained_params.json')))[a.key]; N, theta = cfg['N'], cfg['theta']
-    rng = np.random.default_rng(a.seed); backend, _ = get_backend(a.mode, a.backend, N)
+    prior = cfg.get('prior', DEFAULT_PRIOR); rng = np.random.default_rng(a.seed); backend, _ = get_backend(a.mode, a.backend, N)
     from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
     pm = generate_preset_pass_manager(optimization_level=1, backend=backend, seed_transpiler=a.seed)
     if a.mode == 'ibm': print('backend:', backend.name, '| qubits:', backend.num_qubits)
-    table = bayes_table_X(N); res = {}
-    angles = {c: pure_angles(rng, sample_bloch(rng, c, a.circuits), N) for c in (0, 1)}
+    table = bayes_table_X(N, prior); res = {}
+    angles = {c: pure_angles(rng, sample_bloch(rng, c, a.circuits, prior), N) for c in (0, 1)}
     for name, (qc, pv) in (('vqc', vqc_circuit(theta, N)), ('classical', classical_circuit(N))):
         qc_t = pm.run(qc); err = {}
         if a.mode == 'ibm': print(f'{name}: transpiled depth {qc_t.depth()}, 2q gates {qc_t.count_ops().get("cx", 0) + qc_t.count_ops().get("ecr", 0) + qc_t.count_ops().get("cz", 0)}')
@@ -122,7 +127,8 @@ def main():
         e = 0.5 * (err[0].mean() + err[1].mean()); lo, hi = bootstrap_ci(err[0], err[1], rng=rng)
         res[name] = dict(error=float(e), ci95=[float(lo), float(hi)]); print(f'{name}: error {e:.4f}  95% CI [{lo:.4f}, {hi:.4f}]')
     res.update(mode=a.mode, backend=getattr(backend, 'name', 'aer'), key=a.key, circuits_per_class=a.circuits, shots=a.shots,
-               ideal_vqc_error=cfg['ideal_vqc_error'], classical_bound=cfg['classical_bound'], helstrom=cfg['helstrom'])
+               ideal_vqc_error=cfg['ideal_vqc_error'], classical_bound=cfg.get('classical_bound'), helstrom=cfg['helstrom'],
+               adaptive_classical_exact=cfg.get('adaptive_classical_exact'), prior=prior)
     out = a.out or f'qstate_result_{a.mode}_{a.key}.json'; json.dump(res, open(out, 'w'), indent=1); print('wrote', out)
 
 if __name__ == '__main__':

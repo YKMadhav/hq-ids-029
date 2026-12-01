@@ -365,6 +365,13 @@ def main() -> None:
     qk = pd.read_csv(os.path.join(RES, "qadv", "qkd_summary.csv")).set_index("task")
     macro("qkdOneDiff", qk.loc["T1", "diff"], "{:.4f}"); macro("qkdTwoDiff", qk.loc["T2", "diff"], "{:.3f}")
     macro("qkdTwoLo", qk.loc["T2", "lo"], "{:.3f}"); macro("qkdTwoHi", qk.loc["T2", "hi"], "{:.3f}"); macro("qkdSeeds", qk.loc["T1", "n"], "{:d}")
+    ho = pd.read_csv(os.path.join(RES, "qadv", "qstate_heldout.csv")).set_index("N"); hx = pd.read_csv(os.path.join(RES, "qadv", "qstate_heldout_axes.csv"))
+    macro("qsAdaThree", ho.loc[3, "adaptive32"], "{:.3f}"); macro("qsVqcThree", ho.loc[3, "vqc"], "{:.3f}"); macro("qsAdaFour", ho.loc[4, "adaptive32"], "{:.3f}"); macro("qsVqcFour", ho.loc[4, "vqc"], "{:.3f}")
+    macro("qsWinThree", ho.loc[3, "vqc_better_by"], "{:.4f}"); macro("qsWinFour", ho.loc[4, "vqc_better_by"], "{:.4f}"); macro("qsGapTwo", ho.loc[2, "gap"], "{:.4f}")
+    macro("qsAxesGap", hx[(hx.N == 3)].sort_values("axes").gap.iloc[-1], "{:.4f}")
+    import json as _json
+    nz = _json.load(open(os.path.join(RES, "qadv", "qstate_hw_sim_H3_L6_fake.json")))
+    macro("qsNoisyVqc", nz["vqc"]["error"], "{:.3f}"); macro("qsIdealVqc", nz["ideal_vqc_error"], "{:.3f}")
     tm = pd.read_csv(os.path.join(RES, "qadv", "item6_summary.csv")); tr_ = tm[tm.vs == "RBF-SVM(CV)"]
     macro("tmpSeeds", tr_.n.iloc[0], "{:d}"); macro("tmpRbfDiffMin", tr_["diff"].min(), "{:.3f}"); macro("tmpRbfDiffMax", tr_["diff"].max(), "{:.3f}")
     macro("tmpRbfCiTies", int(((tr_.lo <= 0) & (tr_.hi >= 0)).sum()), "{:d}")

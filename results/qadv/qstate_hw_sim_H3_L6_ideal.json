@@ -1,0 +1,32 @@
+{
+ "vqc": {
+  "error": 0.24671875,
+  "ci95": [
+   0.24380130208333334,
+   0.24992786458333335
+  ]
+ },
+ "classical": {
+  "error": 0.3280625,
+  "ci95": [
+   0.3235518229166666,
+   0.33266744791666664
+  ]
+ },
+ "mode": "ideal",
+ "backend": "aer_simulator",
+ "key": "H3_L6",
+ "circuits_per_class": 6000,
+ "shots": 8,
+ "ideal_vqc_error": 0.24559754133224487,
+ "classical_bound": null,
+ "helstrom": 0.24559710334566992,
+ "adaptive_classical_exact": 0.2542,
+ "prior": {
+  "attack": "rotate",
+  "dmax": 0.2,
+  "pmax": 0.12,
+  "flo": 0.5,
+  "fhi": 0.9
+ }
+}
