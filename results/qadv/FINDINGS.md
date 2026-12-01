@@ -212,7 +212,7 @@ Task: decide clean vs attacked link from N copies of the received qubit (prior i
 | 2 | 0.4273 | 0.4275 | 0.0001 | 0.4339 |
 | 3 | 0.4002 | 0.4008 | 0.0006 | 0.4125 |
 | 4 | 0.3780 | 0.3792 | 0.0013 | 0.4044 |
-- Pre-registered bar (gap >= 0.005 at >= 2 of N=2,3,4, AND a shallow circuit below C(N)): **not met**, on both counts. The best classical strategy is simply "measure every copy in X" at every N tested. The trained shallow circuits (L<=4) are WORSE than that classical bound by 0.006-0.026.
+- Pre-registered bar (gap >= 0.005 at >= 2 of N=2,3,4, AND a shallow circuit below C(N)): **not met**, on both counts. The best classical strategy is simply "measure every copy in X" at every N tested. The trained shallow circuits (L<=4) are WORSE than that classical bound by 0.007-0.025.
 - POST HOC scaling (`qadv/qstate/scaling.py`, classical search limited to <=2 axes for N>4): the gap grows roughly linearly: 0.0022 (N=5), 0.0032 (6), 0.0044 (7), 0.0055 (8). So collective measurements give a real but small information-theoretic edge that needs about 8 copies (an 8-qubit circuit realising the Helstrom measurement, far deeper than the shallow circuits tried) to reach 0.005 absolute (about 1.7% relative). Adaptive single-copy strategies were not evaluated and could shrink it.
 - Hardware: not warranted by the pre-registered gate. A demonstration pipeline (`hw_run.py`, HARDWARE_GUIDE.md) exists; local simulation: ideal VQC 0.426 vs classical 0.421; noisy fake backend N=2: 0.434 vs 0.429, N=3: 0.413 vs 0.400 (classical not worse). CI about +/-0.012 at the default size.
 - Caveat: the priors are my design (circularity); a different prior could change the gap, and a sensitivity sweep was not run.
