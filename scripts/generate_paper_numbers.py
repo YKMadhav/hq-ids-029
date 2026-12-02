@@ -47,11 +47,16 @@ WIDE = {"tab_primary.tex", "tab_primary_fulltrain.tex", "tab_ablation_official.t
         "tab_grouped.tex", "tab_pb.tex", "tab_qkdreal.tex", "tab_qstate.tex", "tab_heldout.tex", "tab_handshake.tex"}
 
 
+NARROW = {"tab_sample30.tex", "tab_zeroday.tex", "tab_multiclass.tex", "tab_qadv_fewshot.tex", "tab_temporal.tex"}
+
+
 def write(name: str, text: str) -> None:
     os.makedirs(OUT, exist_ok=True)
-    if name in WIDE:  # full-width table: columns spread to the text width
+    if name in WIDE or name in NARROW:  # columns spread to the text (WIDE) or column (NARROW) width
         import re as _re
-        text = _re.sub(r"\\begin\{tabular\}\{([^}]*)\}", r"\\begin{tabular*}{\\textwidth}{@{\\extracolsep{\\fill}}\1}", text, count=1)
+        width = "\\textwidth" if name in WIDE else "\\columnwidth"
+        text = _re.sub(r"\\begin\{tabular\}\{([^}]*)\}",
+                       lambda m: "\\begin{tabular*}{" + width + "}{@{\\extracolsep{\\fill}}" + m.group(1) + "}", text, count=1)
         text = text.replace("\\end{tabular}", "\\end{tabular*}")
     with open(os.path.join(OUT, name), "w", encoding="utf-8") as handle:
         handle.write(text)
