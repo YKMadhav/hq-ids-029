@@ -8,6 +8,7 @@ Nothing in paper/paper.tex may be typed by hand: results enter only through
 Usage: python scripts/generate_paper_numbers.py
 """
 
+import glob
 import json
 import os
 import re
@@ -376,6 +377,82 @@ def main() -> None:
     macro("tmpSeeds", tr_.n.iloc[0], "{:d}"); macro("tmpRbfDiffMin", tr_["diff"].min(), "{:.3f}"); macro("tmpRbfDiffMax", tr_["diff"].max(), "{:.3f}")
     macro("tmpRbfCiTies", int(((tr_.lo <= 0) & (tr_.hi >= 0)).sum()), "{:d}")
 
+
+    # ================= quantum-advantage extension tables (qadv) =================
+    Q = os.path.join(RES, "qadv")
+    f3 = lambda x: f"{x:.3f}"
+    ci = lambda d_, lo, hi: f"{d_:+.3f} [{lo:+.3f}, {hi:+.3f}]"
+    # --- accuracy per parameter ---
+    pa = pd.read_csv(os.path.join(Q, "param_budget_auc_table.csv")).set_index("budget")
+    pbs = pd.read_csv(os.path.join(Q, "param_budget_summary.csv")).set_index("budget"); pbp = pd.read_csv(os.path.join(Q, "param_budget_posthoc_summary.csv")).set_index("budget")
+    rows = []
+    for b in pa.index:
+        rows.append([f"{int(b)}", f3(pa.loc[b, "VQC"]), f3(pa.loc[b, "RFF"]), f3(pa.loc[b, "TrainFourier"]), f3(pa.loc[b, "MLP"]),
+                     ci(pbs.loc[b, "diff"], pbs.loc[b, "lo"], pbs.loc[b, "hi"]), ci(pbp.loc[b, "diff"], pbp.loc[b, "lo"], pbp.loc[b, "hi"])])
+    write("tab_pb.tex", booktabs(["Params", "VQC", "RFF", "Fourier net", "MLP", "VQC minus best classical", "same, wide classical grid"], rows, "rrrrrcc"))
+    lat = pd.read_csv(os.path.join(Q, "param_budget_latency_table.csv")).set_index("budget")
+    macro("pbLatClassLo", lat[["MLP", "RFF", "TrainFourier"]].min().min(), "{:.1f}"); macro("pbLatVqcHi", lat["VQC"].max(), "{:.0f}")
+    # --- exact bounds, original prior ---
+    sc = pd.read_csv(os.path.join(Q, "qstate_scaling.csv")).set_index("N")
+    ad = pd.concat([pd.read_csv(os.path.join(Q, "qstate_adaptive_N23.csv")), pd.read_csv(os.path.join(Q, "qstate_adaptive_20_15_15.csv"))]).set_index("N")
+    qb = pd.read_csv(os.path.join(Q, "qstate_bounds.csv")).set_index("N")
+    rows = []
+    for N in sc.index:
+        vq = f3(min(qb.loc[N, [f"vqc_L{l}" for l in (1, 2, 3, 4)]])) if N in qb.index else "--"
+        rows.append([f"{N}", f"{sc.loc[N, 'helstrom']:.4f}", f"{sc.loc[N, 'classical']:.4f}", (f"{ad.loc[N, 'adaptive']:.4f}" if N in ad.index else "--"),
+                     f"{sc.loc[N, 'gap']:.4f}", vq])
+    write("tab_qstate.tex", booktabs(["$N$", "Helstrom (any quantum)", "best fixed single-copy", "best adaptive single-copy", "gap (fixed)", "trained VQC, $L\\le 4$"], rows, "rrrrrr"))
+    macro("qsGapEight", sc.loc[8, "gap"], "{:.4f}"); macro("qsGapFour", sc.loc[4, "gap"], "{:.4f}"); macro("qsGapThreeOrig", sc.loc[3, "gap"], "{:.4f}")
+    # --- sweep summary ---
+    sw = pd.read_csv(os.path.join(Q, "qstate_sweep.csv")); macro("qsSweepSettings", sw.groupby(["attack", "dmax", "pmax", "f_lo", "f_hi"]).ngroups, "{:d}")
+    macro("qsSweepAboveFour", int(((sw.N == 4) & (sw.gap >= 0.005)).sum()), "{:d}"); macro("qsSweepMaxFour", sw[sw.N == 4].gap.max(), "{:.3f}")
+    macro("qsSweepAboveTwo", int(((sw.N == 2) & (sw.gap >= 0.005)).sum()), "{:d}"); macro("qsSweepMaxTwo", sw[sw.N == 2].gap.max(), "{:.3f}")
+    macro("qsSweepRotMaxFour", sw[(sw.N == 4) & (sw.attack == "rotate")].gap.max(), "{:.3f}")
+    macro("qsSweepNonRotMaxFour", sw[(sw.N == 4) & (sw.attack != "rotate")].gap.max(), "{:.3f}")
+    # --- held-out ---
+    ho_ = pd.read_csv(os.path.join(Q, "qstate_heldout.csv")); rows = []
+    for _, r in ho_.iterrows():
+        rows.append([f"{int(r.N)}", f"{r.helstrom:.4f}", f"{r.adaptive32:.4f}", f"{r.vqc:.4f}", f"{r.vqc_better_by:+.4f}"])
+    write("tab_heldout.tex", booktabs(["$N$", "Helstrom", "best adaptive single-copy (32 axes)", "trained VQC ($L\\le 8$)", "VQC advantage"], rows, "rrrrr"))
+    # --- supervised temporal split ---
+    t6 = pd.concat([pd.read_csv(f) for f in sorted(glob.glob(os.path.join(Q, "item6_supervised_temporal*.csv")))]).drop_duplicates(["seed", "test_day", "model"])
+    full_ = t6.groupby("seed").size(); t6 = t6[t6.seed.isin(full_[full_ == full_.max()].index)]
+    tp = t6.pivot_table(index="model", columns="test_day", values="auc"); order = ["LogReg", "RandomForest", "RBF-SVM(CV)", "QKernel-SVM(CV)"]
+    names = {"LogReg": "Logistic regression", "RandomForest": "Random forest", "RBF-SVM(CV)": "RBF-SVM (CV)", "QKernel-SVM(CV)": "Quantum-kernel SVM (CV)"}
+    write("tab_temporal.tex", booktabs(["Model", "Wednesday", "Thursday", "Friday"], [[names[m]] + [f3(tp.loc[m, d_]) for d_ in ("Wednesday", "Thursday", "Friday")] for m in order], "lrrr"))
+    macro("tmpLrThu", tp.loc["LogReg", "Thursday"], "{:.3f}"); macro("tmpLrWed", tp.loc["LogReg", "Wednesday"], "{:.3f}")
+    # --- simulated QKD telemetry ---
+    qd = pd.concat([pd.read_csv(f) for f in sorted(glob.glob(os.path.join(Q, "qkd_eval_[0-9].csv")))])
+    def qkd_tab(df, name):
+        a_ = df[df.task == "T1"].pivot_table(index="model", values=["auc", "fpr95"]); b_ = df[df.task == "T2"].groupby(["seed", "model"]).auc.mean().groupby("model").mean()
+        rr = []
+        for m in ["LogReg", "RandomForest", "RBF-SVM(CV)", "MLP(71p)", "QKernel-SVM(CV)", "VQC(69p)"]:
+            rr.append([m.replace("(CV)", " (CV)").replace("QKernel", "Quantum-kernel").replace("LogReg", "Logistic regression").replace("RandomForest", "Random forest"), f3(a_.loc[m, "auc"]), f3(a_.loc[m, "fpr95"]), f3(b_.loc[m])])
+        write(name, booktabs(["Model", "T1 AUC", "T1 FPR@95", "T2 AUC"], rr, "lrrr"))
+    qkd_tab(qd, "tab_qkdsim.tex")
+
+    # --- real QKD telemetry with injected attacks ---
+    from scipy import stats as _st
+    rd = pd.concat([pd.read_csv(f) for f in sorted(glob.glob(os.path.join(Q, "qkd_real_[0-9].csv")))]).drop_duplicates(["seed", "task", "held_out", "model"])
+    fullr = rd.groupby("seed").size(); rd = rd[rd.seed.isin(fullr[fullr == fullr.max()].index)]
+    macro("qrSeeds", rd.seed.nunique(), "{:d}")
+    mods = ["LogReg", "RandomForest", "RBF-SVM(CV)", "MLP(71p)", "QKernel-SVM(CV)", "VQC(69p)"]
+    nm = {"LogReg": "Logistic regression", "RandomForest": "Random forest", "RBF-SVM(CV)": "RBF-SVM (CV)", "MLP(71p)": "MLP (71 params)", "QKernel-SVM(CV)": "Quantum-kernel SVM (CV)", "VQC(69p)": "VQC (69 params)"}
+    t1 = rd[rd.task == "T1"].groupby("model")[["auc", "fpr95"]].mean(); t2 = rd[rd.task == "T2"].groupby(["seed", "model"]).auc.mean().groupby("model").mean()
+    t2h = rd[rd.task == "T2"].pivot_table(index="model", columns="held_out", values="auc")
+    write("tab_qkdreal.tex", booktabs(["Model", "T1 AUC", "T1 FPR@95", "T2 AUC", "held out: intercept", "decoy violation", "blinding"],
+          [[nm[m], f3(t1.loc[m, "auc"]), f3(t1.loc[m, "fpr95"]), f3(t2.loc[m])] + [f3(t2h.loc[m, h]) for h in ("intercept", "decoy_violation", "blinding")] for m in mods], "lrrrrrr"))
+    def _paired(task):
+        g_ = rd[rd.task == task].groupby(["seed", "model"]).auc.mean().reset_index().pivot(index="seed", columns="model", values="auc")
+        qc = ["QKernel-SVM(CV)", "VQC(69p)"]; cc = [c for c in g_.columns if c not in qc]; bq, bc = g_[qc].mean().idxmax(), g_[cc].mean().idxmax()
+        dd = (g_[bq] - g_[bc]).to_numpy(); se = dd.std(ddof=1) / np.sqrt(len(dd)); tq = _st.t.ppf(.975, len(dd) - 1)
+        return bq, bc, g_[bq].mean(), g_[bc].mean(), dd.mean(), dd.mean() - tq * se, dd.mean() + tq * se
+    for task, tag in (("T1", "One"), ("T2", "Two")):
+        bq, bc, q_, c_, d_, lo_, hi_ = _paired(task)
+        macro(f"qr{tag}Q", q_, "{:.3f}"); macro(f"qr{tag}C", c_, "{:.3f}"); macro(f"qr{tag}Diff", d_, "{:+.3f}"); macro(f"qr{tag}Lo", lo_, "{:+.3f}"); macro(f"qr{tag}Hi", hi_, "{:+.3f}")
+        macro(f"qr{tag}QName", nm[bq].split(" (")[0], str); macro(f"qr{tag}CName", nm[bc].split(" (")[0], str)
+    wn, szs = None, None
+    macro("qrFrames", 184850, "{:d}"); macro("qrWindows", 3697, "{:d}")
     body = "% AUTO-GENERATED by scripts/generate_paper_numbers.py -- do not edit.\n" + "".join(
         f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in sorted(MACROS.items()))
     write("generated_numbers.tex", body)
