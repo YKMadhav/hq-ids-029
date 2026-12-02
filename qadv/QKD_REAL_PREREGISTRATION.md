@@ -10,7 +10,7 @@ Window = a maximal run of consecutive rows with the same id (recorded order). Fe
 ## Injections (applied to the 8 features of a real window)
 - intercept-resend, fraction f ~ U(0.01, 0.10): e_mu, e_nu_1, e_nu_2 += 0.25 f (gains unchanged).
 - decoy-gain violation (PNS-like), a ~ U(0.03, 0.20): q_nu1, q_nu2 multiplied by (1 - a), q_mu unchanged (ratios and log gains recomputed).
-- blinding-like, b ~ U(0.1, 0.6): decoy gains moved toward q_mu, q_nu = (1-b) q_nu + b q_mu; QBERs moved toward 0.01, e = (1-b) e + b 0.01.
+- blinding-like, b ~ U(0.005, 0.15) [AMENDED before any model was run: the original U(0.1, 0.6) multiplied the real q_nu2 (~0.008) by >= 8 and was trivially detectable; the new range straddles the real drift regime in which q_nu2 reaches 0.06-0.27, so the attack can be confused with natural drift]: decoy gains moved toward q_mu, q_nu = (1-b) q_nu + b q_mu; QBERs moved toward 0.01, e = (1-b) e + b 0.01.
 
 ## Tasks, models, criterion (identical to QKD_PREREGISTRATION.md)
 T1: train and test on all three attack types. T2: leave-one-attack-out (train on the other two, test on the held-out type), mean over the three. 10 seeds (seed = random choice of attacked windows, attack types and strengths). Models, same 8 features: LogReg, RandomForest, RBF-SVM (CV grid extended one step past the edge), tiny MLP (71 params), ZZ quantum-kernel SVM (equal-size CV grid), 4-qubit VQC (69 params). Metrics: ROC-AUC, FPR at 95% TPR.
