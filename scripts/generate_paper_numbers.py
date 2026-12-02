@@ -43,8 +43,16 @@ def read(name: str) -> pd.DataFrame:
     return pd.read_csv(os.path.join(RES, name))
 
 
+WIDE = {"tab_primary.tex", "tab_primary_fulltrain.tex", "tab_ablation_official.tex", "tab_phase4.tex", "tab_qadv_zeroday.tex",
+        "tab_grouped.tex", "tab_pb.tex", "tab_qkdreal.tex", "tab_qstate.tex", "tab_heldout.tex", "tab_handshake.tex"}
+
+
 def write(name: str, text: str) -> None:
     os.makedirs(OUT, exist_ok=True)
+    if name in WIDE:  # full-width table: columns spread to the text width
+        import re as _re
+        text = _re.sub(r"\\begin\{tabular\}\{([^}]*)\}", r"\\begin{tabular*}{\\textwidth}{@{\\extracolsep{\\fill}}\1}", text, count=1)
+        text = text.replace("\\end{tabular}", "\\end{tabular*}")
     with open(os.path.join(OUT, name), "w", encoding="utf-8") as handle:
         handle.write(text)
 
