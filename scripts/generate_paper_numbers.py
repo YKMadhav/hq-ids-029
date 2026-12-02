@@ -43,11 +43,11 @@ def read(name: str) -> pd.DataFrame:
     return pd.read_csv(os.path.join(RES, name))
 
 
-WIDE = {"tab_primary.tex", "tab_primary_fulltrain.tex", "tab_ablation_official.tex", "tab_phase4.tex", "tab_qadv_zeroday.tex",
+WIDE = {"tab_sample30.tex", "tab_zeroday.tex", "tab_multiclass.tex", "tab_qadv_fewshot.tex", "tab_temporal.tex", "tab_primary.tex", "tab_primary_fulltrain.tex", "tab_ablation_official.tex", "tab_phase4.tex", "tab_qadv_zeroday.tex",
         "tab_grouped.tex", "tab_pb.tex", "tab_qkdreal.tex", "tab_qstate.tex", "tab_heldout.tex", "tab_handshake.tex"}
 
 
-NARROW = {"tab_sample30.tex", "tab_zeroday.tex", "tab_multiclass.tex", "tab_qadv_fewshot.tex", "tab_temporal.tex"}
+NARROW = set()  # all tables are now full-width
 
 
 def write(name: str, text: str) -> None:

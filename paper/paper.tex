@@ -72,8 +72,8 @@ Table~\ref{tab:abl} compares the trained circuit with the identity bypass and a 
 
 \begin{table*}[t]\centering\caption{Circuit ablation on the primary protocol.}\label{tab:abl}\small
 \fit{\input{tab_ablation_official}}\end{table*}
-\begin{table}[t]\centering\caption{Circuit ablation, 5{,}000-flow sample, 30 re-splits.}\label{tab:s30}\small\setlength{\tabcolsep}{4pt}
-\fit{\input{tab_sample30}}\end{table}
+\begin{table*}[t]\centering\caption{Circuit ablation, 5{,}000-flow sample, 30 re-splits.}\label{tab:s30}\small
+\fit{\input{tab_sample30}}\end{table*}
 
 \subsection{What the models rely on}
 Permutation importance of the hybrid (5{,}000-flow sample) is dominated by \texttt{\permFeatOne} ($-\permDropOne$ points when permuted), \texttt{\permFeatTwo} ($-\permDropTwo$) and \texttt{\permFeatThree} ($-\permDropThree$), i.e.\ time-to-live and TCP-window fields that characterise the capture testbed rather than attack semantics. Together with the strong stump, this suggests much of the signal is available through a few testbed-specific fields; classical models can substitute other correlated features, so this is evidence of reliance, not of uniqueness.
@@ -86,13 +86,13 @@ A proxy restricted to five fields (protocol, source/destination TTL and window) 
 \subsection{Zero-day (unseen attack families) and noise}
 Anomaly detectors trained on benign flows only separate unseen families poorly (Table~\ref{tab:zd}). For readout noise on the simulated circuit ($p_{\text{readout}}=\noisePReadout$, \noiseShots{} shots, \noiseSamples{} flows), classification accuracy changes by at most \noiseAccDelta{} points, while the mean absolute expectation error versus the analytic value falls from \maeNoisyLo--\maeNoisyHi{} to \maeMitLo--\maeMitHi{} after inverting the simulator's own (known) readout assignment matrix and projecting onto the probability simplex, so no calibration error is modelled (\mitRecoveryPct\% of the total deviation; shot noise alone contributes \maeShot{}). The correction improves expectation fidelity but not detection.
 
-\begin{table}[t]\centering\caption{Zero-day detection (benign-only training).}\label{tab:zd}\small
-\fit{\input{tab_zeroday}}\end{table}
+\begin{table*}[t]\centering\caption{Zero-day detection (benign-only training).}\label{tab:zd}\small
+\fit{\input{tab_zeroday}}\end{table*}
 
 \subsection{Multiclass (exploratory)}
 On the 5{,}000-flow sample, tree ensembles lead all neural and quantum models in macro-F1 (Table~\ref{tab:mc}); rare classes (Worms, about five flows) are unestimable, so we regard this as exploratory.
 
-\begin{table}[t]\centering\caption{Multiclass results on the 5{,}000-flow sample.}\label{tab:mc}\small\fit{\input{tab_multiclass}}\end{table}
+\begin{table*}[t]\centering\caption{Multiclass results on the 5{,}000-flow sample.}\label{tab:mc}\small\fit{\input{tab_multiclass}}\end{table*}
 
 
 \section{Searching for a Quantum Advantage: Controlled Negative Results}
@@ -106,7 +106,7 @@ Because the trained circuit gave no benefit, we asked whether any quantum model 
 
 \textbf{Few-shot.} With $k$ labelled examples of a new family plus abundant benign flows (\fsReps{} repetitions, hyperparameters fixed in advance), the quantum-kernel SVM is below the RBF SVM at small $k$ (AUC \fsQkOne{} vs.\ \fsRbfOne{} at $k=1$; \fsQkTwenty{} vs.\ \fsRbfTwenty{} at $k=20$; Table~\ref{tab:qfs}).
 
-\begin{table}[t]\centering\caption{Few-shot detection of an unseen family: AUC by number of labelled attack flows $k$.}\label{tab:qfs}\small\setlength{\tabcolsep}{4pt}\fit{\input{tab_qadv_fewshot}}\end{table}
+\begin{table*}[t]\centering\caption{Few-shot detection of an unseen family: AUC by number of labelled attack flows $k$.}\label{tab:qfs}\small\fit{\input{tab_qadv_fewshot}}\end{table*}
 
 \textbf{Post-quantum TLS scenarios.} On the CIC-PQC\_OAV handshake benchmark (a synthetic testbed; exact duplicates removed, missing fields set to zero) we held out each of \pqcFamilies{} anomaly scenarios in turn and trained on normal sessions only (\pqcSeeds{} seeds). The best quantum-kernel setting reached AUC \pqcQkBest{} (worst setting \pqcQkWorst{}) against \pqcClassBest{} for the best classical detector, and an entanglement-free kernel reached \pqcNoEnt{}. \pqcEasyShare{} scenarios are separated almost perfectly by several detectors, whereas the hybrid-PKI and high-loss scenarios stay near chance for every detector (best AUC \pqcHardPki{} and \pqcHardLoss{}), so the benchmark is easy except for scenarios that look normal in these features. Because the data are synthetic and scenario-structured, these results say little about real traffic.
 
@@ -126,7 +126,7 @@ Matching trainable-parameter counts (\pbBudgets{} budgets, \pbSeeds{} seeds, off
 \subsection{Supervised temporal split}
 Training on earlier CIC-IDS2017 days and testing on Wednesday to Friday (\tmpSeeds{} seeds), the quantum-kernel SVM differed from the tuned RBF-SVM by \tmpRbfDiffMin{} to \tmpRbfDiffMax{} AUC and tied it on \tmpRbfCiTies{} of 3 days (Table~\ref{tab:tmp}). A logistic regression was strong on one day and failed on another, which shows that the split measures drift rather than model class.
 
-\begin{table}[t]\centering\caption{Supervised temporal split on CIC-IDS2017 (AUC).}\label{tab:tmp}\small\fit{\input{tab_temporal}}\end{table}
+\begin{table*}[t]\centering\caption{Supervised temporal split on CIC-IDS2017 (AUC).}\label{tab:tmp}\small\fit{\input{tab_temporal}}\end{table*}
 
 \section{Quantum-Native Inputs}
 The experiments above feed classical flow features to quantum models. A fairer test of a quantum layer gives it input that is quantum. We examined two such inputs: classical telemetry from a quantum key distribution (QKD) link, and the quantum state of a received qubit. Both parts are limited by one fact: we could find no public data on real attacks against a quantum link, and the sandbox used for this work reaches only code repositories and package registries. Wherever attacks appear below, they are our own hypothetical models layered on the most real background we could obtain.
