@@ -314,8 +314,7 @@ def main() -> None:
         fz_f = hf_[hf_.held_out_family == "Fuzzers"].attack_recall.mean(); fz_n = hn_[hn_.held_out_family == "Fuzzers"].attack_recall.mean()
         rows.append([lab, pm(rf_.accuracy.mean(), rf_.accuracy.std()), pm(rn_.accuracy.mean(), rn_.accuracy.std()),
                      f"{pct(hf_.attack_recall.mean()):.1f}", f"{pct(fz_f):.1f}", f"{pct(fz_n):.1f}"])
-    write("tab_grouped.tex", booktabs(["Model", "Random split, all fields", "Random split, no TTL/window fields",
-                                       "Held-out family recall (mean of 5)", "Unseen Fuzzers recall", "Unseen Fuzzers, no TTL/window"], rows, "lrrrrr"))
+    write("tab_grouped.tex", booktabs(["Model", "Random, all", "Random, no TTL/win.", "Held-out fam. (mean 5)", "Fuzzers", "Fuzzers, no TTL/win."], rows, "lrrrrr"))
     macro("artDropMin", min(drops), "{:.1f}"); macro("artDropMax", max(drops), "{:.1f}")
     macro("grpFamilies", hold.held_out_family.nunique(), "{:d}"); macro("grpSeeds", rnd.seed.nunique(), "{:d}")
     fzr = hold[(hold.held_out_family == "Fuzzers") & (hold.features == "full")].groupby("model").attack_recall.mean()
