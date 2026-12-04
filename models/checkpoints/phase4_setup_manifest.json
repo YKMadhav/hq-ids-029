@@ -26,5 +26,10 @@
     "testing_source": "data/UNSW_NB15_testing-set.csv",
     "n_testing_flows": 82332,
     "testing_id_sha256": "02935e7c6be3e73dd142911436bc7e99314127b0a5b2da38f1f3a020f4bf3c98"
+  },
+  "training_recipe": {
+    "epochs": 6,
+    "learning_rate": 0.008,
+    "weight_decay": 0.0001
   }
 }

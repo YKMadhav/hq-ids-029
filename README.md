@@ -35,7 +35,7 @@ This codebase operationalizes key insights from foundational literature in QML n
 1. **Abreu et al. (QuantumNetSec / QML-IDS)**: Benchmarking VQC, QSVM, and QCNN against flow datasets (UNSW-NB15, CICIDS2017, CICIoT23).
 2. **Resource-Constrained Encoders**: Compressed feature representations ($\le 4$ qubits) via classical MLP encoders + VQC with simulated assignment-matrix readout correction.
 3. **Critical Baseline Auditing**: Rigorous benchmarking demonstrating that classical tree ensembles (Random Forest, XGBoost) remain formidable baselines, mandating strict ablation controls to prevent attribution of classical post-processing power to "quantum advantage."
-4. **Fourier Expansion in QML (Schuld et al.)**: Proving that single-qubit rotation encoding in variational circuits computes truncated Fourier series, motivating parameter-matched classical Fourier surrogates.
+4. **Fourier Expansion in QML (Schuld et al.)**: Schuld et al. show that single-qubit rotation encoding in variational circuits yields truncated Fourier series, which motivates classical Fourier surrogates. The surrogates in this repo are not parameter-matched to the circuit.
 5. **Spadari et al. (University of Napoli Federico II / Verona)**: Quantum and classical traffic classification studies at the mobile-network edge. This repository's separate Phase 4 experiment is only a $k=2$ connection-setup header proxy using proto, sttl, dttl, swin, and dwin; it is not a raw-PCAP or literal packet-prefix study.
 
 ## 3. Repository Architecture
@@ -107,24 +107,23 @@ features; the scaler is fit on the train partition only.
 
 **Dataset source.** The 5,000-flow sample `data/real_flows.csv` is committed to
 the repository and is sufficient to reproduce all Phase 1–3 experiments.
-The full UNSW-NB15 CSVs used by the Phase 4 proxy evaluation
-(`data/UNSW_NB15_training-set.csv`, `data/UNSW_NB15_testing-set.csv`) are
-also committed. The original dataset is publicly available from the UNSW Canberra
+The full UNSW-NB15 CSVs (`UNSW_NB15_training-set.csv`, `UNSW_NB15_testing-set.csv`)
+are NOT committed; download them from the source below and place them in `data/`. The original dataset is publicly available from the UNSW Canberra
 Cyber research group at <https://research.unsw.edu.au/projects/unsw-nb15-dataset>.
 CIC-IDS2017 data used for cross-dataset evaluation is available from the
 Canadian Institute for Cybersecurity at
 <https://www.unb.ca/cic/datasets/ids-2017.html>; a 5-class 5,000-flow aligned
 sample is committed as `data/cic_aligned_5k.csv`.
 
-**Checkpoints.** Pre-trained model weights (`models/checkpoints/`) are committed
-to the repository. They are only needed by `scripts/run_scaled_inference.py` and
+**Checkpoints.** Only scalers and a manifest are committed in `models/checkpoints/`;
+model weights are not. Retraining is required for `scripts/run_scaled_inference.py` and
 the Phase 4 early-packet-proxy scripts. All other experiments retrain from scratch.
 
-**Results at a glance** (5 seeds, mean accuracy): XGBoost 0.9452, Random Forest
-0.9430, Hybrid QNN 0.9396, Classical MLP 0.9352. The Hybrid QNN achieves a competitive
-false positive rate (0.1467) alongside classical neural baselines.
-- **Ablation & Equivalence:** 30-seed testing shows Full VQC (0.9365) and Bypassed identity control (0.9361) are statistically indistinguishable ($p = 0.6266$, Cohen's $d = 0.090$). TOST on accuracy within an assumed ±1% margin yields $p_{\text{TOST}} = 2.97 \times 10^{-11}$ (margin is a study assumption). On Macro F1, 5-seed TOST passes vs Bypassed ($p = 0.0311$) but not vs Frozen ($p = 0.0556$); FPR TOST does not confirm equivalence for either comparison.
-- **Surrogate Equivalence:** In zero-shot cross-dataset transfer onto CIC-IDS2017, Hybrid VQC (48.22% F1) is statistically indistinguishable from classical Random Fourier Features (49.06% F1, $p = 0.9087$) and Trainable Fourier networks (49.20% F1, $p = 0.7910$), with classical surrogates executing $77\times$ faster.
+**Results at a glance (corrected protocol, 5 seeds, 5k sample, mean accuracy):** XGBoost 0.9325, Random Forest
+0.9318, MLP 0.9284, Hybrid QNN 0.9269, one-threshold stump 0.9126. On the official UNSW train-to-test split:
+XGBoost 0.854, Hybrid 0.818, stump 0.762. The quantum layer shows no benefit. Source: `SCIENTIFIC_STATUS.md`.
+- **Ablation (legacy numbers, superseded):** the older 30-seed run found the full VQC and a bypassed control close in accuracy, and the corrected 30-seed run finds the full circuit slightly worse than bypassed and frozen controls. No equivalence claim is made; earlier TOST figures used an assumed margin and the old leaky protocol. See `SCIENTIFIC_STATUS.md`.
+- **Fourier surrogate comparison (legacy, superseded):** the Random Fourier Feature and trainable Fourier controls are not parameter-matched to the VQC, so differences or similarities in them do not establish equivalence. Cross-dataset inputs lack verified field semantics (`data/ALIGNED_DATA_PROVENANCE.md`).
 - **Unsupervised Zero-Day Detection (Phase 3 Negative Result):** Unsupervised anomaly detection on benign-trained autoencoders yields near-chance detection on novel zero-day attack families (CAE ROC-AUC $0.6939 \pm 0.0232$, QAE $0.6912 \pm 0.1042$, Hybrid Ensemble $0.7447 \pm 0.0775$, recall at operational $\tau_{95}$ of only $7\%$--$13\%$; Hybrid vs CAE $p = 0.2432$, non-significant). See `PROJECT_FINAL_REPORT.md` for complete disclosures.
 
 **Key artifacts:**
