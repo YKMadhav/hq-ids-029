@@ -1,0 +1,14 @@
+{
+ "ton_raw": 211043,
+ "ton_attack_rate_raw": 0.7630814573333397,
+ "ton_conflicting": 0,
+ "ton_clean": 190474,
+ "ton_attack_rate_clean": 0.7792874618058108,
+ "ton_clean_ignoring_ip_port": 93726,
+ "aligned_UNSW_rows": 152825,
+ "aligned_CIC_rows": 40348,
+ "aligned_TON_rows": 93726,
+ "aligned_UNSW_attack_rate": 0.44185833469654834,
+ "aligned_CIC_attack_rate": 0.5353177356994151,
+ "aligned_TON_attack_rate": 0.7448413460512557
+}
