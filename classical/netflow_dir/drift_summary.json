@@ -1,0 +1,18 @@
+{
+ "ks_mean": {
+  "spearman_vs_auc": -0.8394283672740264,
+  "within_pair_mean_spearman": -1.0
+ },
+ "mean_conf": {
+  "spearman_vs_auc": 0.4353411932833154,
+  "within_pair_mean_spearman": 1.0
+ },
+ "attack_rate_shift": {
+  "spearman_vs_auc": -0.5913397642015006,
+  "within_pair_mean_spearman": -0.980952380952381
+ },
+ "score_ks": {
+  "spearman_vs_auc": -0.6517390776226123,
+  "within_pair_mean_spearman": -1.0
+ }
+}
