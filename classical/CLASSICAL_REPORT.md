@@ -19,3 +19,8 @@ Cited from memory, verify before use: Moustafa & Slay, UNSW-NB15 (MilCIS 2015); 
 
 ## Limits
 2-5 seeds; fixed hyperparameters for unsupervised and transfer experiments; 10-feature alignment is lossy and mixes Argus/CICFlowMeter/Zeek semantics; CIC is a subsample; no packet-level or temporal data; literature not read beyond abstracts.
+
+## Reference verification status (2026-12-08; no numbers borrowed)
+VERIFIED on the publisher page: Sharafaldin, Lashkari, Ghorbani. Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization. ICISSP 2018, vol. 1, pp. 108-116, DOI 10.5220/0006639801080116.
+PARTIAL (search-result listing only; publisher/dblp page blocked or not opened - confirm volume/pages before citing): Moustafa & Slay, UNSW-NB15, MilCIS 2015 (dblp key conf/milcis/MoustafaS15); Booij, Chiscop, Meeuwissen, Moustafa, den Hartog, ToN_IoT: The role of heterogeneity and the need for standardization of features and attack types in IoT network intrusion datasets, IEEE Internet of Things Journal 2022 (IEEE Xplore 9444348; dblp journals/iotj/BooijCMMH22); Engelen, Rimmer, Joosen, Troubleshooting an Intrusion Detection Dataset: the CICIDS2017 Case Study, IEEE S&P Workshops 2021 (dblp conf/sp/EngelenRJ21); Sarhan, Layeghy, Portmann, Towards a Standard Feature Set for NIDS Datasets (arXiv 2101.11315; journal version Mobile Networks and Applications).
+NOTE: I wrongly listed Alsaedi et al. (IEEE Access 2020) as the TON_IoT network paper earlier; that paper covers the TON_IoT telemetry data. Use Booij et al. for the network data.
