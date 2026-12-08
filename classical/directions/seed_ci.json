@@ -1,0 +1,62 @@
+{
+ "xgb": {
+  "mean": 0.9212785447883268,
+  "sd": 0.0013340384269891802,
+  "ci95": [
+   0.9196223828511291,
+   0.9229347067255246
+  ]
+ },
+ "rf": {
+  "mean": 0.9179676765033044,
+  "sd": 0.0013677516857929816,
+  "ci95": [
+   0.9162696607372511,
+   0.9196656922693576
+  ]
+ },
+ "histgb": {
+  "mean": 0.9202120002617287,
+  "sd": 0.0009035210277880528,
+  "ci95": [
+   0.919090310582176,
+   0.9213336899412813
+  ]
+ },
+ "mlp": {
+  "mean": 0.9057842046718576,
+  "sd": 0.0017867598227869531,
+  "ci95": [
+   0.9035660049936874,
+   0.9080024043500278
+  ]
+ },
+ "logreg": {
+  "mean": 0.8752862657855133,
+  "sd": 0.002025625357482673,
+  "ci95": [
+   0.8727715229203794,
+   0.8778010086506471
+  ]
+ },
+ "xgb_minus_rf": {
+  "mean_diff": 0.0033108682850225835,
+  "all_seeds_positive": true,
+  "note": "n=5 seeds: exact Wilcoxon min p=0.0625, cannot reach 0.05"
+ },
+ "xgb_minus_histgb": {
+  "mean_diff": 0.0010665445265981566,
+  "all_seeds_positive": true,
+  "note": "n=5 seeds: exact Wilcoxon min p=0.0625, cannot reach 0.05"
+ },
+ "xgb_minus_mlp": {
+  "mean_diff": 0.015494340116469284,
+  "all_seeds_positive": true,
+  "note": "n=5 seeds: exact Wilcoxon min p=0.0625, cannot reach 0.05"
+ },
+ "xgb_minus_logreg": {
+  "mean_diff": 0.045992279002813594,
+  "all_seeds_positive": true,
+  "note": "n=5 seeds: exact Wilcoxon min p=0.0625, cannot reach 0.05"
+ }
+}
