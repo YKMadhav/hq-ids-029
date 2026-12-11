@@ -1,0 +1,10 @@
+# Future directions (kept at the user's request, 2026-12-11)
+
+## 1. Cross-dataset novelty: hold one attack family out of training and test it on a different dataset
+Needs a mapping between the datasets' attack names, which only partly exists. From the NetFlow-v3 label map (flow counts verified against the UQ NetFlow v3 page, 2026-12-11), families present in 2 or more sources are:
+DoS (UNSW, CIC18, TON, BoT), DDoS (CIC18, TON, BoT), Reconnaissance (UNSW, TON, BoT), Brute force (CIC18, TON), Web (CIC18, TON), Backdoor (UNSW, TON). Everything else is single-source (Botnet, Infiltration, MITM, Ransomware, Theft, Exploits, Fuzzers, Generic, Shellcode, Analysis, Worms) and cannot be tested this way.
+Before trusting the unified label, run a label-compatibility check: does a family trained on source A transfer to the same family in source B better than a shuffled-family control? (Semantic mismatches: brute force FTP/SSH vs web password cracking; UNSW DoS vs BoT floods; UNSW vs TON backdoor.)
+Also test whether benign traffic alone identifies the source (source classifier on benign flows); if it does, any cross-source result is confounded.
+
+## 2. Synthetic multi-source dataset (plan: user's exported chat + HQ-IDS-029_dataset_plan.xlsx)
+Staged after direction 1. Pass mark must beat the cheap real baseline: 100-1,000 labelled flows from the target network (AUC about 0.91 / 0.97 in our results).
