@@ -1,6 +1,6 @@
 """Sample the NetFlow v2 or v3 files (UNSW-NB15, CSE-CIC-IDS2018, ToN-IoT, BoT-IoT) to <= ~27 MB each.
 Run inside the folder that contains the extracted bags:   python3 make_v3_samples.py
-Needs: pandas, numpy.   RAM: ~1.5 GB for the 27M-row file.   Reads each big file twice.
+Needs: pandas, numpy.   RAM: roughly 1 GB for a 27M-row file.   Reads each big file twice.
 What it does per file:
   pass 1  hash the feature columns of every row (IPs, ports, timestamps excluded) -> exact duplicates and rows whose
           identical features carry different labels are removed; counts per Attack are recorded BEFORE and AFTER dedup.
@@ -22,26 +22,27 @@ def classify(cols):
 def process(path):
     cols = cols_of(path); LAB, ATT, META, FEAT = classify(cols); src = os.path.basename(path).replace('.csv', '')
     print(f'\n== {src}\n   header ({len(cols)}): {cols}\n   features used for dedup ({len(FEAT)}); kept as meta: {META}', flush=True)
-    hf, hl, att_all = [], [], []; n = 0
+    hf, hl, codes, cmap = [], [], [], {}; n = 0
     for ch in pd.read_csv(path, chunksize=CHUNK, usecols=FEAT + [LAB, ATT], low_memory=False):
         hf.append(pd.util.hash_pandas_object(ch[FEAT], index=False).values.astype(np.uint64))
-        hl.append(pd.util.hash_pandas_object(ch[[LAB, ATT]].astype(str), index=False).values.astype(np.uint64)); att_all.append(ch[ATT].astype(str).values); n += len(ch)
+        hl.append(pd.util.hash_pandas_object(ch[[LAB, ATT]].astype(str), index=False).values.astype(np.uint64)); codes.append(ch[ATT].astype(str).map(lambda v: cmap.setdefault(v, len(cmap))).values.astype(np.int16)); n += len(ch)
         print(f'   pass 1: {n:,} rows', end='\r', flush=True)
-    hf = np.concatenate(hf); hl = np.concatenate(hl); att_all = np.concatenate(att_all); print()
-    full_counts = pd.Series(att_all).value_counts().to_dict()
+    hf = np.concatenate(hf); hl = np.concatenate(hl); codes = np.concatenate(codes); names = list(cmap); print()
+    cnt = lambda ix: {names[i]: int(c) for i, c in enumerate(np.bincount(codes[ix], minlength=len(names))) if c}
+    full_counts = cnt(slice(None))
     order = np.argsort(hf, kind='stable'); hs = hf[order]; ls = hl[order]
     new_grp = np.r_[True, hs[1:] != hs[:-1]]; gid = np.cumsum(new_grp) - 1
     first_in_grp = np.zeros(n, bool); first_in_grp[order[new_grp]] = True                       # first occurrence of each feature vector
     gmin = np.minimum.reduceat(ls, np.flatnonzero(new_grp)); gmax = np.maximum.reduceat(ls, np.flatnonzero(new_grp))
     conflict = np.zeros(n, bool); conflict[order] = (gmin != gmax)[gid]                         # same features, different label
     keep = first_in_grp & ~conflict; del hs, ls, gid, order
-    dedup_counts = pd.Series(att_all[keep]).value_counts().to_dict(); print('   after dedup:', {k: int(v) for k, v in dedup_counts.items()}, ' conflicts dropped:', int(conflict.sum()))
+    dedup_counts = cnt(keep); print('   after dedup:', dedup_counts, ' conflicts dropped:', int(conflict.sum()))
     rs = np.random.RandomState(SEED); idx_all = np.flatnonzero(keep)
     def draw(scale):
         real = rs.choice(idx_all, min(int(N_REAL * scale), len(idx_all)), replace=False)     # natural class mix, drawn FIRST
         rest = np.setdiff1d(idx_all, real); sel = []
         for a in dedup_counts:
-            ia = rest[att_all[rest] == a]; cap = int((CAP_BENIGN if a == 'Benign' else CAP_ATTACK) * scale); sel.append(rs.choice(ia, min(cap, len(ia)), replace=False))
+            ia = rest[codes[rest] == cmap[a]]; cap = int((CAP_BENIGN if a == 'Benign' else CAP_ATTACK) * scale); sel.append(rs.choice(ia, min(cap, len(ia)), replace=False))
         return np.concatenate(sel), real
     probe = pd.read_csv(path, nrows=3000, low_memory=False); bpr = len(probe.to_csv(index=False).encode()) / len(probe) + 18
     scale = 1.0
@@ -57,7 +58,7 @@ def process(path):
     mb = os.path.getsize(out) / 1e6; print(f'\n   wrote {out}: {len(bal) + len(real):,} rows, {mb:.1f} MB (scale {scale:.2f})')
     rep = dict(source=src, file_rows=int(n), full_counts={k: int(v) for k, v in full_counts.items()}, dedup_counts={k: int(v) for k, v in dedup_counts.items()}, conflicts_dropped=int(conflict.sum()),
                balanced_rows=int(len(bal)), realistic_rows=int(len(real)), scale=float(scale), size_mb=float(mb), header=cols, meta_columns=META, feature_columns=FEAT,
-               kept_balanced={k: int(v) for k, v in pd.Series(att_all[bal]).value_counts().items()}, kept_realistic={k: int(v) for k, v in pd.Series(att_all[real]).value_counts().items()})
+               kept_balanced=cnt(bal), kept_realistic=cnt(real))
     json.dump(rep, open(out.replace('.csv', '_report.json'), 'w'), indent=1)
 if __name__ == '__main__':
     files = [f for f in glob.glob('**/NF-*-v[23]*.csv', recursive=True) if not f.endswith('_sample.csv')]
