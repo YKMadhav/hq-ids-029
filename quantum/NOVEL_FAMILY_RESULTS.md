@@ -32,3 +32,27 @@ Where the hybrids lose most is also where the problem is hard: TON ddos, XGB 0.9
 
 ## Conclusion
 No evidence that the quantum layer helps novel-family detection. It matches a parameter-matched classical layer (differences <= 0.005 AUC) and is clearly worse than XGBoost (about 0.02-0.03 AUC, about 0.10 TPR at 5% FPR).
+
+---
+# Follow-up: shortcut-screened leave-one-family-out (5 seeds)
+Script: quantum/run_novel2.py; data: quantum/results/novel_screened.csv, novel_screened_stats.csv (same stats script).
+Change vs the first run: for every (dataset, family, seed), features whose single-feature AUC (benign vs the OTHER attack families, training data only) is >= 0.95 are dropped for all models; the held-out family never informs the screen. 5 seeds instead of 3.
+
+## What the screen removed
+Features kept: NF-UNSW 36 of 39, NF-CIC18 37-38, NF-TON 39 (nothing reached 0.95).
+
+## Results (mean over 23 families)
+| k | AUC xgb | AUC full | AUC classical | TPR@5%FPR xgb | full | classical |
+|---|---|---|---|---|---|---|
+| 0 | .9505 | .9096 | .9123 | .881 | .734 | .736 |
+| 5 | .9567 | .9277 | .9239 | .891 | .781 | .769 |
+| 20 | .9644 | .9400 | .9349 | .903 | .799 | .774 |
+| 50 | .9697 | .9457 | .9422 | .916 | .816 | .800 |
+
+- XGBoost vs Full: AUC +0.024 to +0.041 (Holm p <= 0.0005), TPR@5%FPR +0.10 to +0.15 (Holm p <= 0.0074). Larger than before.
+- Full vs parameter-matched classical: AUC -0.003 (k=0), +0.004, +0.005, +0.004 (k=5/20/50); only k=20 passes Holm (p = 0.037). TPR differences +0.012 to +0.025, none significant after Holm.
+
+## Reading
+- The screen did not remove the artifact. UNSW families stay at 0.95-0.99 zero-shot with TTL features dropped, so the testbed signature is spread over several correlated features, not one. Single-feature screening is not a valid fix; a fair novelty test needs a different source network, not feature deletion.
+- Genuinely hard cases are unchanged: NF-TON scanning (.66-.67 for all models), NF-TON mitm and ddos (XGB .90/.97 vs hybrids .71/.75), CIC18 Infilteration (~0.49, chance).
+- Across all four quantum experiments the hybrid sits about +0.004 AUC above the parameter-matched classical layer, usually with a confidence interval that touches zero. If real it is far below any practical threshold and far below XGBoost; I do not claim it as an advantage.
