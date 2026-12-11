@@ -16,7 +16,7 @@ def classify(cols):
     low = {c: c.lower() for c in cols}
     lab = [c for c in cols if low[c] == 'label']; att = [c for c in cols if low[c] == 'attack']
     if not lab or not att: sys.exit(f'Cannot find Label/Attack columns in: {cols}')
-    meta = [c for c in cols if re.search(r'ipv4|src_port|dst_port|start_milli|end_milli|start_sec|end_sec|timestamp', low[c])]
+    meta = [c for c in cols if re.search(r'^ipv4_(src|dst)_addr$|^l4_(src|dst)_port$|start_milli|end_milli|start_sec|end_sec|timestamp', low[c])]
     feat = [c for c in cols if c not in meta + lab + att]
     return lab[0], att[0], meta, feat
 def process(path):
