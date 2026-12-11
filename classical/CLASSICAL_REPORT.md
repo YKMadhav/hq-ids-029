@@ -20,7 +20,22 @@ Cited from memory, verify before use: Moustafa & Slay, UNSW-NB15 (MilCIS 2015); 
 ## Limits
 2-5 seeds; fixed hyperparameters for unsupervised and transfer experiments; 10-feature alignment is lossy and mixes Argus/CICFlowMeter/Zeek semantics; CIC is a subsample; no packet-level or temporal data; literature not read beyond abstracts.
 
-## Reference verification status (2026-12-08; no numbers borrowed)
-VERIFIED on the publisher page: Sharafaldin, Lashkari, Ghorbani. Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization. ICISSP 2018, vol. 1, pp. 108-116, DOI 10.5220/0006639801080116.
-PARTIAL (search-result listing only; publisher/dblp page blocked or not opened - confirm volume/pages before citing): Moustafa & Slay, UNSW-NB15, MilCIS 2015 (dblp key conf/milcis/MoustafaS15); Booij, Chiscop, Meeuwissen, Moustafa, den Hartog, ToN_IoT: The role of heterogeneity and the need for standardization of features and attack types in IoT network intrusion datasets, IEEE Internet of Things Journal 2022 (IEEE Xplore 9444348; dblp journals/iotj/BooijCMMH22); Engelen, Rimmer, Joosen, Troubleshooting an Intrusion Detection Dataset: the CICIDS2017 Case Study, IEEE S&P Workshops 2021 (dblp conf/sp/EngelenRJ21); Sarhan, Layeghy, Portmann, Towards a Standard Feature Set for NIDS Datasets (arXiv 2101.11315; journal version Mobile Networks and Applications).
+## Reference verification status (updated 2026-12-11; no numbers borrowed)
+Method: each record was opened on a page that returned bibliographic fields (publisher, university repository, arXiv, RePEc). dblp pages were refused by a bot-protection wall, so dblp was not used as a source. Fields I could not see on an opened page are marked UNCONFIRMED and must be checked by you.
+
+CONFIRMED on an opened page (all fields shown):
+- Sharafaldin, Lashkari, Ghorbani. Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization. ICISSP 2018, vol. 1, pp. 108-116, DOI 10.5220/0006639801080116 (publisher page, earlier session).
+- Booij, Chiscop, Meeuwissen, Moustafa, den Hartog. ToN_IoT: The Role of Heterogeneity and the Need for Standardization of Features and Attack Types in IoT Network Intrusion Data Sets. IEEE Internet of Things Journal 9(1), 485-496, 2022, DOI 10.1109/JIOT.2021.3085194 (University of Canberra research profile; the IEEE Xplore page returned empty).
+- Havlicek, Corcoles, Temme, Harrow, Kandala, Chow, Gambetta. Supervised learning with quantum-enhanced feature spaces. Nature 567(7747), 209-212, 2019, DOI 10.1038/s41586-019-0980-2 (RePEc listing).
+- Huang, Broughton, Mohseni, Babbush, Boixo, Neven, McClean. Power of data in quantum machine learning. Nature Communications 12(1), 2021, DOI 10.1038/s41467-021-22539-9 (RePEc listing; article number not shown there).
+- Schuld, Sweke, Meyer. The effect of data encoding on the expressive power of variational quantum machine learning models. arXiv:2008.08605v2 (2021-03-09), DOI 10.1103/PhysRevA.103.032430 (arXiv page). Replaces the vague "Schuld 2021" cited earlier.
+
+PARTLY CONFIRMED:
+- Engelen, Rimmer, Joosen. Troubleshooting an Intrusion Detection Dataset: the CICIDS2017 Case Study. IEEE Security and Privacy Workshops (SPW) 2021, pp. 7-12 (researchr listing), DOI 10.1109/spw53761.2021.00009 (imec repository listing). The two listings agree on title, authors, venue and year; I did not see a publisher page.
+- Sarhan, Layeghy, Portmann. Towards a Standard Feature Set for Network Intrusion Detection System Datasets. arXiv:2101.11315v2 (2021-05-15), DOI 10.1007/s11036-021-01843-0 (arXiv page). The arXiv page gives no journal line; the Springer DOI prefix and a search listing point to Mobile Networks and Applications, but volume and pages are UNCONFIRMED.
+- Moustafa & Slay. UNSW-NB15: a comprehensive data set for network intrusion detection systems. MilCIS 2015. The dataset owner's page (UNSW) lists it as the paper to cite but gives no DOI or pages; pages and DOI UNCONFIRMED.
+
+PREPRINTS (abstract pages only, not peer reviewed): Hossain et al., arXiv 2605.04407; Pinto et al., arXiv 2412.14021.
+
+Also noted: the UNSW page asks users of the NetFlow versions to cite Sarhan, Layeghy, Moustafa, Portmann (BDTA/WiCON 2020, Springer, p. 117).
 NOTE: I wrongly listed Alsaedi et al. (IEEE Access 2020) as the TON_IoT network paper earlier; that paper covers the TON_IoT telemetry data. Use Booij et al. for the network data.
