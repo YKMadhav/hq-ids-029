@@ -1,4 +1,4 @@
-"""Sample the NetFlow-v3 files (UNSW-NB15, CSE-CIC-IDS2018, ToN-IoT, BoT-IoT) to <= ~27 MB each.
+"""Sample the NetFlow v2 or v3 files (UNSW-NB15, CSE-CIC-IDS2018, ToN-IoT, BoT-IoT) to <= ~27 MB each.
 Run inside the folder that contains the extracted bags:   python3 make_v3_samples.py
 Needs: pandas, numpy.   RAM: ~1.5 GB for the 27M-row file.   Reads each big file twice.
 What it does per file:
@@ -60,6 +60,6 @@ def process(path):
                kept_balanced={k: int(v) for k, v in pd.Series(att_all[bal]).value_counts().items()}, kept_realistic={k: int(v) for k, v in pd.Series(att_all[real]).value_counts().items()})
     json.dump(rep, open(out.replace('.csv', '_report.json'), 'w'), indent=1)
 if __name__ == '__main__':
-    files = [f for f in glob.glob('**/NF-*-v3*.csv', recursive=True) if not f.endswith('_sample.csv')]
-    if not files: sys.exit("No NF-*-v3.csv found under this folder. cd into 'claude need' first.")
+    files = [f for f in glob.glob('**/NF-*-v[23]*.csv', recursive=True) if not f.endswith('_sample.csv')]
+    if not files: sys.exit("No NF-*-v2.csv or NF-*-v3.csv found under this folder. cd into 'claude need' first.")
     for f in sorted(files): process(f)
