@@ -17,3 +17,6 @@ Source-invariant features (feature dropping, benign-referenced normalisation, gr
 
 ## Status update 2026-12-12 (c)
 Direction 2 (Full vs matched classical at 50+50 shots, 10 seeds, 8 and 20 epochs, frozen-circuit and MLP controls): `benchmark/GAP_V3_RESULTS.md`. The earlier +0.020 gap fell to +0.006-0.010, and the Full hybrid is not distinguishable from a frozen random circuit or an MLP head.
+
+## Status update 2026-12-12 (d)
+Hardware robustness check done on ibm_kingston (Open Plan): `quantum/HARDWARE_RESULT.md`. AUC 0.9179 against 0.9165 exact (diff +0.0014, CI [-0.0026, +0.0054]).
