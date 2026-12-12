@@ -8,3 +8,6 @@ Also test whether benign traffic alone identifies the source (source classifier 
 
 ## 2. Synthetic multi-source dataset (plan: user's exported chat + HQ-IDS-029_dataset_plan.xlsx)
 Staged after direction 1. Pass mark must beat the cheap real baseline: 100-1,000 labelled flows from the target network (AUC about 0.91 / 0.97 in our results).
+
+## Status update 2026-12-12
+Direction 1 (cross-dataset novelty) was run on four NetFlow-v3 sources: `benchmark/NOVELTY_V3_RESULTS.md`. Result: removing the family from training makes no difference (the failure is source shift, not novelty). Still open: a source-invariant feature learner, and a held-out source that is not one of these four.
