@@ -11,3 +11,6 @@ Staged after direction 1. Pass mark must beat the cheap real baseline: 100-1,000
 
 ## Status update 2026-12-12
 Direction 1 (cross-dataset novelty) was run on four NetFlow-v3 sources: `benchmark/NOVELTY_V3_RESULTS.md`. Result: removing the family from training makes no difference (the failure is source shift, not novelty). Still open: a source-invariant feature learner, and a held-out source that is not one of these four.
+
+## Status update 2026-12-12 (b)
+Source-invariant features (feature dropping, benign-referenced normalisation, gradient-reversal adversary) were tested: `benchmark/INVARIANT_V3_RESULTS.md`. None improved zero-shot transfer; the source stayed readable (95-100%) in every representation. Still open: stronger adversaries or more source domains, and a held-out source outside these four.
