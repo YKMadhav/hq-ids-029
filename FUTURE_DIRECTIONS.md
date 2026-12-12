@@ -14,3 +14,6 @@ Direction 1 (cross-dataset novelty) was run on four NetFlow-v3 sources: `benchma
 
 ## Status update 2026-12-12 (b)
 Source-invariant features (feature dropping, benign-referenced normalisation, gradient-reversal adversary) were tested: `benchmark/INVARIANT_V3_RESULTS.md`. None improved zero-shot transfer; the source stayed readable (95-100%) in every representation. Still open: stronger adversaries or more source domains, and a held-out source outside these four.
+
+## Status update 2026-12-12 (c)
+Direction 2 (Full vs matched classical at 50+50 shots, 10 seeds, 8 and 20 epochs, frozen-circuit and MLP controls): `benchmark/GAP_V3_RESULTS.md`. The earlier +0.020 gap fell to +0.006-0.010, and the Full hybrid is not distinguishable from a frozen random circuit or an MLP head.
