@@ -3,12 +3,12 @@
 \newif\ifieee
 \IfFileExists{IEEEtran.cls}{\ieeetrue\documentclass[conference]{IEEEtran}}{\ieeefalse\documentclass[10pt,twocolumn]{article}\usepackage[margin=0.8in]{geometry}}
 \usepackage{booktabs}
-\usepackage{amsmath}
+\usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{hyperref}
 \input{generated_numbers}
 % shrink a table to the column width only when it is wider (never enlarge)
-\newcommand{\fit}[1]{#1}
+\usepackage{adjustbox}\newcommand{\fit}[1]{\adjustbox{max width=\linewidth}{#1}}
 
 \title{Does a Variational Quantum Layer Help Network Intrusion Detection? A Leakage-Audited, Cross-Dataset Negative Result}
 \ifieee
@@ -37,6 +37,30 @@ Contributions: (i) a leakage audit of UNSW-NB15~\cite{moustafa2015unsw} showing 
 \textbf{Why a quantum model may add nothing.} Supervised quantum models are kernel methods~\cite{schuld2021kernel}, with quantum feature maps defining the kernel~\cite{havlicek2019supervised,schuld2019feature}; classical random Fourier features~\cite{rahimi2007random} can approximate shallow variational models~\cite{landman2022classically}, and trainability can be limited by barren plateaus~\cite{mcclean2018barren}. These results motivate our use of classical kernel, nearest-neighbour and bypass controls with equally wide hyperparameter grids.
 
 \textbf{Methodological precedent.} Our protocol follows recommendations on benchmarking quantum models and avoiding evaluation pitfalls in security~\cite{bowles2024better,arp2022dos}, and the known problems of intrusion datasets~\cite{engelen2021troubleshooting}. One-class detectors use the support-estimation SVM~\cite{scholkopf2001estimating} and isolation forests~\cite{liu2008isolation}; the second evaluation dataset is CIC-IDS2017~\cite{sharafaldin2018toward}. The optimization experiment uses the Ising/QUBO encoding of combinatorial problems~\cite{lucas2014ising}, the quantum approximate optimization algorithm~\cite{farhi2014qaoa} and a relevance-minus-redundancy feature-selection objective~\cite{peng2005mrmr}.
+
+\section{Background and Theory}\label{sec:theory}
+\subsection{Hybrid quantum--classical classifiers}
+A flow is a feature vector $x\in\mathbb{R}^{d}$. The hybrid used throughout maps it through a classical encoder $e_\phi:\mathbb{R}^{d}\to[-\pi,\pi]^{n}$ with $n=4$ qubits (a two-layer network ending in $z=\pi\tanh(\cdot)$), prepares the state
+\begin{equation}
+|\psi(z)\rangle=U(\theta)\bigotimes_{i=1}^{n}R_y(z_i)\,|0\rangle^{\otimes n},
+\end{equation}
+measures $q_i(z)=\langle\psi(z)|Z_i|\psi(z)\rangle\in[-1,1]$, and classifies with a linear head $\hat p=\mathrm{softmax}(Wq+b)$. The ansatz $U(\theta)$ is the \emph{RealAmplitudes} layout: $L$ repetitions of a layer of $R_y(\theta_{l,i})$ rotations followed by a chain of CNOT gates, and a final rotation layer, so it has $n(L+1)$ trainable angles (twelve for $n=4$, $L=2$). The whole model is trained end to end by gradient descent on the cross-entropy loss; simulation is exact statevector arithmetic, so there is no shot noise unless stated.
+
+\subsection{What the circuit can and cannot represent}
+With a single angle-encoding layer, each $q_i$ is a trigonometric polynomial of degree one in every encoded angle~\cite{schuld2021encoding}: the circuit contributes a bounded, smooth, low-frequency non-linearity of $z$, with a handful of free angles. Three things could therefore explain any gain of the hybrid over a classical network: (i) the circuit's expressivity, (ii) the mere presence of a bounded non-linearity between encoder and head, and (iii) training dynamics of an additional layer. Our controls separate them. \emph{Bypassed} removes the circuit ($q=z$). \emph{Frozen} keeps the circuit but fixes $\theta$ at random values, so only the encoder and head train; it isolates the trained angles. The \emph{matched classical layer} replaces the circuit by a classical layer with the same number of parameters and a cosine non-linearity, isolating (i). The \emph{MLP head} is a larger classical non-linear layer. A circuit is credited with a benefit only if it beats all four.
+
+\subsection{Quantum kernels and the geometric difference}
+A fidelity kernel $k_Q(x,x')=|\langle\psi(x)|\psi(x')\rangle|^{2}$ turns the same state preparation into a kernel method~\cite{schuld2021kernel,havlicek2019supervised}. Whether it can beat a classical kernel $k_C$ on a data set with $N$ training points is bounded by the geometric difference~\cite{huang2021power}
+\begin{equation}
+g(K_C\|K_Q)=\sqrt{\bigl\|\sqrt{K_Q}\,K_C^{-1}\sqrt{K_Q}\bigr\|_\infty},
+\end{equation}
+where $K_C,K_Q$ are the Gram matrices on the training set: if $g$ is small compared with $\sqrt{N}$, the classical kernel can approximate the quantum one and no advantage is possible. As a classical control for kernel methods we use random Fourier features~\cite{rahimi2007random,landman2022classically}, which approximate a shift-invariant kernel with a finite random basis.
+
+\subsection{Evaluation measures}
+The area under the ROC curve, $\mathrm{AUC}=\Pr[s(x^{+})>s(x^{-})]$, measures ranking quality independently of any threshold. A deployed detector needs a threshold $\tau_\alpha$ chosen so that the false-positive rate on benign traffic is $\alpha$; we therefore also report recall at fixed false-positive rate. Models are compared with paired differences over seeds, $\Delta_s$, with an interval $\bar\Delta\pm t\,\hat\sigma_\Delta/\sqrt{S}$ for $S$ seeds (two-sided 95\% $t$ quantile), and, when several comparisons are made, Holm's step-down correction: for ordered $p$-values $p_{(1)}\le\dots\le p_{(m)}$ the adjusted value is $\tilde p_{(i)}=\max_{j\le i}\min\{1,(m-j+1)\,p_{(j)}\}$.
+
+\subsection{Source shift}
+A detector is trained on a source distribution $P_S(x,y)$ and applied to a target $P_T(x,y)$. If a domain classifier separates benign flows of the two networks with error $\varepsilon$, the proxy $\mathcal{A}$-distance $d_{\mathcal{A}}=2(1-2\varepsilon)$ approaches its maximum of two as $\varepsilon\to0$: the two benign distributions barely overlap, so a threshold fitted on the source says little about benign traffic on the target. This is why false-positive rate, not only AUC, collapses under shift, and why a small labelled target sample (which re-estimates the benign distribution and the threshold) helps so much.
 
 \section{Data and Protocol}
 \textbf{Dataset.} UNSW-NB15 official training (\offTrainRows{} flows, \offTrainAttackPct\% attack) and testing (\offTestRows{} flows, \offTestAttackPct\% attack after filtering) partitions~\cite{moustafa2015unsw}. Identifiers, labels, \texttt{attack\_cat} and the categorical fields \texttt{proto}, \texttt{service}, \texttt{state} are removed before tensor creation, leaving 39 numeric features. A smaller 5{,}000-flow sample is used for secondary experiments.
@@ -96,7 +120,7 @@ On the 5{,}000-flow sample, tree ensembles lead all neural and quantum models in
 \begin{table}[t]\centering\caption{Multiclass results on the 5{,}000-flow sample.}\label{tab:mc}\small\fit{\input{tab_multiclass}}\end{table}
 
 
-\section{Searching for a Quantum Advantage: Controlled Negative Results}
+\section{Searching for a Quantum Advantage: Controlled Negative Results}\label{sec:qa}
 Because the trained circuit gave no benefit, we asked whether any quantum model could, using exact simulation of four to twelve qubits and three pre-planned tests. All grids below were chosen with knowledge of the evaluation families and are therefore optimistic for quantum and classical detectors alike.
 
 \textbf{Kernel geometry.} Following Huang et al.~\cite{huang2021power}, the geometric difference between a classical kernel and a quantum kernel bounds any possible advantage; it must approach $\sqrt{N}=\gdSqrtN$ for $N=600$ training flows. For ZZ-feature-map fidelity kernels on four and eight qubits, the smallest difference to the best of eight classical kernels was between \gdLo{} and \gdHi{}, similar to the \gdRefLo--\gdRefHi{} between two \emph{classical} RBF kernels, and it did not grow at twelve qubits (\gdTwelveLo--\gdTwelveHi). On this representation no kernel advantage is possible.
@@ -129,7 +153,7 @@ Training on earlier CIC-IDS2017 days and testing on Wednesday to Friday (\tmpSee
 
 \begin{table}[t]\centering\caption{Supervised temporal split on CIC-IDS2017 (AUC).}\label{tab:tmp}\small\fit{\input{tab_temporal}}\end{table}
 
-\section{Quantum-Native Inputs}
+\section{Quantum-Native Inputs}\label{sec:qni}
 The experiments above feed classical flow features to quantum models. A fairer test of a quantum layer gives it input that is quantum. We examined two such inputs: classical telemetry from a quantum key distribution (QKD) link, and the quantum state of a received qubit. Both parts are limited by one fact: we could find no public data on real attacks against a quantum link, and the sandbox used for this work reaches only code repositories and package registries. Wherever attacks appear below, they are our own hypothetical models layered on the most real background we could obtain.
 
 \subsection{Real QKD telemetry with injected attacks}
@@ -157,6 +181,53 @@ A concrete quantum-safe monitoring question is whether a passive sensor can tell
 
 \begin{table*}[t]\centering\caption{Measured TLS~1.3 handshake bytes. Server$\to$client bytes by certificate type.}\label{tab:hs}\small\fit{\input{tab_handshake}}\end{table*}
 
+\section{Extended Classical Study}\label{sec:classical}
+Before any quantum model, we measured how far classical detectors go on UNSW-NB15 and which choices matter. Two protocols are used: a stratified random split of the deduplicated official data (``random''), and the official train-to-test partition (``official'').
+
+\subsection{Model coverage and tuning}
+Ten families (logistic regression, decision tree, $k$-NN, Gaussian naive Bayes, AdaBoost, random forest, extra trees, histogram gradient boosting, XGBoost, MLP) were tuned with an equal random-search budget on a validation split (Table~\ref{tab:xtune}). Tuning raises accuracy by \xTuneMeanA{} percentage points on average on the random split and \xTuneMeanB{} on the official split, with the largest single gain \xTuneMaxA{} and \xTuneMaxB{}; for the four strongest families (XGBoost, histogram gradient boosting, random forest, extra trees) the change is at most \xTuneTopMaxA{} and \xTuneTopMaxB{} points. Tuning therefore matters for weak models and hardly at all for the models a quantum layer has to beat. Over \xSeedN{} seeds XGBoost reaches \xXgbAcc\,$\pm$\,\xXgbSd\% accuracy (Table~\ref{tab:xseeds}). Further families (LDA, QDA, a calibrated linear SVM, an RBF-SVM on 20{,}000 flows, soft voting and stacking) do not exceed gradient boosting; their latency and size are in Table~\ref{tab:xextra}.
+
+\begin{table}[t]\centering\caption{Accuracy (\%) of ten families, default against tuned hyperparameters.}\label{tab:xtune}\small\fit{\input{tab_xtune}}\end{table}
+\begin{table}[t]\centering\caption{Five-seed accuracy and AUC on the random split.}\label{tab:xseeds}\small\fit{\input{tab_xseeds}}\end{table}
+\begin{table*}[t]\centering\caption{Additional model families: accuracy, AUC, single-flow latency and model size.}\label{tab:xextra}\small\fit{\input{tab_xextra}}\end{table*}
+
+\textbf{Unsupervised and label-limited detectors.} Detectors trained on benign flows only (isolation forest, one-class SVM, $k$-means distance, Gaussian mixture, PCA reconstruction, autoencoder) reach AUC \xUnsupLo{} to \xUnsupHi{}, well below supervised models; XGBoost trained on a few labels already ranks better (Table~\ref{tab:xunsup}).
+
+\begin{table}[t]\centering\caption{Unsupervised benign-only detectors and XGBoost with a fraction of the labels (AUC).}\label{tab:xunsup}\small\fit{\input{tab_xunsup}}\end{table}
+
+\subsection{Thresholds and operating points}
+A fixed threshold of one half gives a false-positive rate of \xFixedFprB\% on the official split. A threshold chosen on benign validation flows for a one percent target gives \xCalFprB\% there (Table~\ref{tab:xthresh}): the target is missed because the validation set shares the training distribution. Accuracy and AUC alone therefore hide the quantity a SOC cares about.
+
+\begin{table}[t]\centering\caption{XGBoost recall and false-positive rate (\%) under five threshold rules.}\label{tab:xthresh}\small\setlength{\tabcolsep}{3pt}\fit{\input{tab_xthresh}}\end{table}
+
+\subsection{Shortcuts in the data}
+Dropping groups of connection-tracking and TTL/window fields lowers official-split accuracy by at most \xArtDropB{} points (Table~\ref{tab:xartifact}), so these fields are used but replaceable. On ToN-IoT the labels follow the attacker's IP range: of \tonRaw{} flows (\tonAtkRaw\% attacks) \tonClean{} remain after deduplication and only \tonNoIP{} are distinct when IP and port are ignored. XGBoost scores \tonAccNoIP\% without IP and port, \tonAccWithIP\% with them, and \tonAccOnlyIP\% (AUC \tonAucOnlyIP{}) from IP and port alone (Table~\ref{tab:xton}); a model can score perfectly without seeing any traffic behaviour. Leaving one ToN-IoT attack family out of training, the detector still recovers on average \tonLoMean\% of it (from \tonLoMin\% to \tonLoMax\%).
+
+\begin{table}[t]\centering\caption{Accuracy after removing groups of fields (random and official split, \%).}\label{tab:xartifact}\small\fit{\input{tab_xartifact}}\end{table}
+\begin{table}[t]\centering\caption{XGBoost on ToN-IoT with and without network addresses.}\label{tab:xton}\small\fit{\input{tab_xton}}\end{table}
+
+\subsection{Grouped splits}
+Holding out whole destination IPs of ToN-IoT gives \xGrpDst\% accuracy on average with a worst fold of \xGrpDstMin\% (Table~\ref{tab:xgroup}), about \xGrpGap{} points below the random split; holding out all UNSW-NB15 TCP flows gives \xGrpTcp\%. A random split overstates generalisation to unseen hosts and protocols.
+
+\begin{table}[t]\centering\caption{Accuracy of XGBoost when hosts or protocols are held out.}\label{tab:xgroup}\small\fit{\input{tab_xgroup}}\end{table}
+
+\subsection{Three datasets, ten shared features}
+Before the NetFlow files were available, we aligned ten flow statistics (duration, packet and byte counts, rates, mean packet sizes) across UNSW-NB15, CIC-IDS2017-style and ToN-IoT data. In-domain AUC is \xCrossIn{} on average, but across datasets it ranges from \xCrossLo{} to \xCrossHi{} for XGBoost, and \xCrossBelow{} of \xCrossPairs{} pairs fall below chance (Table~\ref{tab:xcross}): the learned ranking reverses in another testbed. Aligning the unlabelled target (per-dataset standardisation, quantile mapping, CORAL, shape-only features) moves mean XGBoost AUC only from \xTfRaw{} to \xTfZ{} for standardisation; 100 labelled target flows reach \xTfFewA{} and 1{,}000 reach \xTfFewB{} (Table~\ref{tab:xtransfer}). The ten-feature mapping is lossy (the three exporters define some fields differently), which motivated the common-schema NetFlow study in Section~\ref{sec:nf}.
+
+\begin{table}[t]\centering\caption{AUC for training on one dataset and testing on another, ten shared features.}\label{tab:xcross}\small\fit{\input{tab_xcross}}\end{table}
+\begin{table}[t]\centering\caption{Mean cross-dataset AUC for transfer fixes.}\label{tab:xtransfer}\small\fit{\input{tab_xtransfer}}\end{table}
+
+\subsection{Calibration under shift}
+On a new network a fixed threshold gives a mean false-positive rate of \xFixedFprNew\%. With \xCalK{} labelled target flows and a one percent target the mean rate is \xCalFpr\% at AUC \xCalAuc{} (Table~\ref{tab:xcalib}); with only 100 labels the threshold cannot resolve a one percent target.
+
+\begin{table*}[t]\centering\caption{Threshold calibration across networks (means over transfer pairs and seeds; rates in \%).}\label{tab:xcalib}\small\fit{\input{tab_xcalib}}\end{table*}
+
+\subsection{Active labelling, drift monitoring, evasion and feature stability}
+\textbf{Active labelling.} With $k=\xActK$ labelled target flows, random selection reaches AUC \xActRand{} against \xActUnc{} for uncertainty sampling (Table~\ref{tab:xactive}): the flows a model is least sure about are unrepresentative of the target. \textbf{Drift.} Without labels, the mean Kolmogorov--Smirnov distance between source and target features tracks the AUC loss (Spearman correlation \xDriftKs{}), while mean model confidence is a weaker signal (\xDriftConf{}). \textbf{Evasion.} Under random bounded perturbations of the log-scaled features, tree models are evaded in at most \xEvXgb\% of attacks, a logistic regression in \xEvLogLo\% to \xEvLogHi\% (Table~\ref{tab:xevasion}); the perturbations ignore physical consistency between features, so these are indicative only. \textbf{Feature stability.} Each dataset relies on a different leading feature: \xTopUnsw{} for UNSW-NB15 (\xTopUnswShare\% of gain), \xTopTon{} for ToN-IoT (\xTopTonShare\%) and \xTopCic{} for CSE-CIC-IDS2018 (\xTopCicShare\%). Importance ranks agree only weakly across datasets (Spearman \xRankLo{} to \xRankHi{}).
+
+\begin{table}[t]\centering\caption{Mean AUC for five label-selection strategies.}\label{tab:xactive}\small\fit{\input{tab_xactive}}\end{table}
+\begin{table}[t]\centering\caption{Evasion success (\%) under bounded random perturbation of size $\epsilon$ in log scale.}\label{tab:xevasion}\small\fit{\input{tab_xevasion}}\end{table}
+
 \section{Four NetFlow Datasets: Audit and Cross-Dataset Transfer}\label{sec:nf}
 A single-dataset protocol cannot say whether a detector works on a new network. We therefore rebuilt the evaluation on the NetFlow~v3 conversions~\cite{sarhan2022standard,luay2025temporal} of UNSW-NB15, ToN-IoT~\cite{booij2022toniot}, BoT-IoT and CSE-CIC-IDS2018, which share one set of 47 model features. IP addresses, ports and timestamps were excluded from the features. Exact duplicates were removed first on the behavioural features, and groups of identical feature vectors with conflicting labels were then dropped (Table~\ref{tab:scdedup}). Only \scKeepLo\% to \scKeepHi\% of the flows survive, out of \scFlowsM{} million, so the raw files are mostly repetition.
 
@@ -181,6 +252,39 @@ A single-dataset protocol cannot say whether a detector works on a new network. 
 
 \begin{table}[t]\centering\caption{One trained hybrid: exact simulation, sampled simulation and hardware.}\label{tab:schw}\small\setlength{\tabcolsep}{3pt}\fit{\input{tab_schw}}\end{table}
 
+\section{Quantum Evaluation on the Rebuilt Pipeline}\label{sec:qrebuilt}
+The earlier quantum experiments (Section~\ref{sec:qa}) used the original UNSW-NB15 pipeline. We repeated the evaluation on a rebuilt, audited pipeline (deduplicated data, grouped statistics, exact statevector simulator validated against PennyLane and Qiskit) on four data sets: UNSW-NB15 (original and NetFlow) , ToN-IoT (NetFlow) and CSE-CIC-IDS2018 (NetFlow). All differences are paired over seeds with 95\% intervals.
+
+\subsection{Ablation and matched controls}
+Over \qAblSeeds{} seeds, the trained circuit (Full) and a bypassed circuit differ by at most \qAblFbMax{} AUC, and Full and a frozen random circuit by at most \qAblFfMax{} (Table~\ref{tab:qabl}). XGBoost exceeds Full by between \qAblXfMin{} and \qAblXfMax{} AUC on every data set. Against a classical layer with the same twelve trainable parameters, Full is ahead by \qCtrlClsMin{} to \qCtrlClsMax{} AUC; against an MLP head the difference runs from \qCtrlMlpMin{} to \qCtrlMlpMax{} (Table~\ref{tab:qctrl}). These differences are small, change sign with the control and the data set, and are far below the XGBoost margin.
+
+\begin{table}[t]\centering\caption{AUC differences with 95\% intervals over seeds: circuit ablation and comparison with XGBoost.}\label{tab:qabl}\small\setlength{\tabcolsep}{3pt}\fit{\input{tab_qabl}}\end{table}
+\begin{table}[t]\centering\caption{Full hybrid against parameter-matched classical layer and MLP head (wins out of seeds in brackets).}\label{tab:qctrl}\small\setlength{\tabcolsep}{3pt}\fit{\input{tab_qctrl}}\end{table}
+
+\subsection{Kernel methods, circuit size and noise}
+A fidelity quantum kernel differs from an RBF-SVM by between \qKernLo{} and \qKernHi{} AUC across data sets and qubit counts, and from a random-Fourier-feature control with the same feature budget by amounts of either sign (Table~\ref{tab:qkern}). Changing the circuit size (four to eight qubits, two to four repetitions) moves the gap to a frozen circuit by at most \qSwFrMax{} AUC (Table~\ref{tab:qsweep}). Simulated gate noise, finite shots and readout correction reduce AUC by at most \qNoiseMax{} (Table~\ref{tab:qnoise}), consistent with the hardware check in Section~\ref{sec:hw}.
+
+\begin{table}[t]\centering\caption{Quantum fidelity kernel against RBF-SVM and a random-Fourier-feature control (AUC difference, 95\% interval).}\label{tab:qkern}\small\setlength{\tabcolsep}{3pt}\fit{\input{tab_qkern}}\end{table}
+\begin{table}[t]\centering\caption{Circuit size and depth sweep.}\label{tab:qsweep}\small\setlength{\tabcolsep}{3pt}\fit{\input{tab_qsweep}}\end{table}
+\begin{table}[t]\centering\caption{Hybrid AUC under simulated gate noise, shot noise and readout correction.}\label{tab:qnoise}\small\fit{\input{tab_qnoise}}\end{table}
+
+\subsection{Label-limited and novel-family detection}
+With few labelled target flows, the hybrid trails XGBoost by about \qFewXgb{} AUC on average and is indistinguishable from the matched classical layer (Table~\ref{tab:qfew}). Holding each of \qNovFam{} attack families out of training and giving the model zero to fifty labelled examples of it, XGBoost leads the hybrid by \qNovXfLo{} to \qNovXfHi{} AUC at every shot count (Table~\ref{tab:qnov}). Zero-shot, the picture is mixed and near chance: averaged over \qZsN{} family splits, Full exceeds the bypassed model by \qZsFb{} and the frozen circuit by \qZsFf{}, while XGBoost is \qZsXf{} relative to Full, because it commits more strongly to source-specific shortcuts (Appendix Table~\ref{tab:qzs}). None of these zero-shot scores amounts to useful detection.
+
+\begin{table}[t]\centering\caption{Few-label transfer to a new network: AUC differences with Holm-corrected $p$.}\label{tab:qfew}\small\setlength{\tabcolsep}{3pt}\fit{\input{tab_qfew}}\end{table}
+\begin{table}[t]\centering\caption{Leave-one-family-out detection with $k$ labelled examples of the held-out family.}\label{tab:qnov}\small\setlength{\tabcolsep}{3pt}\fit{\input{tab_qnov}}\end{table}
+
+\section{Discussion}\label{sec:discussion}
+\textbf{What the evidence supports.} Three conclusions are supported by controls and by paired statistics. First, reported detection accuracy on public data is dominated by properties of the data set, not of the model: duplicates inflate scores, labels follow addresses in one data set, and a classifier recovers the source network from benign flows almost perfectly (Section~\ref{sec:nf}). Second, detectors do not transfer across networks even when all sources share one feature schema, and removing an attack family from training changes little compared with changing the network; a small labelled sample from the target network repairs most of the loss. Third, a four-qubit variational layer matches comparable classical layers and loses to gradient boosting on every test we ran, in noiseless simulation, under simulated noise and on real hardware.
+
+\textbf{What it does not show.} The result does not say that quantum models cannot help intrusion detection. It concerns one family of small circuits, a limited training budget, flow-level tabular features and simulated or lightly noisy execution. Larger circuits, other data encodings, or inputs that are natively quantum are outside it; the quantum-native inputs of Section~\ref{sec:qni} were tested on simulated sources only. We also did not test streaming or packet-level data, nor timestamps.
+
+\textbf{Why the quantum layer is hard to credit.} With angle encoding, the circuit adds a bounded, low-frequency non-linearity with twelve free angles on top of a trained encoder (Section~\ref{sec:theory}). Frozen, bypassed, matched classical and MLP variants capture the same effect. The small positive edge of Full over the twelve-parameter classical layer is of the order of other differences among classical heads, so it is not evidence of a distinct quantum contribution, and in no test does it come near the gap to XGBoost.
+
+\textbf{Implications for practice.} A detector's validation protocol should be as demanding as its model: deduplicate before splitting, remove address fields, report cross-network performance, and set thresholds on a sample from the deployment network. Efforts to improve detection are better spent on source-invariant data and on cheap target-side labelling than on model class.
+
+\textbf{Future work.} Remaining directions are a held-out attack type from an entirely different source network (which needs a verified label mapping between data sets), a stronger invariance attempt with more source domains and a tuned adversary, and larger-scale hardware runs.
+
 \section{Threats to Validity}
 \textbf{Random partition, limited grouping.} The official UNSW-NB15 partitions are a random split of the same captures and the files carry no timestamps or host identifiers, so no temporal split of UNSW-NB15 was possible; absolute numbers will overstate performance on new networks. Attack-family hold-out (one seed per family) and a day-level split of a CIC-IDS2017 sample were added, but the day split uses file-name days only, the CIC sample is a subsample (benign flows capped per file), and we did not split by host or session. \textbf{Simulator, with one hardware inference check.} Training and all comparisons are simulated; hardware was used only to run one trained model on \scHwN{} flows (Section~\ref{sec:hw}). \textbf{Hypothetical quantum-link attacks.} The QKD attacks and the quantum-state priors are our own models; only the QKD background trace and the packet datasets are real, and the QKD trace has no licence, so it is not redistributed. A cross-dataset study on a common NetFlow schema is reported in Section~\ref{sec:nf}, but the UNSW-NB15 to CIC-IDS2017 alignment above remains withdrawn: all fields of the aligned samples can now be regenerated from raw files, but \alignAmbig{} of \alignRows{} labels are ambiguous in the raw data, several fields (packet rate, TCP window, inter-arrival times) are defined differently by the two flow exporters, and the CIC subset mirrors the UNSW class order. All kernel and detector grids were chosen after seeing the evaluation families, which is optimistic for quantum and classical detectors alike; the one-seed-per-family hold-out has no confidence intervals. \textbf{Hyperparameters.} Models use fixed recipes without per-model tuning; the angle-embedding feature map was chosen in an earlier exploratory comparison on this corpus whose selection data we cannot rule out overlapped the test data, which if anything favours the quantum model. The hybrid and MLP recipes differ; the bypassed control isolates the circuit under an identical recipe. \textbf{Parameter count.} The trained circuit adds \paramsVqc{} parameters to \paramsMlp{}. \textbf{Prevalence shift} between training and test affects accuracy and false-positive rate. \textbf{Float determinism.} Results are bit-reproducible only for a fixed thread count (1 vs.\ 2 threads change the sum of predicted probabilities by \threadSumPDiff{} but, in a three-epoch probe, not accuracy: \threadAccOne\% vs.\ \threadAccTwo\%); we pin one thread.
 
@@ -190,11 +294,16 @@ After removing duplicate-induced leakage and adding trivial baselines, a trained
 \section*{Reproducibility}
 \texttt{reproduce.sh} (Python 3.11, pinned dependencies, one thread) regenerates all results; \texttt{scripts/generate\_paper\_numbers.py} writes every macro and table in this paper. Repeated runs of each experiment produced bit-identical result files (timing columns excluded) once one seeding bug in the zero-day script was fixed. Data are the public UNSW-NB15 files; \texttt{results/RUN\_MANIFEST.json} records versions and file hashes.
 
+\appendix
+\section{Additional Tables}\label{app:tables}
+\begin{table}[h]\centering\caption{Zero-shot detection of a held-out attack family (six family splits): AUC difference of Full against comparison models.}\label{tab:qzs}\small\setlength{\tabcolsep}{3pt}\fit{\input{tab_qzs}}\end{table}
+
 \ifieee\else\footnotesize\setlength{\itemsep}{0pt}\fi
 \begin{thebibliography}{9}
 \bibitem{huang2021power} H.-Y.~Huang, M.~Broughton, M.~Mohseni, R.~Babbush, S.~Boixo, H.~Neven, and J.~R.~McClean, ``Power of data in quantum machine learning,'' \emph{Nat.\ Commun.}, vol.~12, 2631, 2021.
 \bibitem{tang2019quantum} E.~Tang, ``A quantum-inspired classical algorithm for recommendation systems,'' in \emph{Proc.\ ACM STOC}, 2019, pp.~217--228.
 \bibitem{moustafa2015unsw} N.~Moustafa and J.~Slay, ``UNSW-NB15: a comprehensive data set for network intrusion detection systems,'' in \emph{Proc.\ MilCIS}, 2015.
+\bibitem{schuld2021encoding} M.~Schuld, R.~Sweke, and J.~J.~Meyer, ``The effect of data encoding on the expressive power of variational quantum machine learning models,'' arXiv:2008.08605, 2020.
 \bibitem{schuld2020circuit} M.~Schuld, A.~Bocharov, K.~M.~Svore, and N.~Wiebe, ``Circuit-centric quantum classifiers,'' \emph{Phys.\ Rev.\ A}, vol.~101, 032308, 2020.
 \bibitem{cerezo2021variational} M.~Cerezo \emph{et al.}, ``Variational quantum algorithms,'' \emph{Nat.\ Rev.\ Phys.}, vol.~3, pp.~625--644, 2021.
 \bibitem{arp2022dos} D.~Arp \emph{et al.}, ``Dos and don'ts of machine learning in computer security,'' in \emph{Proc.\ USENIX Security}, 2022, pp.~3971--3988.

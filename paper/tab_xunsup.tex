@@ -1,0 +1,16 @@
+\begin{tabular}{lrr}
+\toprule
+Detector & AUC random & AUC official \\
+\midrule
+XGBoost, 0.5\% labels & 0.952 & 0.918 \\
+XGBoost, 1.0\% labels & 0.960 & 0.941 \\
+XGBoost, 20.0\% labels & 0.978 & 0.967 \\
+XGBoost, 5.0\% labels & 0.972 & 0.958 \\
+Benign-only: autoencoder recon & 0.761 & 0.809 \\
+Benign-only: gmm nll & 0.719 & 0.673 \\
+Benign-only: isolation forest & 0.746 & 0.714 \\
+Benign-only: kmeans dist & 0.750 & 0.762 \\
+Benign-only: oneclass svm & 0.585 & 0.595 \\
+Benign-only: pca recon & 0.678 & 0.693 \\
+\bottomrule
+\end{tabular}
