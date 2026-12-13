@@ -1,0 +1,9 @@
+# NetFlow-v2 retest: identical 39-feature schema across datasets (classical/netflow_cross.py; outputs classical/netflow/)
+Data: stratified samples (<=28MB) of NF-UNSW-NB15-v2, NF-ToN-IoT-v2, NF-CSE-CIC-IDS2018-v2 made by make_samples.py (IP/port dropped). Exact duplicates removed: UNSW 159,455 -> 38,309 (attack 18%); TON 192,696 -> 57,198 (82%); CIC18 173,024 -> 110,520 (13.7%). Sampling kept rare attack classes (min 1,500), so prevalence in these samples is NOT the real prevalence (full-file attack share: UNSW 4%, TON 64%, CIC18 12%).
+Single-feature screen (AUC): UNSW MIN_TTL .98, MAX_TTL .98, MIN_IP_PKT_LEN .96 (testbed TTL artifact); CIC18 DURATION_IN .94; TON max single feature .63.
+In-domain (3 seeds): XGB/RF AUC .990/.989, bal.acc .969, FPR .032; LogReg AUC .954.
+Zero-shot cross-dataset, mean over 6 pairs, AUC: raw XGB .44 / RF .54 / LR .53; per-dataset z-score XGB .41 / RF .46 / LR .56; z-score without 9 testbed-prone features (TTL, TCP window, DNS id/ttl, FTP, ICMP) XGB .53 / RF .56 / LR .48. Multi-source: XGB .44.
+Per-pair XGB AUC (z-score, no testbed feats): CIC18->TON .64, CIC18->UNSW .51, TON->CIC18 .44, TON->UNSW .26, UNSW->CIC18 .76, UNSW->TON .59.
+Few labelled target flows (XGB, mean over pairs): 100 labels AUC .947; 1,000 labels AUC .978. Threshold calibrated on held-out benign target flows: 1,000 labels @1% target -> FPR .010, recall .71; @5% -> FPR .044, recall .91. 100 labels @1% -> FPR .043 (cannot resolve 1%).
+Conclusion: a shared schema does NOT make detectors transfer (AUC .41-.56, below chance for tree models). The failure is the testbeds, not our feature mapping. Few-label adaptation + calibration still works.
+Caveats: 3 seeds; fixed hyperparameters; samples not full data; dedup after sampling; CSE-CIC-IDS2018 replaces CIC-IDS2017; few-label evaluation is within the target testbed.

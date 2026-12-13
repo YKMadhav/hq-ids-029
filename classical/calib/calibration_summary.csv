@@ -1,0 +1,8 @@
+method,k,alpha,auc,recall,fpr_mean,fpr_median,fpr_p90
+fixed_0.5,0,0.0,0.549,0.482,0.464,0.567,0.761
+source_val_threshold,0,0.01,0.549,0.382,0.239,0.09,0.575
+source_val_threshold,0,0.05,0.549,0.493,0.453,0.534,0.819
+target_calibrated,100,0.01,0.874,0.39,0.041,0.029,0.097
+target_calibrated,100,0.05,0.874,0.39,0.041,0.029,0.097
+target_calibrated,1000,0.01,0.963,0.516,0.011,0.008,0.023
+target_calibrated,1000,0.05,0.963,0.815,0.055,0.052,0.073
