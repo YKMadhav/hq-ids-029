@@ -1,0 +1,16 @@
+# Environment used to produce the committed results of the rebuilt pipeline (classical/, benchmark/, quantum/).
+# Python 3.13.x on Linux x86-64 (2 CPU cores). Newer or older minor versions usually work, but expect tiny float differences.
+# The ORIGINAL pipeline (src/, experiments/, qadv/, reproduce.sh) has its own pins in ../requirements.txt and needs Python 3.11.
+numpy==2.5.3
+pandas==3.0.5
+scipy==1.18.1
+scikit-learn==1.9.1
+xgboost==3.4.1
+torch==2.15.0
+pennylane==0.45.1
+pennylane-lightning==0.45.0
+qiskit==2.6.3
+qiskit-aer==0.18.4
+qiskit-ibm-runtime==0.52.1
+matplotlib==3.11.2
+pytest==9.1.1

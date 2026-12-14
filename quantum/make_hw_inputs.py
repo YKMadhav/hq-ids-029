@@ -1,7 +1,7 @@
 """Train the Full hybrid on one pair of the v3 novelty protocol (50+50 shots), export what is needed to rerun its quantum layer on hardware.
 Pair: family DDoS held out of training, target NF3_TON, seed 0, 20 epochs. Test set: 200 attack + 200 benign target flows (never trained on)."""
-import sys, numpy as np, torch
-sys.path.insert(0, '/home/claude/hq-ids-029/benchmark'); sys.path.insert(0, '/home/claude/hq-ids-029/quantum')
+import os, sys, numpy as np, torch
+_r = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, f'{_r}/benchmark'); sys.path.insert(0, f'{_r}/quantum')
 import bcommon3 as B, qcommon as Q
 from sklearn.metrics import roc_auc_score
 F, T, seed, K, NTR, NCAL, SHOT_W, EP = 'DDoS', 'NF3_TON', 0, 50, 8000, 300, 10.0, 20

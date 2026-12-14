@@ -1,0 +1,137 @@
+{
+ "note": "Inputs are matched by SHA-256, so file prefixes added by downloads or uploads do not matter. data_external/ is git-ignored.",
+ "files": [
+  {
+   "group": "classical_raw",
+   "name": "UNSW_NB15_training-set_part1.csv",
+   "sha256": "04ef5e2d9a4bcf8d2d7e29d326ada3ccf1693efbaab55ad709582e5e736adffb",
+   "bytes": 17321374,
+   "role": "official training set, first half (rows 1-87,670)",
+   "source": "Official UNSW-NB15 CSVs (UNSW Canberra Cyber): https://research.unsw.edu.au/projects/unsw-nb15-dataset"
+  },
+  {
+   "group": "classical_raw",
+   "name": "UNSW_NB15_training-set_part2.csv",
+   "sha256": "77e6d7be8603027204fdbb454b183ab507436e17f8ec1774f5e61da3771ea056",
+   "bytes": 14796686,
+   "role": "official training set, second half (has its own header line)",
+   "source": "Official UNSW-NB15 CSVs (UNSW Canberra Cyber): https://research.unsw.edu.au/projects/unsw-nb15-dataset"
+  },
+  {
+   "group": "classical_raw",
+   "name": "UNSW_NB15_testing-set.csv",
+   "sha256": "734fe6642edf758f7c94d7d9149426b49d202fe8e7bf0bef47392489c3c0a559",
+   "bytes": 15380800,
+   "role": "official testing set (82,332 flows)",
+   "source": "Official UNSW-NB15 CSVs (UNSW Canberra Cyber): https://research.unsw.edu.au/projects/unsw-nb15-dataset"
+  },
+  {
+   "group": "classical_raw",
+   "name": "cicids2017_raw.csv",
+   "sha256": "03ba3626a0f9bb73b90c56772893e68b0577285130891cd7d811542c17b032dd",
+   "bytes": 19868205,
+   "role": "56,661-row sample of CIC-IDS2017 (a sample, not the full data set); hash also recorded in data/aligned_data_manifest.json",
+   "source": "CIC-IDS2017, https://www.unb.ca/cic/datasets/ids-2017.html (the owner supplied this sample)"
+  },
+  {
+   "group": "classical_raw",
+   "name": "train_test_network.csv",
+   "sha256": "26ddc513552de36de6428b2e578efaed2b57504c716dfba847cc0109a64e1974",
+   "bytes": 29902775,
+   "role": "ToN_IoT train_test_network.csv (211,043 flows)",
+   "source": "ToN_IoT, UNSW Canberra: Train_Test_datasets folder; file Train_Test_Network.csv"
+  },
+  {
+   "group": "nf2_legacy",
+   "name": "NF-UNSW-NB15-v2_sample.csv",
+   "sha256": "01c99924de1854bb9ebe68bd6cf7d9395345a8dd17309152970f1340242a90a2",
+   "bytes": 26623590,
+   "role": "LEGACY v2 sampler output (first sampler, Dec 8 2026; has a sample_weight column; sampler code was not preserved, so these three files are frozen inputs)",
+   "source": "NetFlow v2 sources: https://staff.itee.uq.edu.au/marius/NIDS_datasets/"
+  },
+  {
+   "group": "nf2_legacy",
+   "name": "NF-ToN-IoT-v2_sample.csv",
+   "sha256": "027f6c9f6a91168b3855af20643d02fdfbb188387c05fe12ce4cb719fe40e128",
+   "bytes": 26637193,
+   "role": "LEGACY v2 sampler output (first sampler, Dec 8 2026; has a sample_weight column; sampler code was not preserved, so these three files are frozen inputs)",
+   "source": "same"
+  },
+  {
+   "group": "nf2_legacy",
+   "name": "NF-CSE-CIC-IDS2018-v2_sample.csv",
+   "sha256": "c460647744f32ac30f6ce6985699fe42242ea5d347428f95ae75643a9e3c26cc",
+   "bytes": 26635510,
+   "role": "LEGACY v2 sampler output (first sampler, Dec 8 2026; has a sample_weight column; sampler code was not preserved, so these three files are frozen inputs)",
+   "source": "same"
+  },
+  {
+   "group": "nf2",
+   "name": "NF-UNSW-NB15-v2_sample.csv",
+   "sha256": "a457e815eba000308fa277a203425daf3a4f97712bde589d081fb56eb9cbba02",
+   "bytes": 13913442,
+   "role": "NEW v2 sampler output (data_prep/make_v3_samples.py run on v2 files, Dec 11 2026; has a pool column)",
+   "source": "NetFlow v2 sources: https://staff.itee.uq.edu.au/marius/NIDS_datasets/"
+  },
+  {
+   "group": "nf2",
+   "name": "NF-ToN-IoT-v2_sample.csv",
+   "sha256": "6352b43df3ab00a77e1fd7ff250c2f9dd736a5189016dc0c596e82fb01563968",
+   "bytes": 17492872,
+   "role": "NEW v2 sampler output (data_prep/make_v3_samples.py run on v2 files, Dec 11 2026; has a pool column)",
+   "source": "same"
+  },
+  {
+   "group": "nf2",
+   "name": "NF-CSE-CIC-IDS2018-v2_sample.csv",
+   "sha256": "ca7ffb7ee510e75aaa3823edfdd6908d7f891f09a268a1acc3d2490e9a12c0b4",
+   "bytes": 18443951,
+   "role": "NEW v2 sampler output (data_prep/make_v3_samples.py run on v2 files, Dec 11 2026; has a pool column)",
+   "source": "same"
+  },
+  {
+   "group": "nf3",
+   "name": "NF-UNSW-NB15-v3_sample.csv",
+   "sha256": "9bacdc5c57690dc3a33f9b4e9c56c1e1de7cb17fb9b3fb662f9e327ae709508e",
+   "bytes": 23978435,
+   "role": "v3 sampler output (data_prep/make_v3_samples.py run on NetFlow v3 files, Dec 12 2026; has a pool column)",
+   "source": "NetFlow v3 sources (UQ NIDS datasets page)"
+  },
+  {
+   "group": "nf3",
+   "name": "NF-ToN-IoT-v3_sample.csv",
+   "sha256": "586fd591e5912e731855983fb6a67c25de75c1621ba6699ab5bf5ed3ede40a33",
+   "bytes": 22752965,
+   "role": "v3 sampler output (data_prep/make_v3_samples.py run on NetFlow v3 files, Dec 12 2026; has a pool column)",
+   "source": "same"
+  },
+  {
+   "group": "nf3",
+   "name": "NF-BoT-IoT-v3_sample.csv",
+   "sha256": "8f008b5167235456b95937ee45ac0cba771d536693e2855fb730c620bb264f37",
+   "bytes": 13797558,
+   "role": "v3 sampler output (data_prep/make_v3_samples.py run on NetFlow v3 files, Dec 12 2026; has a pool column)",
+   "source": "same"
+  },
+  {
+   "group": "nf3",
+   "name": "NF-CICIDS2018-v3_sample.csv",
+   "sha256": "619b9f696122aac0251c844c82b3eb3d7e0e574e4e0264adf539cef436854cc6",
+   "bytes": 23411345,
+   "role": "v3 sampler output (data_prep/make_v3_samples.py run on NetFlow v3 files, Dec 12 2026; has a pool column)",
+   "source": "same"
+  }
+ ],
+ "derived_for_old_pipeline": [
+  {
+   "path": "data/UNSW_NB15_training-set.csv",
+   "sha256": "0ebd9eb06d53ae223fbe7948737985e851e00e9c20140508d653de4b1655fdd6",
+   "how": "part1 + part2 without its header line (done by reproduction/stage_data.py)"
+  },
+  {
+   "path": "data/UNSW_NB15_testing-set.csv",
+   "sha256": "734fe6642edf758f7c94d7d9149426b49d202fe8e7bf0bef47392489c3c0a559",
+   "how": "copy of classical_raw/UNSW_NB15_testing-set.csv"
+  }
+ ]
+}

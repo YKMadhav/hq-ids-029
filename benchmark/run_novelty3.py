@@ -2,8 +2,8 @@
 Novel arm: train on the OTHER sources with every row of family F removed; test F-vs-benign in the held-out target source.
 Seen arm (control): same, but F rows from the other sources stay in training. Shots: k target F flows + k target benign flows (weight 10);
 300 target benign flows are held out for the threshold (95th pct) and never trained on."""
-import sys, numpy as np, pandas as pd, xgboost as xgb
-sys.path.insert(0, '/home/claude/hq-ids-029/benchmark'); sys.path.insert(0, '/home/claude/hq-ids-029/quantum')
+import os, sys, numpy as np, pandas as pd, xgboost as xgb
+_r = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, f'{_r}/benchmark'); sys.path.insert(0, f'{_r}/quantum')
 import bcommon3 as B
 from sklearn.model_selection import StratifiedKFold
 from sklearn.metrics import roc_auc_score

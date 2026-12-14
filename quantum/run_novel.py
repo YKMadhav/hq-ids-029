@@ -12,7 +12,7 @@ SHOT_W, KS, NTRAIN, EPOCHS = 10.0, [0, 5, 20, 50], 8000, 8
 def load_nf():
     out = {}
     for k, key in {'NF_UNSW': 'UNSW-NB15', 'NF_TON': 'ToN-IoT', 'NF_CIC18': 'CSE-CIC-IDS2018'}.items():
-        f = [p for p in glob.glob(f'{ND}/*') if key in p and p.endswith('_sample.csv')][0]; d = pd.read_csv(f).drop(columns='sample_weight')
+        f = sorted(p for p in glob.glob(f'{ND}/*') if key in os.path.basename(p) and p.endswith('-v2_sample.csv'))[0]; d = pd.read_csv(f).drop(columns='sample_weight')
         F = [c for c in d.columns if c not in ('Label', 'Attack')]; d = d[~(d.groupby(F)['Label'].transform('nunique') > 1)].drop_duplicates(F).reset_index(drop=True)
         out[k] = (np.log1p(np.abs(d[F].values.astype(float))), d.Attack.values.astype(str))
     return out

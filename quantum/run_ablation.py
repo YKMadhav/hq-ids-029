@@ -12,7 +12,7 @@ FE = [c for c in tr_.columns if c not in ['id', 'proto', 'service', 'state', 'at
 u = u[~(u.groupby(FE)['label'].transform('nunique') > 1)].drop_duplicates(FE).reset_index(drop=True)
 DATA = {'UNSW_orig': (u[FE].values.astype(float), u.label.values)}
 for k, key in {'NF_UNSW': 'UNSW-NB15', 'NF_TON': 'ToN-IoT', 'NF_CIC18': 'CSE-CIC-IDS2018'}.items():
-    f = [p for p in glob.glob(f'{ND}/*') if key in p and p.endswith('_sample.csv')][0]; d = pd.read_csv(f).drop(columns='sample_weight').drop_duplicates().reset_index(drop=True)
+    f = sorted(p for p in glob.glob(f'{ND}/*') if key in os.path.basename(p) and p.endswith('-v2_sample.csv'))[0]; d = pd.read_csv(f).drop(columns='sample_weight').drop_duplicates().reset_index(drop=True)
     DATA[k] = (d[[c for c in d.columns if c not in ('Label', 'Attack')]].values.astype(float), d.Label.values)
 LOG = {k: np.log1p(np.abs(X)) for k, (X, y) in DATA.items()}
 def train_eval(mode, Xtr, ytr, seed, evals):

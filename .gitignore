@@ -86,3 +86,5 @@ paper/*.fls
 paper/*.fdb_latexmk
 paper/*.bbl
 paper/*.blg
+data_external/
+reproduction/logs/

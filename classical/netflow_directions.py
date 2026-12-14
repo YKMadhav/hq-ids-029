@@ -11,7 +11,7 @@ from xgboost import XGBClassifier
 D, OUT = sys.argv[1:3]; STAGE = sys.argv[3] if len(sys.argv) > 3 else 'all'; os.makedirs(OUT, exist_ok=True)
 NAMES = {'UNSW': 'UNSW-NB15', 'TON': 'ToN-IoT', 'CIC18': 'CSE-CIC-IDS2018'}; DS = {}
 for k, key in NAMES.items():
-    f = [p for p in glob.glob(f'{D}/*') if key in p and p.endswith('_sample.csv')][0]; DS[k] = pd.read_csv(f).drop(columns='sample_weight').drop_duplicates().reset_index(drop=True)
+    f = sorted(p for p in glob.glob(f'{D}/*') if key in os.path.basename(p) and p.endswith('-v2_sample.csv'))[0]; DS[k] = pd.read_csv(f).drop(columns='sample_weight').drop_duplicates().reset_index(drop=True)
 FEAT = [c for c in DS['TON'].columns if c not in ('Label', 'Attack')]
 L = {k: np.log1p(np.abs(d[FEAT].values.astype(float))) for k, d in DS.items()}; Y = {k: d.Label.values for k, d in DS.items()}
 Z = lambda X: (X - X.mean(0)) / (X.std(0) + 1e-9)

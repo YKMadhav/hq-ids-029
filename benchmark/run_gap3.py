@@ -1,7 +1,7 @@
 """Direction 2: is the Full-hybrid > matched-classical-layer gap at 50+50 shots real? Same protocol as run_novelty3.py (novel arm, k=50),
 but 10 seeds, two training lengths (8 and 20 epochs) and extra controls: frozen random circuit, MLP head. Usage: python3 -I run_gap3.py [pairs_limit] [seeds]"""
-import sys, time, numpy as np, pandas as pd
-sys.path.insert(0, '/home/claude/hq-ids-029/benchmark'); sys.path.insert(0, '/home/claude/hq-ids-029/quantum')
+import os, sys, time, numpy as np, pandas as pd
+_r = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, f'{_r}/benchmark'); sys.path.insert(0, f'{_r}/quantum')
 import bcommon3 as B, qcommon as Q
 from sklearn.metrics import roc_auc_score
 D = B.load(); COLS = B.feats(D['NF3_UNSW']); X = {s: B.X_of(D[s], COLS) for s in B.SRC}

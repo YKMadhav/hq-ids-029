@@ -14,7 +14,7 @@ D, OUT = sys.argv[1:3]; os.makedirs(OUT, exist_ok=True)
 NAMES = {'UNSW': 'UNSW-NB15', 'TON': 'ToN-IoT', 'CIC18': 'CSE-CIC-IDS2018'}
 DS, log = {}, {}
 for k, key in NAMES.items():
-    f = [p for p in glob.glob(f'{D}/*') if key in p and p.endswith('_sample.csv')][0]; d = pd.read_csv(f)
+    f = sorted(p for p in glob.glob(f'{D}/*') if key in os.path.basename(p) and p.endswith('-v2_sample.csv'))[0]; d = pd.read_csv(f)
     n0 = len(d); d = d.drop(columns='sample_weight').drop_duplicates().reset_index(drop=True); DS[k] = d
     log[k] = dict(rows_in_sample=n0, rows_after_dedup=len(d), attack_rate_after_dedup=float(d.Label.mean()))
 FEAT = [c for c in DS['TON'].columns if c not in ('Label', 'Attack')]; log['n_features'] = len(FEAT)

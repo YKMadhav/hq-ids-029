@@ -3,14 +3,20 @@ from sklearn.model_selection import train_test_split
 from sklearn.metrics import roc_auc_score, balanced_accuracy_score, accuracy_score
 _here = os.path.dirname(os.path.abspath(__file__)); _s = importlib.util.spec_from_file_location('hybrid2', f'{_here}/hybrid2.py'); H = importlib.util.module_from_spec(_s); _s.loader.exec_module(H)
 torch.set_num_threads(2)
-UD = '/mnt/user-data/project-docs/9a854054-6d16-57d5-acd5-d47d441988d6'; ND = '/mnt/user-data/attachments/9a854054-6d16-57d5-acd5-d47d441988d6'
+_repo = os.path.dirname(_here)
+# Input locations (see REPRODUCE.md): UD = official UNSW-NB15 CSVs, ND = the three legacy NetFlow-v2 samples (with a sample_weight column).
+UD = os.environ.get('HQIDS_CLASSICAL_RAW', f'{_repo}/data_external/classical_raw'); ND = os.environ.get('HQIDS_NF2_LEGACY', f'{_repo}/data_external/nf2_legacy')
+def nf2_legacy_file(key):
+    c = sorted(p for p in glob.glob(f'{ND}/*') if key in os.path.basename(p) and p.endswith('-v2_sample.csv'))
+    assert len(c) == 1, f'expected exactly one legacy v2 sample for {key} in {ND}, found {c}'
+    return c[0]
 rd = lambda p: pd.read_csv(p, encoding='utf-8-sig')
 def load():
     tr_ = pd.concat([rd(f) for f in sorted(glob.glob(f'{UD}/*UNSW*part*'))], ignore_index=True); te_ = rd(glob.glob(f'{UD}/*testing-set.csv')[0]); u = pd.concat([tr_, te_], ignore_index=True)
     FE = [c for c in tr_.columns if c not in ['id', 'proto', 'service', 'state', 'attack_cat', 'label']]
     u = u[~(u.groupby(FE)['label'].transform('nunique') > 1)].drop_duplicates(FE).reset_index(drop=True); D = {'UNSW_orig': (u[FE].values.astype(float), u.label.values)}
     for k, key in {'NF_UNSW': 'UNSW-NB15', 'NF_TON': 'ToN-IoT', 'NF_CIC18': 'CSE-CIC-IDS2018'}.items():
-        f = [p for p in glob.glob(f'{ND}/*') if key in p and p.endswith('_sample.csv')][0]; d = pd.read_csv(f).drop(columns='sample_weight').drop_duplicates().reset_index(drop=True)
+        f = nf2_legacy_file(key); d = pd.read_csv(f).drop(columns='sample_weight').drop_duplicates().reset_index(drop=True)
         D[k] = (d[[c for c in d.columns if c not in ('Label', 'Attack')]].values.astype(float), d.Label.values)
     return D, {k: np.log1p(np.abs(X)) for k, (X, y) in D.items()}
 def split(y, seed):

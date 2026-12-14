@@ -1,6 +1,12 @@
 """Four-source NetFlow-v3 samples (UNSW-NB15, ToN-IoT, BoT-IoT, CSE-CIC-IDS2018), 47 model features."""
-import numpy as np, pandas as pd
-DATA = '/home/claude/work/data_v3'
+import glob, os, numpy as np, pandas as pd
+_repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.environ.get('HQIDS_NF3', f'{_repo}/data_external/nf3')   # the four v3 samples, original file names
+FILEKEY = {'NF3_UNSW': 'UNSW-NB15', 'NF3_TON': 'ToN-IoT', 'NF3_BOT': 'BoT-IoT', 'NF3_CIC18': 'CICIDS2018'}
+def _file(s):
+    c = sorted(p for p in glob.glob(f'{DATA}/*') if FILEKEY[s] in os.path.basename(p) and p.endswith('-v3_sample.csv'))
+    assert len(c) == 1, f'expected one v3 sample for {s} in {DATA}, found {c}'
+    return c[0]
 SRC = ['NF3_UNSW', 'NF3_TON', 'NF3_BOT', 'NF3_CIC18']
 UNIFY = {
  'NF3_UNSW': {'Benign': 'Benign', 'DoS': 'DoS', 'Reconnaissance': 'Recon', 'Backdoor': 'Backdoor', 'Exploits': 'Exploits', 'Fuzzers': 'Fuzzers', 'Generic': 'Generic', 'Shellcode': 'Shellcode', 'Analysis': 'Analysis', 'Worms': 'Worms'},
@@ -13,7 +19,7 @@ META = ['source', 'pool', 'FLOW_START_MILLISECONDS', 'FLOW_END_MILLISECONDS', 'I
 def load():
     out = {}
     for s in SRC:
-        d = pd.read_csv(f'{DATA}/{s}.csv'); d['fam'] = d.Attack.map(UNIFY[s]); assert d.fam.notna().all(), (s, d[d.fam.isna()].Attack.unique()); out[s] = d
+        d = pd.read_csv(_file(s)); d['fam'] = d.Attack.map(UNIFY[s]); assert d.fam.notna().all(), (s, d[d.fam.isna()].Attack.unique()); out[s] = d
     return out
 def feats(d): return [c for c in d.columns if c not in META]
 def X_of(d, cols):

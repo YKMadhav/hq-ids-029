@@ -3,8 +3,8 @@ Train on 3 sources (balanced pools, 12,000 flows), test on the 4th (its balanced
 Methods: raw | drop top-m source-identifying features (m=5,10,20; ranking learnt on TRAINING sources only) | benign-referenced
 normalisation (each source scaled by its own benign median/IQR; the target uses 300 labelled benign flows) | both | DANN (gradient-reversal MLP) | MLP without adversary.
 Diagnostic: how well can the source still be read from benign flows in the representation each method uses."""
-import sys, numpy as np, pandas as pd, xgboost as xgb, torch, torch.nn as nn
-sys.path.insert(0, '/home/claude/hq-ids-029/benchmark'); import bcommon3 as B
+import os, sys, numpy as np, pandas as pd, xgboost as xgb, torch, torch.nn as nn
+_r = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, f'{_r}/benchmark'); import bcommon3 as B
 from sklearn.model_selection import cross_val_predict, StratifiedKFold
 from sklearn.metrics import roc_auc_score
 torch.set_num_threads(2); D = B.load(); COLS = B.feats(D['NF3_UNSW']); X = {s: B.X_of(D[s], COLS) for s in B.SRC}; NF = len(COLS)
