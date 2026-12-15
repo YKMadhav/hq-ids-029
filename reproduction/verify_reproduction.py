@@ -138,6 +138,13 @@ def main():
         bad = {k: (om[k], nm.get(k)) for k, v in res.items() if v in ('DIFFERENT', 'MISSING')}
         for k, (o, n) in list(bad.items())[:60]: print(f'  DIFFERENT \\{k}: committed {o}  |  now {n}')
         report['macros'] = dict(counts=dict(cm), different=bad, extra=extra)
+        # every macro, committed (paper) value next to the rerun value: the table to read after a full-data run
+        import csv
+        os.makedirs(os.path.join(REPO, 'reproduction', 'logs'), exist_ok=True)
+        with open(os.path.join(REPO, 'reproduction', 'logs', 'macro_comparison.csv'), 'w', newline='') as fh:
+            w = csv.writer(fh); w.writerow(['macro', 'paper_value', 'rerun_value', 'status'])
+            for k in om: w.writerow([k, om[k], nm.get(k, ''), res[k]])
+            for k in extra: w.writerow([k, '', nm[k], 'NEW'])
         # tables
         tabs = [f for f in git('ls-files', 'paper', text=True).stdout.split('\n') if re.match(r'paper/tab_.*\.tex$', f)]
         tdiff = [f for f in tabs if (committed(f, a.baseline) or b'').decode().strip() != open(os.path.join(REPO, f)).read().strip()]

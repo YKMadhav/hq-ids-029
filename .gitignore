@@ -88,3 +88,11 @@ paper/*.bbl
 paper/*.blg
 data_external/
 reproduction/logs/
+
+# full-data rerun branch: the raw datasets are tens of GB and never go into git (GitHub rejects files over 100 MB)
+datasets/raw/*/*
+!datasets/raw/*/.gitkeep
+datasets/derived/
+
+.venv-full/
+results_bundle_*.zip

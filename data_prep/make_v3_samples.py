@@ -9,7 +9,7 @@ What it does per file:
   pass 2  write the chosen rows with extra columns: source, pool ('balanced' / 'realistic').
 IPs, ports and raw timestamps are KEPT in the output (for grouped splits and timeline work) but are not features: do not feed them to models.
 Also writes <name>_sample_report.json (full-file counts, dedup counts, what was kept) and prints the header, which I need."""
-import sys, os, glob, json, re, numpy as np, pandas as pd
+import sys, os, glob, json, re, argparse, numpy as np, pandas as pd
 CAP_BENIGN, CAP_ATTACK, N_REAL, MAX_MB, CHUNK, SEED = 30000, 6000, 20000, 27.0, 1_000_000, 0
 def cols_of(path): return list(pd.read_csv(path, nrows=0).columns)
 def classify(cols):
@@ -19,6 +19,7 @@ def classify(cols):
     meta = [c for c in cols if re.search(r'^ipv4_(src|dst)_addr$|^l4_(src|dst)_port$|start_milli|end_milli|start_sec|end_sec|timestamp', low[c])]
     feat = [c for c in cols if c not in meta + lab + att]
     return lab[0], att[0], meta, feat
+OUT_DIR = None   # None = write next to the source file (original behaviour)
 def process(path):
     cols = cols_of(path); LAB, ATT, META, FEAT = classify(cols); src = os.path.basename(path).replace('.csv', '')
     print(f'\n== {src}\n   header ({len(cols)}): {cols}\n   features used for dedup ({len(FEAT)}); kept as meta: {META}', flush=True)
@@ -51,7 +52,7 @@ def process(path):
         if est <= MAX_MB or scale < .05: break
         scale *= MAX_MB / est * .97; rs = np.random.RandomState(SEED)
     pool = np.zeros(n, np.int8); pool[bal] = 1; pool[real] = 2
-    out = path.replace('.csv', '_sample.csv'); first = True; done = 0
+    out = path.replace('.csv', '_sample.csv') if OUT_DIR is None else os.path.join(OUT_DIR, os.path.basename(path).replace('.csv', '_sample.csv')); first = True; done = 0
     for ch in pd.read_csv(path, chunksize=CHUNK, low_memory=False):
         p = pool[done:done + len(ch)]; sub = ch[p > 0].copy(); sub.insert(0, 'pool', np.where(p[p > 0] == 1, 'balanced', 'realistic')); sub.insert(0, 'source', src)
         sub.to_csv(out, mode='w' if first else 'a', header=first, index=False); first = False; done += len(ch); print(f'   pass 2: {done:,} rows', end='\r', flush=True)
@@ -61,6 +62,19 @@ def process(path):
                kept_balanced=cnt(bal), kept_realistic=cnt(real))
     json.dump(rep, open(out.replace('.csv', '_report.json'), 'w'), indent=1)
 if __name__ == '__main__':
-    files = [f for f in glob.glob('**/NF-*-v[23]*.csv', recursive=True) if not f.endswith('_sample.csv')]
-    if not files: sys.exit("No NF-*-v2.csv or NF-*-v3.csv found under this folder. cd into 'claude need' first.")
+    ap = argparse.ArgumentParser(description='Sample the NetFlow v2/v3 files. Defaults reproduce the samples used in the paper (seed 0, <= 27 MB each).')
+    ap.add_argument('--root', default='.', help='folder searched recursively for NF-*-v2*.csv / NF-*-v3*.csv (default: current folder)')
+    ap.add_argument('--out-dir', help='write the samples and reports here instead of next to each source file')
+    ap.add_argument('--only', nargs='+', help='only files whose name contains one of these strings, e.g. v2 or ToN-IoT-v3')
+    ap.add_argument('--seed', type=int, default=SEED)
+    ap.add_argument('--cap-scale', type=float, default=1.0, help='multiply the per-label caps and the realistic pool (default 1). Anything other than 1 also lifts the size limit unless --max-mb is given.')
+    ap.add_argument('--max-mb', type=float, help='size limit per sample file (default 27, or unlimited when --cap-scale is not 1)')
+    a = ap.parse_args()
+    SEED = a.seed; CAP_BENIGN = int(CAP_BENIGN * a.cap_scale); CAP_ATTACK = int(CAP_ATTACK * a.cap_scale); N_REAL = int(N_REAL * a.cap_scale)
+    MAX_MB = a.max_mb if a.max_mb else (MAX_MB if a.cap_scale == 1.0 else 1e9)
+    OUT_DIR = a.out_dir
+    if OUT_DIR: os.makedirs(OUT_DIR, exist_ok=True)
+    files = [f for f in glob.glob(os.path.join(a.root, '**', 'NF-*-v[23]*.csv'), recursive=True) if not f.endswith('_sample.csv')]
+    if a.only: files = [f for f in files if any(k in os.path.basename(f) for k in a.only)]
+    if not files: sys.exit(f"No NF-*-v2*.csv or NF-*-v3*.csv found under {a.root}")
     for f in sorted(files): process(f)

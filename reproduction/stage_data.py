@@ -10,7 +10,7 @@ import argparse, hashlib, json, os, shutil, sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAN = json.load(open(os.path.join(REPO, 'reproduction', 'data_manifest.json')))
-EXT = os.path.join(REPO, 'data_external')
+EXT = os.environ.get('HQIDS_DATA_ROOT') or os.path.join(REPO, 'data_external')
 
 
 def sha256(path):

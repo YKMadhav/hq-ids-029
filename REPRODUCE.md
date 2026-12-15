@@ -1,5 +1,7 @@
 # Reproducing HQ-IDS-029 from scratch
 
+> On branch `full-data-rerun` the data comes from `datasets/raw/` and one script, `run_everything.py`, does sections 2-5 below. See `RUN_ON_MAC.md`.
+
 This guide is for someone who has never seen the repository: an independent auditor (a person or another AI) or the author on a new machine.
 The goal is to regenerate every number in `paper/paper.tex` from the raw inputs and to find anything that does not match.
 
