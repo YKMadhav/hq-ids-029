@@ -3,7 +3,7 @@
 
   python3 reproduction/run_all.py --list                      show the stages, their commands and rough run times
   python3 reproduction/run_all.py                             run everything (several hours on 2 cores)
-  python3 reproduction/run_all.py --group classical           one group: checks | classical | benchmark | quantum | hardware_local | paper
+  python3 reproduction/run_all.py --group classical           one group: checks | original | classical | benchmark | quantum | hardware_local | paper
   python3 reproduction/run_all.py --only q_ablation q_control run selected stages
   python3 reproduction/run_all.py --quick                     SMOKE TEST ONLY: tiny seed counts, overwrites result files in this clone
 
@@ -21,8 +21,18 @@ TON = f'{RAW}/train_test_network.csv'
 PY = shlex.quote(sys.executable)
 
 
-def S(name, group, cwd, cmd, minutes, quick=None, note=''):
-    return dict(name=name, group=group, cwd=cwd, cmd=cmd, minutes=minutes, quick=quick, note=note)
+def S(name, group, cwd, cmd, minutes, quick=None, note='', fresh=()):
+    # fresh: tracked output files this stage RESUMES from if they exist (it skips finished seeds). They are deleted before a full run;
+    # otherwise a fresh clone would skip every seed, regenerate nothing and the verifier would compare the committed file with itself.
+    return dict(name=name, group=group, cwd=cwd, cmd=cmd, minutes=minutes, quick=quick, note=note, fresh=list(fresh))
+
+
+def clear_outputs(s):
+    gone = []
+    for f in s['fresh']:
+        fp = os.path.join(REPO, f)
+        if os.path.exists(fp): os.remove(fp); gone.append(f)
+    return gone
 
 
 STAGES = [
@@ -30,6 +40,8 @@ STAGES = [
     S('data_check', 'checks', '.', f'{PY} reproduction/stage_data.py --check', 1),
     S('tests', 'checks', '.', f'{PY} -m pytest -q tests', 2),
     S('sim_check', 'checks', 'quantum', f'{PY} -I check_sim.py && {PY} -I check_sim2.py', 3, note='statevector simulator against PennyLane'),
+    # ---- original pipeline (UNSW-NB15 forensic study): its own script, its own Python 3.11 venv ----
+    S('o_reproduce', 'original', '.', 'PYTHON_BIN=${PYTHON_BIN:-python3.11} ./reproduce.sh', 240, note='needs Python 3.11 (PYTHON_BIN=/path/to/python3.11) and data/UNSW_NB15_*-set.csv from stage_data.py; creates .venv; see REPRODUCE.md for the qadv scripts it does not cover'),
     # ---- classical (rebuilt) ----
     S('c_pipeline', 'classical', '.', f'{PY} -I classical/run_pipeline.py {RAW} classical/results', 10),
     S('c_tune', 'classical', '.', f'{PY} -I classical/tune.py {RAW} classical/tuning', 20),
@@ -52,12 +64,12 @@ STAGES = [
     S('b_v3_invariant', 'benchmark', 'benchmark', f'{PY} -I run_invariant3.py', 40),
     S('b_v3_gap', 'benchmark', 'benchmark', f'{PY} -I run_gap3.py 99 10', 45, quick=f'{PY} -I run_gap3.py 1 1'),
     # ---- quantum (rebuilt; legacy v2 samples + official UNSW) ----
-    S('q_ablation', 'quantum', 'quantum', f'{PY} -I run_ablation.py {RAW} {NF2L} results/ablation_30seeds.csv 30', 30, quick=f'{PY} -I run_ablation.py {RAW} {NF2L} results/ablation_30seeds.csv 2'),
-    S('q_control', 'quantum', 'quantum', f'{PY} -I run_control.py', 30, note='needs results/ablation_30seeds.csv from q_ablation'),
-    S('q_kernel', 'quantum', 'quantum', f'{PY} -I run_kernel.py', 40),
-    S('q_sweep', 'quantum', 'quantum', f'{PY} -I run_sweep.py', 40),
+    S('q_ablation', 'quantum', 'quantum', f'{PY} -I run_ablation.py {RAW} {NF2L} results/ablation_30seeds.csv 30', 30, quick=f'{PY} -I run_ablation.py {RAW} {NF2L} results/ablation_30seeds.csv 2', fresh=['quantum/results/ablation_30seeds.csv']),
+    S('q_control', 'quantum', 'quantum', f'{PY} -I run_control.py', 30, note='needs results/ablation_30seeds.csv from q_ablation', fresh=['quantum/results/control_30seeds.csv']),
+    S('q_kernel', 'quantum', 'quantum', f'{PY} -I run_kernel.py', 40, fresh=['quantum/results/kernel.csv']),
+    S('q_sweep', 'quantum', 'quantum', f'{PY} -I run_sweep.py', 40, fresh=['quantum/results/sweep.csv']),
     S('q_noise', 'quantum', 'quantum', f'{PY} -I run_noise.py', 40),
-    S('q_fewlabel', 'quantum', 'quantum', f'{PY} -I run_fewlabel.py', 40),
+    S('q_fewlabel', 'quantum', 'quantum', f'{PY} -I run_fewlabel.py', 40, fresh=['quantum/results/fewlabel.csv']),
     S('q_novel', 'quantum', 'quantum', f'{PY} -I run_novel.py results/novel_family.csv 3', 15, quick=f'{PY} -I run_novel.py results/novel_family.csv 1 2'),
     S('q_novel2', 'quantum', 'quantum', f'{PY} -I run_novel2.py results/novel_screened.csv 5', 20, quick=f'{PY} -I run_novel2.py results/novel_screened.csv 1 2'),
     S('q_stats', 'quantum', 'quantum',
@@ -70,7 +82,7 @@ STAGES = [
       f'{PY} -I stats_novel.py results/novel_screened.csv results/novel_screened_stats.csv', 3),
     # ---- hardware package, local parts only ----
     S('hw_inputs', 'hardware_local', 'quantum', f'{PY} -I make_hw_inputs.py', 5, note='retrains the one model whose circuit was run on IBM hardware'),
-    S('hw_ideal_noisy', 'hardware_local', 'quantum/hw_package', f'{PY} -I run_ibm.py --mode ideal && {PY} -I run_ibm.py --mode noisy && {PY} -I analyze.py results/ideal_200pc.json results/noisy_200pc.json results/hardware_200pc.json', 10,
+    S('hw_ideal_noisy', 'hardware_local', 'quantum/hw_package', f'{PY} run_ibm.py --mode ideal && {PY} run_ibm.py --mode noisy && {PY} analyze.py results/ideal_200pc.json results/noisy_200pc.json results/hardware_200pc.json', 10,
       note='hardware_*.json are the real IBM measurements and are never regenerated here'),
     # ---- paper ----
     S('p_numbers', 'paper', '.', f'{PY} scripts/generate_paper_numbers.py', 3),
@@ -81,6 +93,7 @@ STAGES = [
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--list', action='store_true'); ap.add_argument('--quick', action='store_true')
+    ap.add_argument('--resume', action='store_true', help='keep existing output files of the resumable quantum stages (they then skip finished seeds; NOT a from-scratch run)')
     ap.add_argument('--group', nargs='+'); ap.add_argument('--only', nargs='+'); ap.add_argument('--skip', nargs='+', default=[])
     a = ap.parse_args()
     sel = [s for s in STAGES if (not a.group or s['group'] in a.group) and (not a.only or s['name'] in a.only) and s['name'] not in a.skip]
@@ -94,6 +107,9 @@ def main():
     for s in sel:
         cmd = s['quick'] if (a.quick and s['quick']) else s['cmd']
         t0 = time.time(); print(f"[{time.strftime('%H:%M:%S')}] {s['name']} ...", flush=True)
+        if not a.resume:
+            gone = clear_outputs(s)
+            if gone: print('    removed before running (stage resumes from existing output):', ', '.join(gone), flush=True)
         with open(os.path.join(logd, s['name'] + '.log'), 'w') as lg:
             rc = subprocess.call(['bash', '-c', cmd], cwd=os.path.join(REPO, s['cwd']), stdout=lg, stderr=subprocess.STDOUT, env=env)
         row = dict(stage=s['name'], rc=rc, seconds=round(time.time() - t0), mode='quick' if a.quick else 'full'); summ.append(row)
