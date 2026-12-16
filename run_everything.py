@@ -14,7 +14,7 @@ Results overwrite the tracked result files of this clone (that is how the compar
 To go back to the paper's files at any time:  git checkout -- classical benchmark/results quantum/results quantum/hw_package results paper
 Rough time: 14 hours on a 2-core laptop (about 10 of them for the rebuilt pipeline, about 4 for the original one). Estimates, not measurements.
 """
-import argparse, json, os, platform, shutil, subprocess, sys, time, zipfile
+import argparse, glob, json, os, platform, shutil, subprocess, sys, time, zipfile
 
 REPO = os.path.dirname(os.path.abspath(__file__))
 os.chdir(REPO)
@@ -51,8 +51,10 @@ def preflight(a):
     say(f'   python      {platform.python_version()} ({sys.executable})  on {platform.system()} {platform.machine()}')
     if not ((3, 11) <= (v.major, v.minor) <= (3, 13)):
         say('   PROBLEM: use Python 3.11, 3.12 or 3.13 for the main environment (the pinned packages are not built for other versions).'); ok = False
-    free = shutil.disk_usage(REPO).free / 2**30; need = 40 if not a.quick else 5
-    say(f'   disk free   {free:.0f} GB   (raw NetFlow files are about 24 GB, plus environment and results; {need} GB needed here)')
+    free = shutil.disk_usage(REPO).free / 2**30
+    raw_gb = sum(os.path.getsize(q) for q in glob.glob(os.path.join(REPO, 'datasets', 'raw', '**', '*.csv'), recursive=True)) / 2**30
+    need = 5 if a.quick else 12 + max(0.0, 24 - raw_gb)    # environment ~6 GB + samples/results/logs ~6 GB, plus the raw files that are not on disk yet
+    say(f'   disk free   {free:.0f} GB   (raw files already in datasets/raw: {raw_gb:.0f} of about 24 GB; {need:.0f} GB free space needed in addition)')
     if free < need: say('   PROBLEM: not enough free disk space.'); ok = False
     m = mem_gb(); say(f'   memory      {m:.0f} GB   (8 GB is enough for the sampler on the largest file; 16 GB is comfortable)' if m else '   memory      unknown')
     say(f'   git         {out(["git", "rev-parse", "--abbrev-ref", "HEAD"])} @ {out(["git", "rev-parse", "--short", "HEAD"])}')
@@ -72,7 +74,9 @@ def make_env(a):
         if sh([sys.executable, '-m', 'venv', VENV]): sys.exit('could not create the virtual environment')
     py = venv_python(); req = os.path.join(REPO, 'reproduction', 'requirements-rebuilt.txt')
     marker = os.path.join(VENV, '.installed')
-    if not os.path.exists(marker) or a.reinstall:
+    import hashlib; want = hashlib.sha256(open(req, 'rb').read()).hexdigest()[:16]    # reinstall when the requirements file changed since the last install
+    have = open(marker).read().split()[-1] if os.path.exists(marker) else ''
+    if have != want or a.reinstall:
         say('   installing the pinned packages (a few minutes; torch is large) ...')
         r = sh([py, '-m', 'pip', 'install', '-q', '--upgrade', 'pip']) or sh([py, '-m', 'pip', 'install', '-q', '-r', req])
         if r and a.loose:
@@ -80,7 +84,7 @@ def make_env(a):
             names = [l.split('==')[0].strip() for l in open(req) if l.strip() and not l.startswith('#')]
             r = sh([py, '-m', 'pip', 'install', '-q'] + names)
         if r: sys.exit('\npackage install failed. Read the error above. On Apple silicon with a very new Python, try python3.12, or re-run with --loose.')
-        open(marker, 'w').write(time.strftime('%F %T'))
+        open(marker, 'w').write(time.strftime('%F %T') + ' ' + want)
     say(f'   using {py}'); sh([py, 'reproduction/env_report.py']); return py
 
 
