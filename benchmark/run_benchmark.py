@@ -58,7 +58,8 @@ if stage == 'e2':
         print(F, 'done', flush=True)
     pd.DataFrame(rows).to_csv('results/e2_compat.csv', index=False)
 if stage == 'e3':
-    import qcommon as Q
+    import qcommon as Q, time as _time
+    _T0 = _time.time()   # progress heartbeat only; no effect on results
     SHOT_W, NTR = 10.0, 12000; rows = []; fam_rows = []
     for T in B.SRC:
         tr_src = [s for s in B.SRC if s != T]; dT = D[T]; te_ix = np.flatnonzero((dT.pool == 'realistic').values); Xte, yte = X[T][te_ix], dT.Label.values[te_ix]; bal_T = np.flatnonzero((dT.pool == 'balanced').values)
@@ -80,6 +81,7 @@ if stage == 'e3':
                         o, npar = Q.train_eval(model, Xtr, ytr, seed, ev, w=w, epochs=8); s_te, s_cal, fam_all, s_ben_sh = o['te'][3], o['cal'][3], o['fam'][3], (o['bsh'][3] if k else np.array([]))
                     use_t = len(s_ben_sh) >= 15; thr = float(np.quantile(s_ben_sh if use_t else s_cal, .95)); pred = s_te > thr
                     rows.append(dict(target=T, seed=seed, k=k, model=model, auc=auc(yte, s_te), thr_from='target_benign_shots' if use_t else 'source_benign', fpr=float(pred[yte == 0].mean()), tpr=float(pred[yte == 1].mean()), n_cal=int(len(cal_idx)), prevalence=float(yte.mean())))
+                    print(f'  [{_time.strftime("%H:%M:%S")}] +{(_time.time() - _T0) / 60:.1f} min  target={T} seed={seed} k={k} model={model} auc={rows[-1]["auc"]:.4f}', flush=True)
                     fa = dT.fam.values[rest_fam]; sb = s_te[yte == 0]
                     for g in np.unique(fa):
                         if g == 'Benign' or (fa == g).sum() < 20: continue
