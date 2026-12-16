@@ -59,6 +59,8 @@ if stage == 'e2':
     pd.DataFrame(rows).to_csv('results/e2_compat.csv', index=False)
 if stage == 'e3':
     import qcommon as Q, time as _time
+    import torch; torch.set_num_threads(1)   # macOS: xgboost and torch ship separate OpenMP runtimes; a multi-threaded torch call after an xgboost fit deadlocked (0% CPU). One thread each avoids it; the model is tiny.
+    XG = lambda seed: xgb.XGBClassifier(n_estimators=200, max_depth=6, learning_rate=.1, subsample=.8, colsample_bytree=.8, n_jobs=1, random_state=seed, verbosity=0)
     _T0 = _time.time()   # progress heartbeat only; no effect on results
     SHOT_W, NTR = 10.0, 12000; rows = []; fam_rows = []
     for T in B.SRC:
