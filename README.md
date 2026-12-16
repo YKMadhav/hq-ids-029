@@ -120,7 +120,7 @@ features; the scaler is fit on the train partition only.
 **Dataset source.** The 5,000-flow sample `data/real_flows.csv` is committed to
 the repository and is sufficient to reproduce all Phase 1–3 experiments.
 The full UNSW-NB15 CSVs (`UNSW_NB15_training-set.csv`, `UNSW_NB15_testing-set.csv`)
-are NOT committed; download them from the source below and place them in `data/`. The original dataset is publicly available from the UNSW Canberra
+are NOT committed; download them from the source below and place them in `data/` (on the `full-data-rerun` branch put them in `datasets/raw/unsw_nb15/` instead and see `RUN_ON_MAC.md`). The original dataset is publicly available from the UNSW Canberra
 Cyber research group at <https://research.unsw.edu.au/projects/unsw-nb15-dataset>.
 CIC-IDS2017 data used for cross-dataset evaluation is available from the
 Canadian Institute for Cybersecurity at

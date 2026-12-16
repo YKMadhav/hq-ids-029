@@ -8,7 +8,7 @@ datasets/
   README.md            this file
   prepare.py           finds + verifies the raw files, samples the NetFlow files, builds the layout the experiments read
   raw/                 YOU PUT THE FILES HERE (subfolders are searched recursively, so downloaded BagIt folders can go in whole)
-    unsw_nb15/         3 CSV files
+    unsw_nb15/         2 CSV files (UNSW_NB15_training-set.csv, UNSW_NB15_testing-set.csv)
     ton_iot/           1 CSV file
     netflow_v2/        3 CSV files
     netflow_v3/        4 CSV files
@@ -48,6 +48,15 @@ For the NetFlow bags, you can also verify against the publisher's own checksums:
 
 Read this before you run: it changes how you read the results.
 
+**In plain words.** Think of each big NetFlow file as a huge pile of flow records, most of them copies of each other.
+1. The script reads the whole pile, throws away the copies (and records how many it threw away).
+2. From what is left it draws a fixed, reproducible sample: all rows of the rare attack types, and up to 6,000 rows of each common one (30,000 benign).
+3. The experiments train on that sample. They cannot train on every row: the quantum models are simulated on a CPU and use at most 20,000 training flows by design, and the classical models would add hours without changing the picture.
+4. So "full data" means the sample is drawn from the full files instead of from a smaller file you were given. It does not mean every row is trained on.
+5. The classical stages on UNSW-NB15 and ToN_IoT use every row of the official files (nothing is sampled there); only the quantum stages cap their training set at 20,000.
+
+The numbered points below are the exact details.
+
 1. **The raw files are read in full.** `prepare.py` hashes every row, counts and removes exact duplicates (and rows whose identical features carry different labels), and records the counts before and after in `datasets/derived/data_external/nf*/*_report.json`.
    Duplicates are large: from the paper's reports, 28% to 96% of the rows of the NetFlow files are exact repeats (for example NF-ToN-IoT-v2: 16.9 M rows but 2.5 M distinct flows).
 2. **The experiments do not train on all the rows, and cannot.** The hybrid quantum models are simulated on a CPU and capped at 20,000 training flows by design; every test pool is also drawn from a sample. What the scripts see is a seeded sample drawn from the de-duplicated full files:
@@ -57,7 +66,7 @@ Read this before you run: it changes how you read the results.
 4. **The three "legacy" v2 samples cannot be reproduced.** The first version of the sampler that made them was not kept. In this branch they are replaced by `nf2_legacy` files built from the new v2 samples (same 39 feature columns, no IP/port columns, both pools used).
    The classical NetFlow stages and the quantum stages read these, so **their numbers will differ from the paper's** by sampling variation. That difference is the point of the run: it shows whether the conclusions depend on one particular sample.
 5. **Different seed or bigger caps are separate experiments.** `--seed 7` or `--cap-scale 5` give new samples, so every NetFlow-based number moves a little. Use them to measure how much, not to "reproduce".
-6. **UNSW-NB15 and ToN_IoT are the whole published files**, so nothing is reduced there.
+6. **UNSW-NB15 and ToN_IoT are the whole published files** and the classical stages use all their rows; only the quantum stages cap training at 20,000 flows, as in point 2.
 
 ## 3. Not used by the wired stages (listed so nothing is hidden)
 

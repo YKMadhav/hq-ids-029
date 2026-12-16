@@ -47,7 +47,7 @@ python3 reproduction/stage_data.py --source ~/Downloads /path/to/other/folders  
 python3 reproduction/stage_data.py --check                                       # verifies everything, changes nothing
 ```
 
-`data_external/` (git-ignored) will contain `classical_raw/` (official UNSW-NB15 parts and test set, a CIC-IDS2017 sample, ToN_IoT `train_test_network.csv`),
+`data_external/` (git-ignored) will contain `classical_raw/` (the official UNSW-NB15 training file split into the paper's two parts, and the test set, a CIC-IDS2017 sample, ToN_IoT `train_test_network.csv`),
 `nf2_legacy/` (3 legacy NetFlow-v2 samples), `nf2/` (3 new v2 samples) and `nf3/` (4 NetFlow-v3 samples). Staging also builds `data/UNSW_NB15_training-set.csv`
 (part 1 + part 2 without its header line) and `data/UNSW_NB15_testing-set.csv` for the original pipeline; their hashes equal the ones recorded in `results/RUN_MANIFEST.json`.
 
