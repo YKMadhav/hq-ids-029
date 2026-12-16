@@ -18,7 +18,7 @@ cd hq-ids-029
 
 ## 2. Put the data in `datasets/raw/`
 
-The exact file list, sizes and sources are in `datasets/README.md`. Short version: 3 UNSW-NB15 CSVs into `raw/unsw_nb15/`, `train_test_network.csv` into `raw/ton_iot/`,
+The exact file list, sizes and sources are in `datasets/README.md`. Short version: the 2 official UNSW-NB15 CSVs (`UNSW_NB15_training-set.csv`, `UNSW_NB15_testing-set.csv`) into `raw/unsw_nb15/`, `train_test_network.csv` into `raw/ton_iot/`,
 the three NetFlow v2 bags into `raw/netflow_v2/` and the four NetFlow v3 bags into `raw/netflow_v3/` (whole downloaded folders are fine). You need about 40 GB of free disk space.
 
 ## 3. Install what the script cannot

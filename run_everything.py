@@ -58,7 +58,7 @@ def preflight(a):
     say(f'   git         {out(["git", "rev-parse", "--abbrev-ref", "HEAD"])} @ {out(["git", "rev-parse", "--short", "HEAD"])}')
     py311 = shutil.which('python3.11'); say(f'   python3.11  {py311 or "NOT FOUND"}   (needed only for the original forensic pipeline, stage o_reproduce)')
     tex = shutil.which('latexmk'); say(f'   latexmk     {tex or "NOT FOUND"}   (needed only for the paper PDF, stage p_pdf)')
-    for g, n in (('unsw_nb15', 3), ('ton_iot', 1), ('netflow_v2', 3), ('netflow_v3', 4)):
+    for g, n in (('unsw_nb15', 2), ('ton_iot', 1), ('netflow_v2', 3), ('netflow_v3', 4)):
         d = os.path.join(REPO, 'datasets', 'raw', g)
         k = sum(1 for r, _, fs in os.walk(d) for f in fs if f.lower().endswith('.csv'))
         say(f'   raw/{g:<11s} {k} csv file(s) found, {n} needed')

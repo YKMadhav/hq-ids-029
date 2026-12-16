@@ -23,7 +23,9 @@ MAN = json.load(open(os.path.join(REPO, 'reproduction', 'data_manifest.json')))
 PAPER_SHA = {(f['group'], f['name']): f['sha256'] for f in MAN['files']}
 
 # group folder -> files that must exist (searched recursively, so you can drop whole downloaded folders in)
-UNSW = ['UNSW_NB15_training-set_part1.csv', 'UNSW_NB15_training-set_part2.csv', 'UNSW_NB15_testing-set.csv']
+UNSW_TRAIN, UNSW_TEST = 'UNSW_NB15_training-set.csv', 'UNSW_NB15_testing-set.csv'           # the two files of the official download
+UNSW_PARTS = ['UNSW_NB15_training-set_part1.csv', 'UNSW_NB15_training-set_part2.csv']       # the same training set split in two (an upload-size workaround of the project); also accepted
+UNSW = UNSW_PARTS + [UNSW_TEST]                                                              # the layout the experiments read
 TON = 'train_test_network.csv'
 NF2 = ['NF-UNSW-NB15-v2.csv', 'NF-ToN-IoT-v2.csv', 'NF-CSE-CIC-IDS2018-v2.csv']
 NF3 = ['NF-UNSW-NB15-v3.csv', 'NF-ToN-IoT-v3.csv', 'NF-CICIDS2018-v3.csv', 'NF-BoT-IoT-v3.csv']
@@ -51,8 +53,14 @@ def find(group, name):
 
 
 def locate():
-    need = [('unsw_nb15', n) for n in UNSW] + [('ton_iot', TON)] + [('netflow_v2', n) for n in NF2] + [('netflow_v3', n) for n in NF3]
+    need = [('ton_iot', TON)] + [('netflow_v2', n) for n in NF2] + [('netflow_v3', n) for n in NF3]
     found, missing = {}, []
+    t, tr, pp = find('unsw_nb15', UNSW_TEST), find('unsw_nb15', UNSW_TRAIN), [find('unsw_nb15', x) for x in UNSW_PARTS]
+    if t: found[('unsw_nb15', UNSW_TEST)] = t[0]
+    else: missing.append(('unsw_nb15', UNSW_TEST))
+    if tr: found[('unsw_nb15', UNSW_TRAIN)] = tr[0]
+    elif all(pp): found.update({('unsw_nb15', n): h[0] for n, h in zip(UNSW_PARTS, pp)})
+    else: missing.append(('unsw_nb15', UNSW_TRAIN + '   (or both ' + ' and '.join(UNSW_PARTS) + ')'))
     for g, n in need:
         h = find(g, n)
         if not h: missing.append((g, n))
@@ -126,7 +134,12 @@ def main():
     print('\n2. verifying the UNSW-NB15 and ton_iot files against the hashes of the files used in the paper ...')
     info = dict(prepared=time.strftime('%Y-%m-%d %H:%M:%S'), params=dict(seed=a.seed, cap_scale=a.cap_scale), raw={}, netflow_samples={})
     bad = 0
-    for g, n in [('unsw_nb15', x) for x in UNSW] + [('ton_iot', TON)]:
+    cr = os.path.join(EXT, 'classical_raw'); os.makedirs(cr, exist_ok=True)
+    os.environ['HQIDS_DATA_ROOT'] = EXT; sys.path.insert(0, os.path.join(REPO, 'reproduction')); import stage_data
+    single = ('unsw_nb15', UNSW_TRAIN) in found
+    for n, (ok, note) in stage_data.canonicalise_unsw(found[('unsw_nb15', UNSW_TRAIN)] if single else None, found[('unsw_nb15', UNSW_TEST)], cr).items():
+        print(f"   {'ok       ' if ok else 'DIFFERENT'} {n}: {note}"); info['raw'][n] = dict(same_as_paper=ok, note=note); bad += (not ok)
+    for g, n in ([] if single else [('unsw_nb15', x) for x in UNSW_PARTS]) + [('ton_iot', TON)]:
         key = ('classical_raw', n); h = sha256(found[(g, n)]); ok = (h == PAPER_SHA[key])
         print(f"   {'ok       ' if ok else 'DIFFERENT'} {n}  {h[:16]}"); info['raw'][n] = dict(sha256=h, same_as_paper=ok); bad += (not ok)
     if bad and not a.allow_hash_mismatch:
@@ -154,8 +167,7 @@ def main():
         if subprocess.call(cmd) != 0: sys.exit(f'sampler failed for {g}')
 
     print('\n5. building the layout the experiments read ...')
-    cr = os.path.join(EXT, 'classical_raw'); os.makedirs(cr, exist_ok=True)
-    for g, n in [('unsw_nb15', x) for x in UNSW] + [('ton_iot', TON)]:
+    for g, n in ([('unsw_nb15', x) for x in UNSW_PARTS] if ('unsw_nb15', UNSW_TRAIN) not in found else []) + [('ton_iot', TON)]:
         dst = os.path.join(cr, n)
         if not os.path.exists(dst) or os.path.getsize(dst) != os.path.getsize(found[(g, n)]): shutil.copyfile(found[(g, n)], dst)
     ll = os.path.join(EXT, 'nf2_legacy'); os.makedirs(ll, exist_ok=True)
@@ -164,8 +176,6 @@ def main():
         rows, nf = legacy_format(s, s.replace('.csv', '_report.json'), os.path.join(ll, base + '_sample.csv'))
         print(f'   nf2_legacy/{base}_sample.csv  {rows:,} rows, {nf} feature columns (IPs, ports, source, pool removed)')
     # data/UNSW_NB15_*.csv for the original pipeline (part 1 + part 2 without the second header line) - same hashes as the paper's
-    os.environ['HQIDS_DATA_ROOT'] = EXT
-    sys.path.insert(0, os.path.join(REPO, 'reproduction')); import stage_data
     if stage_data.derive_old_pipeline(): sys.exit('could not build data/UNSW_NB15_*-set.csv with the expected hashes (see above)')
 
     print('\n6. comparing the new NetFlow samples with the samples used in the paper ...')

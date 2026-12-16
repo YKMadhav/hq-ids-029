@@ -38,6 +38,34 @@ def check():
     return bad
 
 
+def _lf(b): return b.replace(b'\r\n', b'\n')
+
+
+def canonicalise_unsw(train_path, test_path, out_dir):
+    """The official UNSW-NB15 files (UNSW_NB15_training-set.csv, UNSW_NB15_testing-set.csv) -> the exact files the paper used.
+    The official download may carry Windows (CRLF) or Unix (LF) line endings; the content is compared with line endings ignored, and the files
+    are written in the paper's form: the training set split after data row 87,670 into part1/part2 (LF, each with the header), the testing set with CRLF.
+    train_path may be None (the two parts are then handled by the caller). Returns {name: (ok, note)}; files are written only when the content matches."""
+    res = {}; os.makedirs(out_dir, exist_ok=True)
+    man = {f['name']: f['sha256'] for f in MAN['files']}
+    full_sha = next(d['sha256'] for d in MAN['derived_for_old_pipeline'] if d['path'].endswith('training-set.csv'))
+    if train_path:
+        t = _lf(open(train_path, 'rb').read()); h = hashlib.sha256(t).hexdigest()
+        if h != full_sha:
+            res['UNSW_NB15_training-set.csv'] = (False, f'content differs from the training set used in the paper (content hash {h[:12]}, expected {full_sha[:12]}; compared with line endings ignored)')
+        else:
+            lines = [l + b'\n' for l in t.split(b'\n')[:-1]] if t.endswith(b'\n') else [l + b'\n' for l in t.split(b'\n')]
+            head, body = lines[0], lines[1:]
+            for name, blob in (('UNSW_NB15_training-set_part1.csv', head + b''.join(body[:87670])), ('UNSW_NB15_training-set_part2.csv', head + b''.join(body[87670:]))):
+                ok = hashlib.sha256(blob).hexdigest() == man[name]
+                if ok: open(os.path.join(out_dir, name), 'wb').write(blob)
+                res[name] = (ok, 'split from the official training file; identical to the paper\'s part' if ok else 'split does not reproduce the paper\'s part')
+    x = _lf(open(test_path, 'rb').read()).replace(b'\n', b'\r\n'); ok = hashlib.sha256(x).hexdigest() == man['UNSW_NB15_testing-set.csv']
+    if ok: open(os.path.join(out_dir, 'UNSW_NB15_testing-set.csv'), 'wb').write(x)
+    res['UNSW_NB15_testing-set.csv'] = (ok, 'identical to the paper\'s testing set (line endings ignored)' if ok else 'content differs from the testing set used in the paper')
+    return res
+
+
 def derive_old_pipeline():
     """data/UNSW_NB15_{training,testing}-set.csv for the original pipeline (reproduce.sh)."""
     raw = os.path.join(EXT, 'classical_raw')
