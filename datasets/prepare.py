@@ -27,6 +27,7 @@ UNSW_TRAIN, UNSW_TEST = 'UNSW_NB15_training-set.csv', 'UNSW_NB15_testing-set.csv
 UNSW_PARTS = ['UNSW_NB15_training-set_part1.csv', 'UNSW_NB15_training-set_part2.csv']       # the same training set split in two (an upload-size workaround of the project); also accepted
 UNSW = UNSW_PARTS + [UNSW_TEST]                                                              # the layout the experiments read
 TON = 'train_test_network.csv'
+CIC17 = 'cicids2017_raw.csv'   # the paper's 56,661-row SAMPLE of CIC-IDS2017 (not the full data set); the classical stages read it from classical_raw/
 NF2 = ['NF-UNSW-NB15-v2.csv', 'NF-ToN-IoT-v2.csv', 'NF-CSE-CIC-IDS2018-v2.csv']
 NF3 = ['NF-UNSW-NB15-v3.csv', 'NF-ToN-IoT-v3.csv', 'NF-CICIDS2018-v3.csv', 'NF-BoT-IoT-v3.csv']
 LEGACY_KEY = {'NF-UNSW-NB15-v2': 'UNSW', 'NF-ToN-IoT-v2': 'TON', 'NF-CSE-CIC-IDS2018-v2': 'CIC18'}
@@ -53,7 +54,7 @@ def find(group, name):
 
 
 def locate():
-    need = [('ton_iot', TON)] + [('netflow_v2', n) for n in NF2] + [('netflow_v3', n) for n in NF3]
+    need = [('ton_iot', TON), ('cic_ids2017', CIC17)] + [('netflow_v2', n) for n in NF2] + [('netflow_v3', n) for n in NF3]
     found, missing = {}, []
     t, tr, pp = find('unsw_nb15', UNSW_TEST), find('unsw_nb15', UNSW_TRAIN), [find('unsw_nb15', x) for x in UNSW_PARTS]
     if t: found[('unsw_nb15', UNSW_TEST)] = t[0]
@@ -92,7 +93,7 @@ def legacy_format(sample_csv, report_json, out_csv):
 
 def check_derived():
     bad = []
-    for g, names in (('classical_raw', UNSW + [TON]),):
+    for g, names in (('classical_raw', UNSW + [TON, CIC17]),):
         for n in names:
             p = os.path.join(EXT, g, n)
             if not os.path.exists(p): bad.append(f'missing {os.path.relpath(p, REPO)}')
@@ -139,11 +140,11 @@ def main():
     single = ('unsw_nb15', UNSW_TRAIN) in found
     for n, (ok, note) in stage_data.canonicalise_unsw(found[('unsw_nb15', UNSW_TRAIN)] if single else None, found[('unsw_nb15', UNSW_TEST)], cr).items():
         print(f"   {'ok       ' if ok else 'DIFFERENT'} {n}: {note}"); info['raw'][n] = dict(same_as_paper=ok, note=note); bad += (not ok)
-    for g, n in ([] if single else [('unsw_nb15', x) for x in UNSW_PARTS]) + [('ton_iot', TON)]:
+    for g, n in ([] if single else [('unsw_nb15', x) for x in UNSW_PARTS]) + [('ton_iot', TON), ('cic_ids2017', CIC17)]:
         key = ('classical_raw', n); h = sha256(found[(g, n)]); ok = (h == PAPER_SHA[key])
         print(f"   {'ok       ' if ok else 'DIFFERENT'} {n}  {h[:16]}"); info['raw'][n] = dict(sha256=h, same_as_paper=ok); bad += (not ok)
     if bad and not a.allow_hash_mismatch:
-        print('\nA UNSW-NB15/ton_iot file differs from the one used in the paper. These are published files, so this usually means another release or a re-saved copy.\n'
+        print('\nA UNSW-NB15 / ton_iot / CIC-IDS2017-sample file differs from the one used in the paper. These are published files, so this usually means another release or a re-saved copy.\n'
               'Fix the file, or re-run with --allow-hash-mismatch if you accept that the results will not be comparable.'); sys.exit(3)
 
     if not a.skip_line_count:
@@ -167,7 +168,7 @@ def main():
         if subprocess.call(cmd) != 0: sys.exit(f'sampler failed for {g}')
 
     print('\n5. building the layout the experiments read ...')
-    for g, n in ([('unsw_nb15', x) for x in UNSW_PARTS] if ('unsw_nb15', UNSW_TRAIN) not in found else []) + [('ton_iot', TON)]:
+    for g, n in ([('unsw_nb15', x) for x in UNSW_PARTS] if ('unsw_nb15', UNSW_TRAIN) not in found else []) + [('ton_iot', TON), ('cic_ids2017', CIC17)]:
         dst = os.path.join(cr, n)
         if not os.path.exists(dst) or os.path.getsize(dst) != os.path.getsize(found[(g, n)]): shutil.copyfile(found[(g, n)], dst)
     ll = os.path.join(EXT, 'nf2_legacy'); os.makedirs(ll, exist_ok=True)
