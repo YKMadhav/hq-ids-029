@@ -116,8 +116,11 @@ def main():
         if not a.resume:
             gone = clear_outputs(s)
             if gone: print('    removed before running (stage resumes from existing output):', ', '.join(gone), flush=True)
+        senv = dict(env)
+        if s['group'] in ('benchmark', 'quantum', 'hardware_local'):   # torch + xgboost in one process: single-threaded, to avoid the macOS duplicate-OpenMP deadlock (0% CPU hang)
+            senv.update(OMP_NUM_THREADS='1', MKL_NUM_THREADS='1', VECLIB_MAXIMUM_THREADS='1', KMP_DUPLICATE_LIB_OK='TRUE')
         with open(os.path.join(logd, s['name'] + '.log'), 'w') as lg:
-            rc = subprocess.call(['bash', '-c', cmd], cwd=os.path.join(REPO, s['cwd']), stdout=lg, stderr=subprocess.STDOUT, env=env)
+            rc = subprocess.call(['bash', '-c', cmd], cwd=os.path.join(REPO, s['cwd']), stdout=lg, stderr=subprocess.STDOUT, env=senv)
         row = dict(stage=s['name'], rc=rc, seconds=round(time.time() - t0), mode='quick' if a.quick else 'full'); summ.append(row)
         print(f"    {'OK' if rc == 0 else 'FAILED rc=%d (see reproduction/logs/%s.log)' % (rc, s['name'])}  {row['seconds']} s", flush=True)
         json.dump(summ, open(os.path.join(logd, 'summary.json'), 'w'), indent=1)

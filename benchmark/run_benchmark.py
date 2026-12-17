@@ -8,7 +8,7 @@ import bcommon as B
 from sklearn.model_selection import StratifiedKFold, train_test_split
 from sklearn.metrics import roc_auc_score
 D = B.load(); COLS = B.feats(D['NF_UNSW']); X = {s: B.X_of(D[s], COLS) for s in B.SRC}
-XG = lambda seed: xgb.XGBClassifier(n_estimators=200, max_depth=6, learning_rate=.1, subsample=.8, colsample_bytree=.8, n_jobs=2, random_state=seed, verbosity=0)
+XG = lambda seed: xgb.XGBClassifier(n_estimators=200, max_depth=6, learning_rate=.1, subsample=.8, colsample_bytree=.8, n_jobs=1, random_state=seed, verbosity=0)
 def auc(y, p): return float(roc_auc_score(y, p)) if len(np.unique(y)) == 2 else float('nan')
 stage = sys.argv[1]
 if stage == 'e1':
