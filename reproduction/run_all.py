@@ -82,7 +82,7 @@ STAGES = [
       f'{PY} -I stats_novel.py results/novel_family.csv results/novel_stats.csv && '
       f'{PY} -I stats_novel.py results/novel_screened.csv results/novel_screened_stats.csv', 3),
     # ---- hardware package, local parts only ----
-    S('hw_inputs', 'hardware_local', 'quantum', f'{PY} -I make_hw_inputs.py', 5, note='retrains the one model whose circuit was run on IBM hardware'),
+    S('hw_inputs', 'hardware_local', 'quantum', f'{PY} -I make_hw_inputs.py results/hw_inputs_retrained.npz', 5, note='retrains the model whose circuit was run on IBM hardware and saves it APART from hw_package/hw_inputs.npz (the hardware counts belong to the committed file); hw_ideal_noisy uses the committed file'),
     S('hw_ideal_noisy', 'hardware_local', 'quantum/hw_package', f'{PY} run_ibm.py --mode ideal && {PY} run_ibm.py --mode noisy && {PY} analyze.py results/ideal_200pc.json results/noisy_200pc.json results/hardware_200pc.json', 10,
       note='hardware_*.json are the real IBM measurements and are never regenerated here'),
     # ---- paper ----
