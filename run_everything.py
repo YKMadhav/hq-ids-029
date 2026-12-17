@@ -110,6 +110,14 @@ def bundle(py_ok=True):
     return zn
 
 
+def baseline_ref(a):
+    """The paper's committed result files are the baseline, not whatever HEAD holds (HEAD can contain result files someone committed after a partial run)."""
+    if a.baseline: return a.baseline
+    for ref in ('origin/main', 'main'):
+        if subprocess.run(['git', '-C', REPO, 'rev-parse', '--verify', '-q', ref + '^{commit}'], capture_output=True).returncode == 0: return ref
+    return 'HEAD'
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--dry-run', action='store_true'); ap.add_argument('--quick', action='store_true', help='smoke test only')
@@ -119,7 +127,13 @@ def main():
     ap.add_argument('--reinstall', action='store_true'); ap.add_argument('--loose', action='store_true', help='if the pinned install fails, install unpinned')
     ap.add_argument('--skip-line-count', action='store_true', help='skip the row count of the big raw files in datasets/prepare.py')
     ap.add_argument('--yes', action='store_true', help='do not ask for confirmation')
+    ap.add_argument('--baseline', help='git ref the paper comparison uses (default: origin/main, else main, else HEAD). Use it when result files were committed on this branch.')
+    ap.add_argument('--verify-only', action='store_true', help='run no experiments: only compare the files now in the working tree with the baseline and write the results bundle')
     a = ap.parse_args()
+    if a.verify_only:
+        py = venv_python() if os.path.exists(venv_python()) else sys.executable; ref = baseline_ref(a)
+        say(f'== comparison with the paper (baseline {ref})'); sh([py, 'reproduction/verify_reproduction.py', '--baseline', ref], env=dict(os.environ, HQIDS_MODE='full'))
+        say('\n== results bundle'); zn = bundle(); say(f'\nDONE. Send me {os.path.basename(zn)}.'); return
     ok, have311, havetex = preflight(a)
     skip = list(a.skip)
     if not have311 and 'o_reproduce' not in skip: skip.append('o_reproduce'); say('   -> stage o_reproduce (original pipeline) will be SKIPPED: python3.11 not found. Install it and run: python3 run_everything.py --only o_reproduce')
@@ -145,9 +159,9 @@ def main():
     t0 = time.time(); rc = sh(cmd, env=env)
     say(f'\n   experiments finished with exit code {rc} after {(time.time() - t0) / 3600:.1f} h (a non-zero code means at least one stage failed: see reproduction/logs/summary.json)')
     say('\n== 5. comparison with the paper (files, paper macros, tables)')
-    sh([py, 'reproduction/verify_reproduction.py'], env=env)
+    ref = baseline_ref(a); say(f'   baseline for the comparison: {ref}'); sh([py, 'reproduction/verify_reproduction.py', '--baseline', ref], env=env)
     say('\n== 6. results bundle'); zn = bundle()
-    say(f'\nDONE. Send me {os.path.basename(zn)}. Do not commit anything. To restore the paper files: git checkout -- {" ".join(RESULT_DIRS)}')
+    say(f'\nDONE. Send me {os.path.basename(zn)}. Do not commit anything. To restore the paper files: git checkout {ref} -- {" ".join(RESULT_DIRS)}')
 
 
 if __name__ == '__main__':

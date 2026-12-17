@@ -51,3 +51,7 @@ At the end the script prints the name of `results_bundle_<date>.zip` (a few MB: 
 * `datasets/prepare.py` stops with "MISSING raw files": it lists exactly which file names it could not find under which folder.
 * A UNSW or ToN file "DIFFERENT" from the paper's hash: you have another release or a re-saved copy. Fix it; do not continue, or the numbers are not comparable.
 * A stage failed: read `reproduction/logs/<stage>.log` (last 30 lines) and send me that.
+
+## If the run was interrupted and result files were committed
+
+The comparison with the paper uses `origin/main` as its baseline (the paper's committed files), not `HEAD`, so a commit of partial results on this branch cannot turn the comparison green. To redo only the comparison and the bundle without running any experiment: `python3 run_everything.py --verify-only` (`--baseline REF` overrides the baseline).
