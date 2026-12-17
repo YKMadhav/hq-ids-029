@@ -161,7 +161,7 @@ def main():
     say('\n== 5. comparison with the paper (files, paper macros, tables)')
     ref = baseline_ref(a); say(f'   baseline for the comparison: {ref}'); sh([py, 'reproduction/verify_reproduction.py', '--baseline', ref], env=env)
     say('\n== 6. results bundle'); zn = bundle()
-    say(f'\nDONE. Send me {os.path.basename(zn)}. Do not commit anything. To restore the paper files: git checkout {ref} -- {" ".join(RESULT_DIRS)}')
+    say(f'\nDONE. Send me {os.path.basename(zn)}. Do not commit anything. OPTIONAL, and only after the bundle is saved (it DISCARDS this run\'s regenerated results and cannot be undone): to go back to the paper\'s files run git checkout {ref} -- {" ".join(RESULT_DIRS)}')
 
 
 if __name__ == '__main__':
