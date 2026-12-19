@@ -106,8 +106,9 @@ def cmp_macro(old, new):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--baseline', default='HEAD'); ap.add_argument('--files-only', action='store_true')
+    ap.add_argument('--also', nargs='*', default=[], help='extra tracked folders to compare, e.g. results (the original pipeline outputs of stage o_reproduce)')
     a = ap.parse_args()
-    files = [f for f in git('ls-files', *ROOTS, text=True).stdout.split('\n') if f and '/_discarded/' not in f and f.endswith(('.csv', '.json'))]
+    files = sorted(set(f for f in git('ls-files', *ROOTS, *a.also, text=True).stdout.split('\n') if f and '/_discarded/' not in f and f.endswith(('.csv', '.json'))))
     rows, skipped = [], []
     for f in sorted(files):
         if f in SKIP: skipped.append((f, SKIP[f])); continue
