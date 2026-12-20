@@ -84,3 +84,5 @@ If you want them later, this is what they need:
 | `cicids2017_raw.csv` (56,661-row sample) | `qadv/common.load_cic` (the classical stages also need it; it is a REQUIRED file, section 1) | the script that built it is not in the repository |
 
 Already in the repository (small): `data/real_flows.csv`, `data/synthetic_flows.csv`, `data/cic_aligned_5k.csv`, `data/unsw_aligned_5k.csv`, `data/real_traces/*.cap`.
+
+See [`SAMPLES.md`](SAMPLES.md) for the identity (SHA-256, size, rows), provenance and regenerability of each of the 15 paper input files, and for the open item of publishing them.
