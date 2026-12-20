@@ -2,7 +2,7 @@ import sys, os, glob, importlib.util, numpy as np, pandas as pd, torch, torch.nn
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import roc_auc_score, balanced_accuracy_score, accuracy_score
 _here = os.path.dirname(os.path.abspath(__file__)); _s = importlib.util.spec_from_file_location('hybrid2', f'{_here}/hybrid2.py'); H = importlib.util.module_from_spec(_s); _s.loader.exec_module(H)
-torch.set_num_threads(2)
+torch.set_num_threads(1)
 _repo = os.path.dirname(_here)
 # Input locations (see REPRODUCE.md): UD = official UNSW-NB15 CSVs, ND = the three legacy NetFlow-v2 samples (with a sample_weight column).
 UD = os.environ.get('HQIDS_CLASSICAL_RAW', f'{_repo}/data_external/classical_raw'); ND = os.environ.get('HQIDS_NF2_LEGACY', f'{_repo}/data_external/nf2_legacy')

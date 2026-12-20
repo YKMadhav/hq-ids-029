@@ -106,8 +106,10 @@ def cmp_macro(old, new):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--baseline', default='HEAD'); ap.add_argument('--files-only', action='store_true')
+    ap.add_argument('--also', nargs='*', default=[], help='extra tracked folders to compare, e.g. results (the original pipeline outputs of stage o_reproduce)')
+    ap.add_argument('--just', nargs='*', default=[], help='compare ONLY these tracked folders (instead of the default list), e.g. results')
     a = ap.parse_args()
-    files = [f for f in git('ls-files', *ROOTS, text=True).stdout.split('\n') if f and '/_discarded/' not in f and f.endswith(('.csv', '.json'))]
+    files = sorted(set(f for f in git('ls-files', *(a.just or [*ROOTS, *a.also]), text=True).stdout.split('\n') if f and '/_discarded/' not in f and f.endswith(('.csv', '.json'))))
     rows, skipped = [], []
     for f in sorted(files):
         if f in SKIP: skipped.append((f, SKIP[f])); continue
@@ -138,6 +140,13 @@ def main():
         bad = {k: (om[k], nm.get(k)) for k, v in res.items() if v in ('DIFFERENT', 'MISSING')}
         for k, (o, n) in list(bad.items())[:60]: print(f'  DIFFERENT \\{k}: committed {o}  |  now {n}')
         report['macros'] = dict(counts=dict(cm), different=bad, extra=extra)
+        # every macro, committed (paper) value next to the rerun value: the table to read after a full-data run
+        import csv
+        os.makedirs(os.path.join(REPO, 'reproduction', 'logs'), exist_ok=True)
+        with open(os.path.join(REPO, 'reproduction', 'logs', 'macro_comparison.csv'), 'w', newline='') as fh:
+            w = csv.writer(fh); w.writerow(['macro', 'paper_value', 'rerun_value', 'status'])
+            for k in om: w.writerow([k, om[k], nm.get(k, ''), res[k]])
+            for k in extra: w.writerow([k, '', nm[k], 'NEW'])
         # tables
         tabs = [f for f in git('ls-files', 'paper', text=True).stdout.split('\n') if re.match(r'paper/tab_.*\.tex$', f)]
         tdiff = [f for f in tabs if (committed(f, a.baseline) or b'').decode().strip() != open(os.path.join(REPO, f)).read().strip()]

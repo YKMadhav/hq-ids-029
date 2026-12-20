@@ -8,7 +8,7 @@ import bcommon as B
 from sklearn.model_selection import StratifiedKFold, train_test_split
 from sklearn.metrics import roc_auc_score
 D = B.load(); COLS = B.feats(D['NF_UNSW']); X = {s: B.X_of(D[s], COLS) for s in B.SRC}
-XG = lambda seed: xgb.XGBClassifier(n_estimators=200, max_depth=6, learning_rate=.1, subsample=.8, colsample_bytree=.8, n_jobs=2, random_state=seed, verbosity=0)
+XG = lambda seed: xgb.XGBClassifier(n_estimators=200, max_depth=6, learning_rate=.1, subsample=.8, colsample_bytree=.8, n_jobs=1, random_state=seed, verbosity=0)
 def auc(y, p): return float(roc_auc_score(y, p)) if len(np.unique(y)) == 2 else float('nan')
 stage = sys.argv[1]
 if stage == 'e1':
@@ -58,7 +58,10 @@ if stage == 'e2':
         print(F, 'done', flush=True)
     pd.DataFrame(rows).to_csv('results/e2_compat.csv', index=False)
 if stage == 'e3':
-    import qcommon as Q
+    import qcommon as Q, time as _time
+    import torch; torch.set_num_threads(1)   # macOS: xgboost and torch ship separate OpenMP runtimes; a multi-threaded torch call after an xgboost fit deadlocked (0% CPU). One thread each avoids it; the model is tiny.
+    XG = lambda seed: xgb.XGBClassifier(n_estimators=200, max_depth=6, learning_rate=.1, subsample=.8, colsample_bytree=.8, n_jobs=1, random_state=seed, verbosity=0)
+    _T0 = _time.time()   # progress heartbeat only; no effect on results
     SHOT_W, NTR = 10.0, 12000; rows = []; fam_rows = []
     for T in B.SRC:
         tr_src = [s for s in B.SRC if s != T]; dT = D[T]; te_ix = np.flatnonzero((dT.pool == 'realistic').values); Xte, yte = X[T][te_ix], dT.Label.values[te_ix]; bal_T = np.flatnonzero((dT.pool == 'balanced').values)
@@ -80,6 +83,7 @@ if stage == 'e3':
                         o, npar = Q.train_eval(model, Xtr, ytr, seed, ev, w=w, epochs=8); s_te, s_cal, fam_all, s_ben_sh = o['te'][3], o['cal'][3], o['fam'][3], (o['bsh'][3] if k else np.array([]))
                     use_t = len(s_ben_sh) >= 15; thr = float(np.quantile(s_ben_sh if use_t else s_cal, .95)); pred = s_te > thr
                     rows.append(dict(target=T, seed=seed, k=k, model=model, auc=auc(yte, s_te), thr_from='target_benign_shots' if use_t else 'source_benign', fpr=float(pred[yte == 0].mean()), tpr=float(pred[yte == 1].mean()), n_cal=int(len(cal_idx)), prevalence=float(yte.mean())))
+                    print(f'  [{_time.strftime("%H:%M:%S")}] +{(_time.time() - _T0) / 60:.1f} min  target={T} seed={seed} k={k} model={model} auc={rows[-1]["auc"]:.4f}', flush=True)
                     fa = dT.fam.values[rest_fam]; sb = s_te[yte == 0]
                     for g in np.unique(fa):
                         if g == 'Benign' or (fa == g).sum() < 20: continue

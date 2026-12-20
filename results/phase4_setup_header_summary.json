@@ -10,8 +10,8 @@
     ],
     "k_packets": 2,
     "claim_boundary": "CSV setup-header proxy; not a chronological PCAP packet-prefix result.",
-    "training_source": "/home/claude/hq-ids-029/data/UNSW_NB15_training-set.csv",
-    "testing_source": "/home/claude/hq-ids-029/data/UNSW_NB15_testing-set.csv",
+    "training_source": "/kaggle/working/repo/data/UNSW_NB15_training-set.csv",
+    "testing_source": "/kaggle/working/repo/data/UNSW_NB15_testing-set.csv",
     "testing_id_sha256": "02935e7c6be3e73dd142911436bc7e99314127b0a5b2da38f1f3a020f4bf3c98",
     "qiskit_hardware_profile": {
       "n_qubits": 5,
@@ -34,15 +34,15 @@
       "f1_macro_mean": 0.7626464893584401,
       "recall_mean": 0.997595517515221,
       "fpr_mean": 0.47356756756756757,
-      "latency_ms_seed42": 0.07219843000105661
+      "latency_ms_seed42": 0.13738400333447012
     },
     "ClassicalMLP": {
-      "accuracy_mean": 0.7858475440897827,
-      "accuracy_std": 3.70401561530723e-05,
-      "f1_macro_mean": 0.7626404077527793,
-      "recall_mean": 0.9975778699373512,
-      "fpr_mean": 0.4735621621621622,
-      "latency_ms_seed42": 0.04600238333296147
+      "accuracy_mean": 0.7858232521984162,
+      "accuracy_std": 2.206420604938685e-05,
+      "f1_macro_mean": 0.7626078895492285,
+      "recall_mean": 0.9975866937262861,
+      "fpr_mean": 0.473627027027027,
+      "latency_ms_seed42": 0.07553122333471643
     },
     "LSTM": {
       "accuracy_mean": 0.7858305397658262,
@@ -50,7 +50,7 @@
       "f1_macro_mean": 0.7626155673761961,
       "recall_mean": 0.997595517515221,
       "fpr_mean": 0.47362162162162164,
-      "latency_ms_seed42": 0.090536703332873
+      "latency_ms_seed42": 0.2108747333356102
     },
     "LookupTable(exact-match)": {
       "accuracy_mean": 0.7864402662391294,
@@ -69,12 +69,12 @@
       "latency_ms_seed42": null
     },
     "SequentialQNN": {
-      "accuracy_mean": 0.785789243550503,
-      "accuracy_std": 5.862856914028406e-05,
-      "f1_macro_mean": 0.7625629939345601,
-      "recall_mean": 0.997595517515221,
-      "fpr_mean": 0.47371351351351354,
-      "latency_ms_seed42": 8.204368109998843
+      "accuracy_mean": 0.7858475440897829,
+      "accuracy_std": 3.04860817130849e-05,
+      "f1_macro_mean": 0.7626388105654358,
+      "recall_mean": 0.9975866937262861,
+      "fpr_mean": 0.473572972972973,
+      "latency_ms_seed42": 14.66269332666646
     },
     "SingleSplitStump": {
       "accuracy_mean": 0.7663241509983967,

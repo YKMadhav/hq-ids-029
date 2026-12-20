@@ -7,9 +7,9 @@ import os, sys, numpy as np, pandas as pd, xgboost as xgb, torch, torch.nn as nn
 _r = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, f'{_r}/benchmark'); import bcommon3 as B
 from sklearn.model_selection import cross_val_predict, StratifiedKFold
 from sklearn.metrics import roc_auc_score
-torch.set_num_threads(2); D = B.load(); COLS = B.feats(D['NF3_UNSW']); X = {s: B.X_of(D[s], COLS) for s in B.SRC}; NF = len(COLS)
+torch.set_num_threads(1); D = B.load(); COLS = B.feats(D['NF3_UNSW']); X = {s: B.X_of(D[s], COLS) for s in B.SRC}; NF = len(COLS)
 auc = lambda y, p: float(roc_auc_score(y, p)) if len(np.unique(y)) == 2 else float('nan')
-XG = lambda seed, n=150: xgb.XGBClassifier(n_estimators=n, max_depth=6, learning_rate=.1, subsample=.8, colsample_bytree=.8, tree_method='hist', n_jobs=2, random_state=seed, verbosity=0)
+XG = lambda seed, n=150: xgb.XGBClassifier(n_estimators=n, max_depth=6, learning_rate=.1, subsample=.8, colsample_bytree=.8, tree_method='hist', n_jobs=1, random_state=seed, verbosity=0)
 NTR, NCAL, SHOT_W, SEEDS = 12000, 300, 10.0, 5
 def bnorm(Z, ref): med = np.median(ref, 0); iqr = np.percentile(ref, 75, 0) - np.percentile(ref, 25, 0); return (Z - med) / np.where(iqr > 1e-9, iqr, 1.0)
 class GRL(torch.autograd.Function):

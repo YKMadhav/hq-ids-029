@@ -68,6 +68,8 @@ Full HybridQNN 0.9247 ± 0.0083, quantum bypassed 0.9270 ± 0.0092, quantum froz
 d = -0.53 (uncorrected). The quantum layer is slightly WORSE, not equivalent. The old
 "TOST equivalence / quantum helps" language is not supported.
 
+**Rerun note (2026-12-20).** The numbers above are from the first environment. A rerun of the original pipeline on a second platform (Python 3.11, pinned packages, same seeds and data) gives Full vs bypassed p = 0.391, d = -0.16 and full vs frozen p = 0.651, d = +0.08, and on the official split the hybrid-minus-MLP accuracy gap changes sign across seeds (first run -1.38 points, below the MLP on all five seeds; rerun +0.01 points, below on two and above on three). The "slightly WORSE" reading is therefore not stable across platforms. The paper reports the rerun as primary and keeps these first-run figures as a sensitivity result (Reproducibility section).
+
 ### Official UNSW-NB15 testing set, 80,717 unseen flows (54.5 % attack, train/test disjoint)
 
 | Model | Accuracy | AUC | FPR |

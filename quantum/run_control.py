@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import qcommon a
 OUT = 'results/control_30seeds.csv'; D, LOG = Q.load(); done = set()
 if os.path.exists(OUT): d0 = pd.read_csv(OUT); done = set(zip(d0.dataset, d0.seed))
 ab = pd.read_csv('results/ablation_30seeds.csv')
-for seed in range(30):
+for seed in range(int(os.environ.get('HQIDS_N_SEEDS', 30))):   # default 30 = the paper's run; the seed-replication notebook sets 60
     for ds in D:
         if (ds, seed) in done: continue
         X, y = LOG[ds], D[ds][1]; tr, va, ts = Q.split(y, seed); mu, sd = X[tr].mean(0), X[tr].std(0) + 1e-9; zz = lambda A: (A - mu) / sd; evals = {'in_domain': (zz(X[ts]), y[ts])}; rows = []

@@ -20,7 +20,7 @@ def tpr_at_fpr(sb, sa, fpr=.05):
     thr = np.quantile(sb, 1 - fpr); return float((sa > thr).mean())
 def fit_score(model, Xtr, ytr, w, seed, Xs):
     if model == 'xgb':
-        m = xgb.XGBClassifier(n_estimators=200, max_depth=6, learning_rate=.1, subsample=.8, colsample_bytree=.8, n_jobs=2, random_state=seed, verbosity=0)
+        m = xgb.XGBClassifier(n_estimators=200, max_depth=6, learning_rate=.1, subsample=.8, colsample_bytree=.8, n_jobs=1, random_state=seed, verbosity=0)
         m.fit(Xtr, ytr, sample_weight=w); return {k: m.predict_proba(v)[:, 1] for k, v in Xs.items()}, None
     ev = {k: (v, np.zeros(len(v), dtype=int)) for k, v in Xs.items()}
     o, npar = Q.train_eval(model, Xtr, ytr, seed, ev, w=w, epochs=EPOCHS); return {k: o[k][3] for k in Xs}, npar

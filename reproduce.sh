@@ -113,7 +113,11 @@ else
     echo "[Step 6] Running ablation and NISQ noise / M3 mitigation study ..."
     "$PYTHON" experiments/run_ablation.py
 
-    if [ -f data/aligned_data_manifest.json ]; then
+    # Run Steps 7/8 only when the manifest exists AND states that the aligned UNSW/CIC fields were
+    # verified as semantically equivalent. The committed manifest says false on purpose (the two
+    # datasets define rate, window size and inter-arrival fields differently), so those two steps
+    # refuse to run; gating on the file alone made them abort the whole script under set -e.
+    if [ -f data/aligned_data_manifest.json ] && "$PYTHON" -c "import json,sys; sys.exit(0 if json.load(open('data/aligned_data_manifest.json')).get('field_semantics_verified') is True else 1)"; then
         echo ""
         echo "[Step 7] Running RFF surrogate benchmark ..."
         "$PYTHON" experiments/run_rff_surrogate_benchmark.py
@@ -123,7 +127,7 @@ else
         "$PYTHON" experiments/run_cross_dataset_benchmark.py
     else
         echo ""
-        echo "[Step 7/8] SKIPPED: data/aligned_data_manifest.json is absent. The aligned UNSW/CIC CSVs have"
+        echo "[Step 7/8] SKIPPED: data/aligned_data_manifest.json is absent or field_semantics_verified is not true. The aligned UNSW/CIC CSVs have"
         echo "           no generating code or verified field semantics (see data/ALIGNED_DATA_PROVENANCE.md);"
         echo "           the RFF-surrogate and cross-dataset claims are therefore withdrawn, not reproduced."
     fi

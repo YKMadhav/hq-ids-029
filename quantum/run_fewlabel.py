@@ -23,7 +23,7 @@ for seed in range(5):
                     r = dict(pair=f'{a}->{b}', seed=seed, k=k, model=mode, auc=roc_auc_score(yb[rest], pr))
                     for al in (.01, .05): t = thr(pc[yb[tc] == 0], al); r[f'fpr@{int(al*100)}'] = float((pr[yb[rest] == 0] > t).mean()); r[f'recall@{int(al*100)}'] = float((pr[yb[rest] == 1] > t).mean())
                     rows.append(r)
-                xg = XGBClassifier(n_estimators=150, max_depth=6, n_jobs=2, random_state=seed, eval_metric='logloss').fit(Xt, yt, sample_weight=w); pc, pr = xg.predict_proba(zb[tc])[:, 1], xg.predict_proba(zb[rest])[:, 1]
+                xg = XGBClassifier(n_estimators=150, max_depth=6, n_jobs=1, random_state=seed, eval_metric='logloss').fit(Xt, yt, sample_weight=w); pc, pr = xg.predict_proba(zb[tc])[:, 1], xg.predict_proba(zb[rest])[:, 1]
                 r = dict(pair=f'{a}->{b}', seed=seed, k=k, model='xgb', auc=roc_auc_score(yb[rest], pr))
                 for al in (.01, .05): t = thr(pc[yb[tc] == 0], al); r[f'fpr@{int(al*100)}'] = float((pr[yb[rest] == 0] > t).mean()); r[f'recall@{int(al*100)}'] = float((pr[yb[rest] == 1] > t).mean())
                 rows.append(r); pd.DataFrame(rows).to_csv(OUT, mode='a', header=not os.path.exists(OUT), index=False); print(a, b, seed, k, flush=True)

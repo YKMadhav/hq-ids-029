@@ -1,0 +1,20 @@
+{
+  "_what": "Numbers quoted in the paper's Reproducibility section: first-run (committed) files versus an independent rerun on a second platform. Measured by reproduction/verify_reproduction.py and direct file comparisons; macros are generated from this file by scripts/generate_paper_numbers.py.",
+  "quantum_max_auc_change": "0.005",
+  "netflow_max_auc_change": "0.007",
+  "median_change_max": "0.004",
+  "tuning_table_diff_between_two_second_platform_runs": "0.0",
+  "classical_ext_largest_change_points": "4.0",
+  "effect_size_lo_auc": "0.001",
+  "effect_size_hi_auc": "0.004",
+  "first_run_calibration_fpr_percent": "3.7",
+  "mac_vs_second_platform_max_calibration_transfer": "$2\\times10^{-6}$",
+  "mac_vs_second_platform_max_ton_cross": "0.04",
+  "first_run_hybrid_acc": "83.38",
+  "first_run_mlp_acc": "84.76",
+  "first_run_gap_points": "-1.38",
+  "first_run_gap_seed_min": "-3.19",
+  "first_run_gap_seed_max": "-0.15",
+  "first_run_p_full_vs_bypassed": "0.015",
+  "first_run_p_full_vs_frozen": "0.007"
+}

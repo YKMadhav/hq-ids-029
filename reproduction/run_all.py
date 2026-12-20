@@ -15,7 +15,8 @@ Needs the data staged by reproduction/stage_data.py. The IBM hardware run itself
 import argparse, json, os, shlex, subprocess, sys, time
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-EXT = os.path.join(REPO, 'data_external')
+EXT = os.environ.get('HQIDS_DATA_ROOT') or os.path.join(REPO, 'data_external')   # full-data mode points this at datasets/derived/data_external
+FULL = os.environ.get('HQIDS_MODE') == 'full'
 RAW, NF2L = f'{EXT}/classical_raw', f'{EXT}/nf2_legacy'
 TON = f'{RAW}/train_test_network.csv'
 PY = shlex.quote(sys.executable)
@@ -37,7 +38,7 @@ def clear_outputs(s):
 
 STAGES = [
     S('env', 'checks', '.', f'{PY} reproduction/env_report.py', 0),
-    S('data_check', 'checks', '.', f'{PY} reproduction/stage_data.py --check', 1),
+    S('data_check', 'checks', '.', (f'{PY} datasets/prepare.py --check' if FULL else f'{PY} reproduction/stage_data.py --check'), 1),
     S('tests', 'checks', '.', f'{PY} -m pytest -q tests', 2),
     S('sim_check', 'checks', 'quantum', f'{PY} -I check_sim.py && {PY} -I check_sim2.py', 3, note='statevector simulator against PennyLane'),
     # ---- original pipeline (UNSW-NB15 forensic study): its own script, its own Python 3.11 venv ----
@@ -81,7 +82,7 @@ STAGES = [
       f'{PY} -I stats_novel.py results/novel_family.csv results/novel_stats.csv && '
       f'{PY} -I stats_novel.py results/novel_screened.csv results/novel_screened_stats.csv', 3),
     # ---- hardware package, local parts only ----
-    S('hw_inputs', 'hardware_local', 'quantum', f'{PY} -I make_hw_inputs.py', 5, note='retrains the one model whose circuit was run on IBM hardware'),
+    S('hw_inputs', 'hardware_local', 'quantum', f'{PY} -I make_hw_inputs.py results/hw_inputs_retrained.npz', 5, note='retrains the model whose circuit was run on IBM hardware and saves it APART from hw_package/hw_inputs.npz (the hardware counts belong to the committed file); hw_ideal_noisy uses the committed file'),
     S('hw_ideal_noisy', 'hardware_local', 'quantum/hw_package', f'{PY} run_ibm.py --mode ideal && {PY} run_ibm.py --mode noisy && {PY} analyze.py results/ideal_200pc.json results/noisy_200pc.json results/hardware_200pc.json', 10,
       note='hardware_*.json are the real IBM measurements and are never regenerated here'),
     # ---- paper ----
@@ -93,25 +94,33 @@ STAGES = [
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--list', action='store_true'); ap.add_argument('--quick', action='store_true')
+    ap.add_argument('--from', dest='start', help='start at this stage and run everything after it (use after an interruption; earlier results are kept)')
     ap.add_argument('--resume', action='store_true', help='keep existing output files of the resumable quantum stages (they then skip finished seeds; NOT a from-scratch run)')
     ap.add_argument('--group', nargs='+'); ap.add_argument('--only', nargs='+'); ap.add_argument('--skip', nargs='+', default=[])
     a = ap.parse_args()
     sel = [s for s in STAGES if (not a.group or s['group'] in a.group) and (not a.only or s['name'] in a.only) and s['name'] not in a.skip]
+    if a.start:
+        names = [s['name'] for s in sel]
+        if a.start not in names: sys.exit(f'--from {a.start}: not among the selected stages {names}')
+        sel = sel[names.index(a.start):]
     if a.list:
         tot = 0
         for s in sel:
             print(f"{s['name']:16s} {s['group']:15s} ~{s['minutes']:>3d} min  (cwd {s['cwd']})\n    {s['cmd'][:230]}" + (f"\n    note: {s['note']}" if s['note'] else '')); tot += s['minutes']
         print(f'\n{len(sel)} stages, roughly {tot} minutes on a 2-core machine (estimates from the original runs)'); return
     logd = os.path.join(REPO, 'reproduction', 'logs'); os.makedirs(logd, exist_ok=True)
-    env = dict(os.environ, PYTHONHASHSEED='0', OMP_NUM_THREADS='2', MKL_NUM_THREADS='2'); summ = []
+    env = dict(os.environ, PYTHONHASHSEED='0', OMP_NUM_THREADS='2', MKL_NUM_THREADS='2', HQIDS_DATA_ROOT=EXT, HQIDS_CLASSICAL_RAW=RAW, HQIDS_NF2_LEGACY=NF2L, HQIDS_NF2=f'{EXT}/nf2', HQIDS_NF3=f'{EXT}/nf3'); summ = []
     for s in sel:
         cmd = s['quick'] if (a.quick and s['quick']) else s['cmd']
         t0 = time.time(); print(f"[{time.strftime('%H:%M:%S')}] {s['name']} ...", flush=True)
         if not a.resume:
             gone = clear_outputs(s)
             if gone: print('    removed before running (stage resumes from existing output):', ', '.join(gone), flush=True)
+        senv = dict(env)
+        if s['group'] in ('benchmark', 'quantum', 'hardware_local'):   # torch + xgboost in one process: single-threaded, to avoid the macOS duplicate-OpenMP deadlock (0% CPU hang)
+            senv.update(OMP_NUM_THREADS='1', MKL_NUM_THREADS='1', VECLIB_MAXIMUM_THREADS='1', KMP_DUPLICATE_LIB_OK='TRUE')
         with open(os.path.join(logd, s['name'] + '.log'), 'w') as lg:
-            rc = subprocess.call(['bash', '-c', cmd], cwd=os.path.join(REPO, s['cwd']), stdout=lg, stderr=subprocess.STDOUT, env=env)
+            rc = subprocess.call(['bash', '-c', cmd], cwd=os.path.join(REPO, s['cwd']), stdout=lg, stderr=subprocess.STDOUT, env=senv)
         row = dict(stage=s['name'], rc=rc, seconds=round(time.time() - t0), mode='quick' if a.quick else 'full'); summ.append(row)
         print(f"    {'OK' if rc == 0 else 'FAILED rc=%d (see reproduction/logs/%s.log)' % (rc, s['name'])}  {row['seconds']} s", flush=True)
         json.dump(summ, open(os.path.join(logd, 'summary.json'), 'w'), indent=1)

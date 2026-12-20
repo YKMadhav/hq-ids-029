@@ -5,7 +5,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.metrics import roc_auc_score, balanced_accuracy_score, accuracy_score
 from xgboost import XGBClassifier
 spec = importlib.util.spec_from_file_location('hybrid', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'hybrid.py')); H = importlib.util.module_from_spec(spec); spec.loader.exec_module(H)
-UD, ND, OUT = sys.argv[1:4]; NSEED = int(sys.argv[4]) if len(sys.argv) > 4 else 30; torch.set_num_threads(2)
+UD, ND, OUT = sys.argv[1:4]; NSEED = int(sys.argv[4]) if len(sys.argv) > 4 else 30; torch.set_num_threads(1)
 rd = lambda p: pd.read_csv(p, encoding='utf-8-sig')
 tr_ = pd.concat([rd(f) for f in sorted(glob.glob(f'{UD}/*UNSW*part*'))], ignore_index=True); te_ = rd(glob.glob(f'{UD}/*testing-set.csv')[0]); u = pd.concat([tr_, te_], ignore_index=True)
 FE = [c for c in tr_.columns if c not in ['id', 'proto', 'service', 'state', 'attack_cat', 'label']]
@@ -44,6 +44,6 @@ for seed in range(NSEED):
         for mode in ('full', 'frozen', 'bypass'):
             res, npar = train_eval(mode, zz(X[tr]), y[tr], seed, evals)
             for e, (a, b, c) in res.items(): rows.append(dict(dataset=ds, seed=seed, model=mode, eval=e, auc=a, bal_acc=b, acc=c, n_params=npar))
-        xg = XGBClassifier(n_estimators=150, max_depth=6, n_jobs=2, random_state=seed, eval_metric='logloss').fit(zz(X[tr]), y[tr])
+        xg = XGBClassifier(n_estimators=150, max_depth=6, n_jobs=1, random_state=seed, eval_metric='logloss').fit(zz(X[tr]), y[tr])
         for e, (Xe, ye) in evals.items(): p = xg.predict_proba(Xe)[:, 1]; rows.append(dict(dataset=ds, seed=seed, model='xgb', eval=e, auc=roc_auc_score(ye, p), bal_acc=balanced_accuracy_score(ye, p > .5), acc=accuracy_score(ye, p > .5), n_params=-1))
         pd.DataFrame(rows).to_csv(OUT, mode='a', header=not os.path.exists(OUT), index=False); print(f'seed {seed} {ds} {time.time() - t0:.0f}s', flush=True)

@@ -9,7 +9,7 @@ from sklearn.model_selection import StratifiedKFold
 from sklearn.metrics import roc_auc_score
 stage = sys.argv[1]; D = B.load(); COLS = B.feats(D['NF3_UNSW']); X = {s: B.X_of(D[s], COLS) for s in B.SRC}
 auc = lambda y, p: float(roc_auc_score(y, p)) if len(np.unique(y)) == 2 else float('nan')
-XG = lambda seed, n=150: xgb.XGBClassifier(n_estimators=n, max_depth=6, learning_rate=.1, subsample=.8, colsample_bytree=.8, tree_method='hist', n_jobs=2, random_state=seed, verbosity=0)
+XG = lambda seed, n=150: xgb.XGBClassifier(n_estimators=n, max_depth=6, learning_rate=.1, subsample=.8, colsample_bytree=.8, tree_method='hist', n_jobs=1, random_state=seed, verbosity=0)
 TEMPORAL = [i for i, c in enumerate(COLS) if 'IAT' in c]; print(len(COLS), 'features,', len(TEMPORAL), 'temporal', flush=True)
 if stage == 'e1':
     rows = []

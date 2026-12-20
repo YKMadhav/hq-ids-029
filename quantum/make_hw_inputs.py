@@ -22,6 +22,7 @@ with torch.no_grad():
     xt = torch.tensor(Xh, dtype=torch.float32); ang = m.latent(xt); z = m.circuit_out(ang) if hasattr(m, 'circuit_out') else None
     import hybrid2 as H; z = H.circuit(ang, m.w, m.nq, m.reps); logits = m.head(z); score = torch.softmax(logits, 1)[:, 1]
 assert np.allclose(score.numpy(), o['hw'][3], atol=1e-5), 'head/circuit export does not reproduce the trained model'
-np.savez('hw_package/hw_inputs.npz', angles=ang.numpy().astype(np.float64), labels=yh, weights=m.w.detach().numpy().astype(np.float64), head_W=m.head.weight.detach().numpy().astype(np.float64), head_b=m.head.bias.detach().numpy().astype(np.float64),
+OUT = sys.argv[1] if len(sys.argv) > 1 else 'hw_package/hw_inputs.npz'   # default = the committed file (the IBM hardware counts belong to it). Reruns pass another path so that it is not overwritten.
+np.savez(OUT, angles=ang.numpy().astype(np.float64), labels=yh, weights=m.w.detach().numpy().astype(np.float64), head_W=m.head.weight.detach().numpy().astype(np.float64), head_b=m.head.bias.detach().numpy().astype(np.float64),
          z_exact=z.numpy().astype(np.float64), score_exact=score.numpy().astype(np.float64), meta=np.array([f'family={F} target={T} seed={seed} epochs={EP} k={K}']))
-print('saved; exact-simulator AUC on 400 flows =', round(roc_auc_score(yh, score.numpy()), 4))
+print('saved to', OUT, '; exact-simulator AUC on 400 flows =', round(roc_auc_score(yh, score.numpy()), 4))
