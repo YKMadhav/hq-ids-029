@@ -65,6 +65,13 @@ Each UQ download folder contains a `FurtherInformation.txt` that only points to 
 | NF-UNSW-NB15-v3 | https://espace.library.uq.edu.au/view/UQ:6e0eda1 |
 | NF-CICIDS2018-v3 | https://espace.library.uq.edu.au/view/UQ:ece9b83 |
 
+Read so far (from the eSpace page, as shown to the author; 1 of 7):
+
+- **NF-ToN-IoT-v2 (UQ:38a2d07): "Permitted Re-Use with Commercial Use Restriction".** The user agrees (a) to acknowledge any re-use in research outputs where reliance is made on the dataset, with "a full citation as presented on the UQ eSpace record", and (b) to use the data only in non-commercial endeavours. The visible text does not mention redistribution; the page links to "View license details", which has not been read.
+- The other six pages have not been read. Do not assume they carry the same terms.
+
+What this means for this repository: use is limited to non-commercial research, and the paper should cite each UQ record in the form shown on its eSpace page (the paper currently cites the two methods papers, `sarhan2022standard` and `luay2025temporal`, not the dataset records).
+
 The `classical_raw` files come from other owners (UNSW-NB15, ToN-IoT, CIC-IDS2017), whose terms also apply.
 
 ## To publish the exact files (open item)
