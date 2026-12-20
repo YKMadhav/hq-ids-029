@@ -51,36 +51,31 @@ Rows are data rows without the header. `n/a` means the file was not available wh
 
 The samples are derived from public datasets: UNSW-NB15, ToN-IoT, CIC-IDS2017 / CSE-CIC-IDS2018, BoT-IoT, and the University of Queensland NetFlow v2 and v3 collections. Each has its own terms (the UQ downloads ship a `FurtherInformation.txt`). **Check those terms before redistributing the samples.** Until that is done, obtain the originals from their owners and use `datasets/prepare.py`; the exact paper files can be shared on request.
 
-### Licence pages of the UQ downloads
+### Licence of the UQ downloads (all 7 pages read)
 
-Each UQ download folder contains a `FurtherInformation.txt` that only points to a UQ eSpace page "for licensing details". The mapping below comes from the folder names and file names of the author's downloads. **The licence text on these pages has not been read yet** (the pages could not be fetched automatically), so no licence is claimed here.
+Each UQ download folder has a `FurtherInformation.txt` that points to a UQ eSpace page. All seven pages were read in full (printed to PDF by the author). They carry the same terms:
 
-| Dataset | UQ eSpace page |
-|---|---|
-| NF-ToN-IoT-v2 | https://espace.library.uq.edu.au/view/UQ:38a2d07 |
-| NF-CSE-CIC-IDS2018-v2 | https://espace.library.uq.edu.au/view/UQ:e9636b7 |
-| NF-UNSW-NB15-v2 | https://espace.library.uq.edu.au/view/UQ:ffbb0c1 |
-| NF-ToN-IoT-v3 | https://espace.library.uq.edu.au/view/UQ:44d7c5e |
-| NF-BoT-IoT-v3 | https://espace.library.uq.edu.au/view/UQ:73c4ebc |
-| NF-UNSW-NB15-v3 | https://espace.library.uq.edu.au/view/UQ:6e0eda1 |
-| NF-CICIDS2018-v3 | https://espace.library.uq.edu.au/view/UQ:ece9b83 |
+- Access condition: **Open Access**. Licence: **"Permitted Re-Use with Commercial Use Restriction"**.
+- The user agrees (a) to acknowledge any re-use in research outputs where reliance is made on the dataset, with "a full citation as presented on the UQ eSpace record", and (b) to use the data only in non-commercial endeavours.
+- The three v2 pages add: "The use of the datasets for academic research purposes is granted in perpetuity after citing the above papers. For commercial purposes, it should be agreed upon by the authors." The paper named is Sarhan, Layeghy and Portmann, *Towards a Standard Feature Set for Network Intrusion Detection System Datasets* (cited as `sarhan2022standard`). The four v3 pages name no paper.
+- **None of the seven pages mentions redistribution.** The "View license details" links have not been read. Contact for questions: data@library.uq.edu.au.
 
-Read so far (from the eSpace page, as shown to the author; 1 of 7):
+| Dataset | Record (DOI) | Cited in the paper as |
+|---|---|---|
+| NF-ToN-IoT-v2 | https://doi.org/10.48610/38a2d07 | `uqNFToNv2` |
+| NF-CSE-CIC-IDS2018-v2 | https://doi.org/10.48610/e9636b7 | `uqNFCICv2` |
+| NF-UNSW-NB15-v2 | https://doi.org/10.48610/ffbb0c1 | `uqNFUNSWv2` |
+| NF-ToN-IoT-v3 | https://doi.org/10.48610/44d7c5e | `uqNFToNv3` |
+| NF-BoT-IoT-v3 | https://doi.org/10.48610/73c4ebc | `uqNFBoTv3` |
+| NF-UNSW-NB15-v3 | https://doi.org/10.48610/6e0eda1 | `uqNFUNSWv3` |
+| NF-CSE-CIC-IDS2018-v3 | https://doi.org/10.48610/ece9b83 | `uqNFCICv3` |
 
-- **NF-ToN-IoT-v2 (UQ:38a2d07, DOI 10.48610/38a2d07), full page read.** Licence: "Permitted Re-Use with Commercial Use Restriction"; access condition "Open Access".
-  - The user agrees (a) to acknowledge any re-use in research outputs where reliance is made on the dataset, using "a full citation as presented on the UQ eSpace record", and (b) to use the data only in non-commercial endeavours.
-  - The dataset description adds: "The use of the datasets for academic research purposes is granted in perpetuity after citing the above papers. For commercial purposes, it should be agreed upon by the authors." The papers named are Sarhan, Layeghy and Portmann, *Towards a Standard Feature Set for Network Intrusion Detection System Datasets*, Mobile Networks and Applications, 2022 (cited in the paper as `sarhan2022standard`).
-  - Citation as shown on the record: Sarhan, Mohanad, Layeghy, Siamak, and Portmann, Marius (2023). NF-ToN-IoT-v2. The University of Queensland. Data Collection. https://doi.org/10.48610/38a2d07
-  - Contact: data@library.uq.edu.au (commercial use: Mohanad Sarhan).
-  - **Redistribution is not mentioned anywhere on the page.** The "View license details" link has not been read.
-- The other six pages have not been read. Do not assume they carry the same terms.
-
-What this means for this repository: use is limited to non-commercial research, and the paper should cite each UQ record in the form shown on its eSpace page (the paper currently cites the two methods papers, `sarhan2022standard` and `luay2025temporal`, not the dataset records).
+The paper's reference list gives each record in the wording of its eSpace page, as the licence asks (the author lists are copied as shown on the records, including their formatting). Use is therefore limited to non-commercial research.
 
 The `classical_raw` files come from other owners (UNSW-NB15, ToN-IoT, CIC-IDS2017), whose terms also apply.
 
 ## To publish the exact files (open item)
 
-1. Confirm the licences above allow redistribution of derived samples.
+1. Ask UQ (data@library.uq.edu.au) whether sharing sampled subsets of the NF datasets for reproducibility is allowed; the pages are silent on redistribution. The `classical_raw` sources need the same check.
 2. Upload the 15 files to a release asset or an archive with a DOI (about 310 MB in total; git is the wrong place).
 3. Add the download link at the top of this file and in `datasets/README.md`. The hashes above stay the contract: a downloaded file is valid only if its hash matches.
