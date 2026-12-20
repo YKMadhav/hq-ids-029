@@ -67,7 +67,12 @@ Each UQ download folder contains a `FurtherInformation.txt` that only points to 
 
 Read so far (from the eSpace page, as shown to the author; 1 of 7):
 
-- **NF-ToN-IoT-v2 (UQ:38a2d07): "Permitted Re-Use with Commercial Use Restriction".** The user agrees (a) to acknowledge any re-use in research outputs where reliance is made on the dataset, with "a full citation as presented on the UQ eSpace record", and (b) to use the data only in non-commercial endeavours. The visible text does not mention redistribution; the page links to "View license details", which has not been read.
+- **NF-ToN-IoT-v2 (UQ:38a2d07, DOI 10.48610/38a2d07), full page read.** Licence: "Permitted Re-Use with Commercial Use Restriction"; access condition "Open Access".
+  - The user agrees (a) to acknowledge any re-use in research outputs where reliance is made on the dataset, using "a full citation as presented on the UQ eSpace record", and (b) to use the data only in non-commercial endeavours.
+  - The dataset description adds: "The use of the datasets for academic research purposes is granted in perpetuity after citing the above papers. For commercial purposes, it should be agreed upon by the authors." The papers named are Sarhan, Layeghy and Portmann, *Towards a Standard Feature Set for Network Intrusion Detection System Datasets*, Mobile Networks and Applications, 2022 (cited in the paper as `sarhan2022standard`).
+  - Citation as shown on the record: Sarhan, Mohanad, Layeghy, Siamak, and Portmann, Marius (2023). NF-ToN-IoT-v2. The University of Queensland. Data Collection. https://doi.org/10.48610/38a2d07
+  - Contact: data@library.uq.edu.au (commercial use: Mohanad Sarhan).
+  - **Redistribution is not mentioned anywhere on the page.** The "View license details" link has not been read.
 - The other six pages have not been read. Do not assume they carry the same terms.
 
 What this means for this repository: use is limited to non-commercial research, and the paper should cite each UQ record in the form shown on its eSpace page (the paper currently cites the two methods papers, `sarhan2022standard` and `luay2025temporal`, not the dataset records).
