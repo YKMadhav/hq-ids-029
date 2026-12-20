@@ -51,6 +51,22 @@ Rows are data rows without the header. `n/a` means the file was not available wh
 
 The samples are derived from public datasets: UNSW-NB15, ToN-IoT, CIC-IDS2017 / CSE-CIC-IDS2018, BoT-IoT, and the University of Queensland NetFlow v2 and v3 collections. Each has its own terms (the UQ downloads ship a `FurtherInformation.txt`). **Check those terms before redistributing the samples.** Until that is done, obtain the originals from their owners and use `datasets/prepare.py`; the exact paper files can be shared on request.
 
+### Licence pages of the UQ downloads
+
+Each UQ download folder contains a `FurtherInformation.txt` that only points to a UQ eSpace page "for licensing details". The mapping below comes from the folder names and file names of the author's downloads. **The licence text on these pages has not been read yet** (the pages could not be fetched automatically), so no licence is claimed here.
+
+| Dataset | UQ eSpace page |
+|---|---|
+| NF-ToN-IoT-v2 | https://espace.library.uq.edu.au/view/UQ:38a2d07 |
+| NF-CSE-CIC-IDS2018-v2 | https://espace.library.uq.edu.au/view/UQ:e9636b7 |
+| NF-UNSW-NB15-v2 | https://espace.library.uq.edu.au/view/UQ:ffbb0c1 |
+| NF-ToN-IoT-v3 | https://espace.library.uq.edu.au/view/UQ:44d7c5e |
+| NF-BoT-IoT-v3 | https://espace.library.uq.edu.au/view/UQ:73c4ebc |
+| NF-UNSW-NB15-v3 | https://espace.library.uq.edu.au/view/UQ:6e0eda1 |
+| NF-CICIDS2018-v3 | https://espace.library.uq.edu.au/view/UQ:ece9b83 |
+
+The `classical_raw` files come from other owners (UNSW-NB15, ToN-IoT, CIC-IDS2017), whose terms also apply.
+
 ## To publish the exact files (open item)
 
 1. Confirm the licences above allow redistribution of derived samples.
