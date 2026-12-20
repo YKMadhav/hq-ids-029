@@ -5,7 +5,7 @@ whether the numbers in the paper are really produced by the code in the reposito
 results, defend them, or make them look better. A reported discrepancy is a success; a silently skipped check is a failure.
 
 ## Repository
-`https://github.com/YKMadhav/hq-ids-029`, branch `main` (the only branch). Work on a fresh clone. The project is a
+`https://github.com/YKMadhav/hq-ids-029`, branch `main`. Other branches may exist; ignore them. Work on a fresh clone. The project is a
 hybrid quantum-classical network intrusion detection study; its paper is `paper/paper.tex`. Its main claim is negative:
 no measurable quantum advantage, and the strong findings are classical (data quality, cross-dataset failure, few-label recovery).
 
@@ -23,6 +23,12 @@ no measurable quantum advantage, and the strong findings are classical (data qua
 6. Do not skip a stage silently. For every stage in `python3 reproduction/run_all.py --list`, record one of: reproduced, differs (with numbers), failed (with the log tail), or
    could not run (with the exact missing input).
 
+## Already known to the author (confirm or refute; do not take on trust)
+- Three committed files did not reproduce on two clean platforms: `classical/calibration/calibration_all.csv`, `classical/ton/ton_cross_all.csv`, `classical/transfer/transfer_fix_all.csv`. Cause unknown.
+- On the original pipeline, the hybrid-minus-MLP accuracy gap changed sign between the committed run (-1.38 points) and a pinned Python 3.11 rerun (+0.01). The paper reports the rerun as primary and claims only what holds under both. Check that no sentence still claims more.
+- `param_budget.py` and `qubo_featsel.py` resume from an existing output file and skip finished rows. A rerun on a clone that holds the committed results only re-reads them. Use `reproduction/run_qadv_extra.py --fresh`.
+- `qadv` scripts that need data you will not have (CIC-PQC_OAV, time-ordered CIC-IDS files, real QKD telemetry, OpenSSL 3.5, IBM hardware) cannot be rerun. List them as could-not-run; do not substitute other data.
+
 ## Tasks, in this order
 **A. Static review (about 1 hour).** Read the paper and the code before running anything. List, with file and line:
 bugs; leakage between train and test (fitted scalers, deduplication done after splitting, shared rows across splits, IDs, IPs or ports used as features);
@@ -36,7 +42,7 @@ then `python3 reproduction/smoke_test.py` (about an hour; it starts every stage 
 Then `python3 reproduction/verify_reproduction.py`. Exit code 0 means reproduced, 3 means paper numbers match but some files differ by more than 1e-3, 1 means not reproduced.
 Do not run it before the rerun and do not commit before it.
 
-**D. Original pipeline.** `PYTHON_BIN=python3.11 ./reproduce.sh` (see REPRODUCE.md). For each `qadv/` script that `reproduce.sh` does not run, say which input it needs and whether you have it.
+**D. Original pipeline.** `PYTHON_BIN=python3.11 ./reproduce.sh` (see REPRODUCE.md). For each `qadv/` script that `reproduce.sh` does not run, say which input it needs and whether you have it. `reproduction/run_qadv_extra.py --fresh --group a|pb|qs` reruns the ones that need only the standard inputs; check its argument choices against the committed CSVs yourself.
 
 **E. Adversarial checks.** Beyond rerunning: (1) change one random seed in one stage and see whether the paper's conclusion survives; (2) shuffle the training labels in one dataset and confirm the models fall to chance;
 (3) check the claimed duplicate rates yourself with a few lines of pandas; (4) recompute two Holm-corrected p-values by hand from the raw CSVs; (5) pick five numbers from the abstract and trace each to a result file.
