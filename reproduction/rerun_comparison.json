@@ -9,5 +9,12 @@
   "effect_size_hi_auc": "0.004",
   "first_run_calibration_fpr_percent": "3.7",
   "mac_vs_second_platform_max_calibration_transfer": "$2\\times10^{-6}$",
-  "mac_vs_second_platform_max_ton_cross": "0.04"
+  "mac_vs_second_platform_max_ton_cross": "0.04",
+  "first_run_hybrid_acc": "83.38",
+  "first_run_mlp_acc": "84.76",
+  "first_run_gap_points": "-1.38",
+  "first_run_gap_seed_min": "-3.19",
+  "first_run_gap_seed_max": "-0.15",
+  "first_run_p_full_vs_bypassed": "0.015",
+  "first_run_p_full_vs_frozen": "0.007"
 }
