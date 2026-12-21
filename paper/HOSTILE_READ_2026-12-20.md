@@ -1,4 +1,5 @@
-# Hostile read of paper/paper.tex, 2026-12-20 (claims against tables; not yet fixed)
+# Hostile read of paper/paper.tex, 2026-12-20 (claims against tables)
+Status 2026-12-21: items 1-17 applied on branch paper-hostile-fixes. Two further findings from the NetFlow audit section were fixed in the same pass ("Novelty is not the cause" / "the failure is source shift" reworded as consistent-with). Not read: Related Work and Models sections. Item 13 is only partly done: counts in prose are macros and a test enforces it, but the counts table in Reproducibility is still typed.
 Severity: A = a reviewer can show the sentence is false from our own files; B = overstated or inconsistent; C = wording.
 
 | # | Where | Problem | Fix | Sev |
