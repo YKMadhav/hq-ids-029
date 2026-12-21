@@ -1,0 +1,37 @@
+[
+ {
+  "job": "check_real_trace",
+  "rc": 0,
+  "seconds": 1
+ },
+ {
+  "job": "fuzzers_diagnostic",
+  "rc": 0,
+  "seconds": 9
+ },
+ {
+  "job": "item1_scale12",
+  "rc": 0,
+  "seconds": 43
+ },
+ {
+  "job": "item2_mps_tuning",
+  "rc": 0,
+  "seconds": 629
+ },
+ {
+  "job": "qubo_featsel",
+  "rc": 0,
+  "seconds": 7194
+ },
+ {
+  "job": "qstate_heldout",
+  "rc": 0,
+  "seconds": 771
+ },
+ {
+  "job": "qstate_heldout_axes",
+  "rc": 0,
+  "seconds": 1438
+ }
+]

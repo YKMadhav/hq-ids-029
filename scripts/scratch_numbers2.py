@@ -166,6 +166,16 @@ def add(macro, write, booktabs):
     for a_, b_, tag in (("full", "bypass", "Fb"), ("full", "frozen", "Ff"), ("xgb", "full", "Xf")):
         z_ = zs[(zs.a == a_) & (zs.b == b_)].mean_diff; macro(f"qZs{tag}", z_.mean(), "{:+.4f}")
     macro("qZsN", int(len(zs[(zs.a == "full") & (zs.b == "bypass")])), "{:d}")
+    # Full versus XGBoost, cell by cell (mean AUC over seeds): where does Full come out ahead?
+    _a = R("quantum/results/ablation_30seeds.csv").groupby(["dataset", "eval", "model"]).auc.mean().unstack("model")
+    _ahead = _a.full > _a.xgb
+    macro("xgbCells", int(len(_a)), "{:d}"); macro("xgbAheadCells", int(_ahead.sum()), "{:d}")
+    macro("xgbAheadInDom", int(_ahead[[e == "in_domain" for _, e in _a.index]].sum()), "{:d}")
+    _n = R("quantum/results/novel_family.csv").groupby(["dataset", "family", "k", "model"]).auc.mean().unstack("model")
+    macro("xgbNovelCells", int(len(_n)), "{:d}"); macro("xgbNovelAhead", int((_n.full > _n.xgb).sum()), "{:d}")
+    _f = R("quantum/results/fewlabel.csv").groupby(["pair", "k", "model"]).auc.mean().unstack("model")
+    macro("xgbFewCells", int(len(_f)), "{:d}"); macro("xgbFewAhead", int((_f.full > _f.xgb).sum()), "{:d}")
+    macro("xgbZsLowest", float(_a.loc[[e.startswith("zeroshot") for _, e in _a.index], "xgb"].min()), "{:.2f}")
     zf = zs[(zs.a == "full") & (zs.b == "bypass")].mean_diff; macro("qZsFbMin", zf.min(), "{:+.3f}"); macro("qZsFbMax", zf.max(), "{:+.3f}")
     zrows = []
     for (d_, ev_), _g in zs.groupby(["dataset", "eval"]):

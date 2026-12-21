@@ -45,3 +45,9 @@ def test_generated_numbers_match_json():
     data = json.load(open(os.path.join(REPO, "results", "PAPER_NUMBERS.json")))
     for key, value in data.items():
         assert f"\\newcommand{{\\{key}}}{{{value}}}" in gen
+
+
+def test_no_typed_integer_counts_in_prose():
+    """Counts such as '14 of 186' are results too; they must come from macros."""
+    offenders = [l.strip() for l in _prose_lines() if re.search(r"(?<![\\\w{])\d[\d,{}]* of (?:the )?\d", l)]
+    assert not offenders, offenders[:3]

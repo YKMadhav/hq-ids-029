@@ -30,6 +30,7 @@
 \newcommand{\alignRows}{5000}
 \newcommand{\artDropMax}{0.6}
 \newcommand{\artDropMin}{0.4}
+\newcommand{\aucDiffHqMlp}{0.003}
 \newcommand{\aucHqnn}{0.970}
 \newcommand{\aucMaj}{0.500}
 \newcommand{\aucMlp}{0.967}
@@ -43,6 +44,8 @@
 \newcommand{\bootNegSeeds}{2}
 \newcommand{\bootPosSeeds}{3}
 \newcommand{\bootSeeds}{5}
+\newcommand{\bypDiffAcc}{+1.71}
+\newcommand{\bypPosSeeds}{4}
 \newcommand{\dFullByp}{-0.16}
 \newcommand{\dFullFrz}{0.08}
 \newcommand{\driftAlarmHi}{13}
@@ -99,7 +102,7 @@
 \newcommand{\maeNoisyLo}{0.061}
 \newcommand{\maeShot}{0.015}
 \newcommand{\mitRecoveryPct}{52}
-\newcommand{\mpsTunedBest}{0.71}
+\newcommand{\mpsTunedBest}{0.72}
 \newcommand{\mpsTunedConfigs}{16}
 \newcommand{\noiseAccDelta}{0.23}
 \newcommand{\noisePReadout}{0.03}
@@ -118,12 +121,13 @@
 \newcommand{\pFourSeenPct}{99.8}
 \newcommand{\pFullByp}{0.391}
 \newcommand{\pFullFrz}{0.651}
+\newcommand{\pOffByp}{0.058}
 \newcommand{\paramsHqnn}{762}
 \newcommand{\paramsMlp}{750}
 \newcommand{\paramsVqc}{12}
 \newcommand{\pbBudgets}{6}
 \newcommand{\pbLatClassLo}{0.1}
-\newcommand{\pbLatVqcHi}{65}
+\newcommand{\pbLatVqcHi}{118}
 \newcommand{\pbLossBudgets}{2}
 \newcommand{\pbMaxGain}{0.021}
 \newcommand{\pbMaxGainPost}{0.011}
@@ -212,12 +216,14 @@
 \newcommand{\qsWinFour}{0.0131}
 \newcommand{\qsWinThree}{0.0087}
 \newcommand{\quboAccSpread}{0.4}
-\newcommand{\quboGap}{0.011}
+\newcommand{\quboGap}{0.014}
 \newcommand{\quboInst}{8}
 \newcommand{\quboNmax}{18}
 \newcommand{\quboOptQaoa}{1}
 \newcommand{\quboOptSa}{8}
 \newcommand{\quboWins}{0}
+\newcommand{\rrEdgeHi}{0.0037}
+\newcommand{\rrEdgeLo}{0.0004}
 \newcommand{\rrEffHi}{0.004}
 \newcommand{\rrEffLo}{0.001}
 \newcommand{\rrFirstFpr}{3.7}
@@ -232,8 +238,38 @@
 \newcommand{\rrMacTon}{0.04}
 \newcommand{\rrMedMax}{0.004}
 \newcommand{\rrNfMax}{0.007}
+\newcommand{\rrNumHw}{11}
+\newcommand{\rrNumRerun}{126}
+\newcommand{\rrNumTotal}{379}
+\newcommand{\rrOrigMore}{31}
+\newcommand{\rrOrigN}{88}
+\newcommand{\rrOrigSame}{51}
+\newcommand{\rrOrigStruct}{7}
+\newcommand{\rrOrigTiny}{6}
 \newcommand{\rrQMax}{0.005}
+\newcommand{\rrQadvCell}{1}
+\newcommand{\rrQadvJobs}{20}
+\newcommand{\rrQadvMac}{3}
+\newcommand{\rrQadvOk}{20}
+\newcommand{\rrQadvPb}{$2.4\times10^{-4}$}
+\newcommand{\rrQadvQs}{$5\times10^{-7}$}
+\newcommand{\rrSampDiff}{29 of 68{,}721}
+\newcommand{\rrSrCtl}{20}
+\newcommand{\rrSrCtlChg}{1}
+\newcommand{\rrSrHolmIn}{3}
+\newcommand{\rrSrHolmZs}{5}
+\newcommand{\rrSrIn}{16}
+\newcommand{\rrSrKeep}{36}
+\newcommand{\rrSrN}{40}
+\newcommand{\rrSrZs}{24}
+\newcommand{\rrSrZsKeep}{20}
 \newcommand{\rrTuneDiff}{0.0}
+\newcommand{\rrUnrCal}{93 of 210}
+\newcommand{\rrUnrTon}{8 of 85}
+\newcommand{\rrUnrTr}{37 of 180}
+\newcommand{\rrVerHolm}{10}
+\newcommand{\rrVerN}{186}
+\newcommand{\rrVerRaw}{14}
 \newcommand{\rrXMax}{4.0}
 \newcommand{\sampleDupRows}{571}
 \newcommand{\sampleRows}{5000}
@@ -387,6 +423,14 @@
 \newcommand{\xUnsupLo}{0.59}
 \newcommand{\xXgbAcc}{92.26}
 \newcommand{\xXgbSd}{0.10}
+\newcommand{\xgbAheadCells}{4}
+\newcommand{\xgbAheadInDom}{0}
+\newcommand{\xgbCells}{10}
+\newcommand{\xgbFewAhead}{1}
+\newcommand{\xgbFewCells}{12}
+\newcommand{\xgbNovelAhead}{15}
+\newcommand{\xgbNovelCells}{92}
+\newcommand{\xgbZsLowest}{0.29}
 \newcommand{\zdCicQkAuc}{0.870}
 \newcommand{\zdCicRbfAuc}{0.902}
 \newcommand{\zdFamilies}{9}
