@@ -8,7 +8,8 @@ The paper's summary figures from these runs are in `reproduction/rerun_compariso
 | second_platform_classical_benchmark.zip | Second-platform (Kaggle) rerun of the classical and benchmark stages |
 | second_platform_everything_else.zip | Second-platform rerun of the quantum and remaining rebuilt stages |
 | seed_replication_60seeds.zip | 60-seed ablation and control run, split into two 30-seed halves (`reproduction/seed_replication_report.py`) |
-| o_reproduce_upload1_112files.zip, o_reproduce_upload2_115files.zip | Two rerun outputs of the original pipeline (`reproduce.sh`, Python 3.11 pins). Named by upload order and file count; which run each paper figure came from is not recorded in this folder |
+| o_reproduce_paper_source_115files.zip | The rerun of the original pipeline (`reproduce.sh`, Python 3.11 pins) that the paper cites. Its own `verification.json` gives 51 identical, 6 within 1e-3, 24 above 1e-3 and 7 structure differences over 88 files, matching the paper's counts |
+| o_reproduce_earlier_run_reused_outputs_112files.zip | An earlier rerun of the same pipeline, not cited. Its own verification gives 80 of 88 files identical and its `RUN_MANIFEST.json` is byte-identical to the first run's, which suggests it reused existing outputs instead of regenerating them (the resume trap that `--fresh` later fixed). Kept for completeness, not as evidence of reproduction |
 | qadv_extra_group_a / _pb / _qs.zip | Kaggle rerun of the leftover `qadv` scripts (groups a, pb, qs) |
 | results_bundle_*.zip | Output bundles of full-data runs on a local Mac (timestamps in the file names) |
 
