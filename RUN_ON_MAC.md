@@ -1,6 +1,6 @@
 # Run the whole study on your Mac, on the raw datasets
 
-Branch `full-data-rerun`. One command regenerates every number in `paper/paper.tex` from the raw dataset files, except the IBM hardware measurement (a real device run, not repeatable offline).
+One command (`run_everything.py`) reruns the rebuilt-pipeline stages from the raw dataset files. It does not rerun the IBM hardware measurement (a real device run) or the original-pipeline results that need data we do not release; see the Reproducibility section of the paper.
 
 ## 0. Read this first
 
@@ -12,7 +12,7 @@ Branch `full-data-rerun`. One command regenerates every number in `paper/paper.t
 ## 1. Get the code
 
 ```bash
-git clone -b full-data-rerun https://github.com/YKMadhav/hq-ids-029.git
+git clone https://github.com/YKMadhav/hq-ids-029.git
 cd hq-ids-029
 ```
 
