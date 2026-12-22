@@ -21,9 +21,10 @@ The first-run versions are in git history (commits f4cd940, 4681c95, e16a069). `
 - [Likely] A general run-to-run nondeterminism or a single library upgrade would move rows of every source dataset, not mostly UNSW-trained rows. This pattern points at the UNSW input or its preprocessing at the time of the first run.
 - [Certain] The code is not the difference: each of the three scripts has a single commit, and the rerun used that same script.
 - [Certain] The UNSW raw files used by the reruns are hash-checked (`reproduction/data_manifest.json`). The testing file in the project (`UNSW_NB15_testing-set.csv`, sha256 starting 734fe6642edf758f) is identical to the one used by the reruns.
-- [Guessing] The first run used a different version of a UNSW file. The project holds two uploads of `UNSW_NB15_testing-set.csv` (one stored under an id-suffixed name), and only the newer is readable by name from a session. The older upload could be tested if it is uploaded under its own name.
+- [Certain] A second upload of `UNSW_NB15_testing-set.csv` (provided 2026-12-22) is byte-identical to the file the reruns used (15,380,800 bytes, sha256 starting 734fe6642edf758f). The testing file is not the difference.
+- [Certain] The two training "parts" are in-order halves of the official training set: ids 1 to 87,670 and 87,671 to 175,341, contiguous, 175,341 rows in total. Concatenating them reproduces the official file's row order, so file splitting cannot change the seeded splits.
+- [Likely] So the UNSW input files are ruled out, as far as the files we hold go. What remains is a difference in the environment or preprocessing that touches UNSW-trained models more than others (library versions, or a code state that was never committed). The paper already reports that older XGBoost versions and the original pins did not reproduce the files.
 
 ## How to settle it
 
-1. Upload the older testing-set file under a distinct name and compare its sha256 with `734fe6642edf758f…`. If it differs, run `classical/ton_cross.py` with it and see whether the first-run ToN rows reappear. That one script takes about 10 minutes.
-2. If the hashes match, the first run's UNSW preprocessing differs and the cause stays unknown. The paper's wording (environment not recorded) is then correct and complete.
+Only the machine and environment of the first run can settle it, and neither was recorded. The paper's wording (environment not recorded) is therefore complete, and the table values in the paper come from the regenerated, reproducible files.
