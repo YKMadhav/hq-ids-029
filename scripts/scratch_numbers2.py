@@ -175,6 +175,19 @@ def add(macro, write, booktabs):
     macro("xgbNovelCells", int(len(_n)), "{:d}"); macro("xgbNovelAhead", int((_n.full > _n.xgb).sum()), "{:d}")
     _f = R("quantum/results/fewlabel.csv").groupby(["pair", "k", "model"]).auc.mean().unstack("model")
     macro("xgbFewCells", int(len(_f)), "{:d}"); macro("xgbFewAhead", int((_f.full > _f.xgb).sum()), "{:d}")
+    # Residual feature-level duplicates in the legacy NetFlow-v2 samples (audit finding 8) and the feature-dedup sensitivity run
+    _v2 = json.load(open(os.path.join(REPO, "results", "v2_sample_dup_check.json")))
+    for _k, _t in (("UNSW-NB15", "Unsw"), ("ToN-IoT", "Ton"), ("CSE-CIC-IDS2018", "Cic")):
+        macro(f"vtwoDup{_t}", _v2[_k]["rows_sharing_feature_vector"], "{:d}"); macro(f"vtwoDup{_t}Pct", 100 * _v2[_k]["fraction_sharing"], "{:.1f}")
+        macro(f"vtwoTwin{_t}Pct", 100 * _v2[_k]["test_twin_in_train_fraction_mean"], "{:.1f}")
+    _sn = R("quantum/results/ablation_featdedup_5seeds.csv"); _sn = _sn[_sn["eval"] == "in_domain"]
+    _so = R("quantum/results/ablation_30seeds.csv"); _so = _so[(_so["eval"] == "in_domain") & _so.dataset.isin(_sn.dataset.unique()) & _so.seed.isin(_sn.seed.unique())]
+    _pn = _sn.pivot_table(index=["dataset", "seed"], columns="model", values="auc"); _po = _so.pivot_table(index=["dataset", "seed"], columns="model", values="auc")
+    _drop = (_po.groupby("dataset").mean() - _pn.groupby("dataset").mean()).stack()
+    macro("sensSeeds", int(_sn.seed.nunique()), "{:d}"); macro("sensDropMin", float(_drop.min()), "{:.4f}"); macro("sensDropMax", float(_drop.max()), "{:.4f}")
+    macro("sensXgbWins", int((_pn.xgb > _pn.full).sum()), "{:d}"); macro("sensXgbOf", int(len(_pn)), "{:d}")
+    for _d, _t in (("NF_UNSW", "Unsw"), ("NF_CIC18", "Cic")):
+        macro(f"sensFb{_t}Old", float((_po.loc[_d].full - _po.loc[_d].bypass).mean()), "{:+.4f}"); macro(f"sensFb{_t}New", float((_pn.loc[_d].full - _pn.loc[_d].bypass).mean()), "{:+.4f}")
     macro("xgbZsLowest", float(_a.loc[[e.startswith("zeroshot") for _, e in _a.index], "xgb"].min()), "{:.2f}")
     zf = zs[(zs.a == "full") & (zs.b == "bypass")].mean_diff; macro("qZsFbMin", zf.min(), "{:+.3f}"); macro("qZsFbMax", zf.max(), "{:+.3f}")
     zrows = []

@@ -66,6 +66,8 @@ STAGES = [
     S('b_v3_gap', 'benchmark', 'benchmark', f'{PY} -I run_gap3.py 99 10', 45, quick=f'{PY} -I run_gap3.py 1 1'),
     # ---- quantum (rebuilt; legacy v2 samples + official UNSW) ----
     S('q_ablation', 'quantum', 'quantum', f'{PY} -I run_ablation.py {RAW} {NF2L} results/ablation_30seeds.csv 30', 30, quick=f'{PY} -I run_ablation.py {RAW} {NF2L} results/ablation_30seeds.csv 2', fresh=['quantum/results/ablation_30seeds.csv']),
+    S('q_v2dup', 'quantum', '.', f'{PY} -I scripts/v2_sample_dup_check.py {NF2L} results/v2_sample_dup_check.json', 2, note='audit finding 8: residual feature-level duplicates in the legacy v2 samples'),
+    S('q_featdedup', 'quantum', 'quantum', f'{PY} -I run_ablation_featdedup.py {RAW} {NF2L} results/ablation_featdedup_5seeds.csv 5', 5, note='sensitivity: feature-level dedup of NF_UNSW and NF_CIC18, 5 seeds, in-domain', fresh=['quantum/results/ablation_featdedup_5seeds.csv']),
     S('q_control', 'quantum', 'quantum', f'{PY} -I run_control.py', 30, note='needs results/ablation_30seeds.csv from q_ablation', fresh=['quantum/results/control_30seeds.csv']),
     S('q_kernel', 'quantum', 'quantum', f'{PY} -I run_kernel.py', 40, fresh=['quantum/results/kernel.csv']),
     S('q_sweep', 'quantum', 'quantum', f'{PY} -I run_sweep.py', 40, fresh=['quantum/results/sweep.csv']),

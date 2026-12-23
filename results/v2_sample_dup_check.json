@@ -1,0 +1,50 @@
+{
+ "UNSW-NB15": {
+  "rows_after_row_dedup": 38309,
+  "feature_columns": 39,
+  "rows_sharing_feature_vector": 1836,
+  "fraction_sharing": 0.0479260748127072,
+  "extra_rows_to_remove": 1293,
+  "label_conflict_rows": 0,
+  "test_twin_in_train_fraction_mean": 0.04061602714695901,
+  "test_twin_in_train_fraction_by_seed": [
+   0.04058992430174889,
+   0.04058992430174889,
+   0.04111198120595145,
+   0.038501696684938656,
+   0.042286609240407204
+  ]
+ },
+ "ToN-IoT": {
+  "rows_after_row_dedup": 57198,
+  "feature_columns": 39,
+  "rows_sharing_feature_vector": 0,
+  "fraction_sharing": 0.0,
+  "extra_rows_to_remove": 0,
+  "label_conflict_rows": 0,
+  "test_twin_in_train_fraction_mean": 0.0,
+  "test_twin_in_train_fraction_by_seed": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "CSE-CIC-IDS2018": {
+  "rows_after_row_dedup": 110520,
+  "feature_columns": 39,
+  "rows_sharing_feature_vector": 2095,
+  "fraction_sharing": 0.018955845095910244,
+  "extra_rows_to_remove": 1168,
+  "label_conflict_rows": 0,
+  "test_twin_in_train_fraction_mean": 0.004288816503800218,
+  "test_twin_in_train_fraction_by_seed": [
+   0.004614549402823019,
+   0.004433586681143685,
+   0.003709735794426348,
+   0.004931234165761853,
+   0.0037549764748461816
+  ]
+ }
+}
