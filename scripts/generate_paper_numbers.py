@@ -98,6 +98,11 @@ def main() -> None:
     macro("sampleRows", len(sample), "{:,}".replace(",", "\\,") if False else "{}")
     macro("sampleUnique", len(uniq), "{}")
     macro("sampleDupRows", len(sample) - len(uniq), "{}")
+    _num = [c for c in sample.columns if c not in ("id", "label", "attack_cat", "attack_category", "binary_label", "clean_cat", "proto", "service", "state")]
+    macro("sampleDupRowsNum", int(sample.duplicated(subset=_num).sum()), "{}")     # duplicates on the numeric inputs the models see
+    _dsc = json.load(open(os.path.join(RES, "dedup_space_check.json")))
+    macro("dedupCols", _dsc["full_columns"], "{}"); macro("dedupNumCols", _dsc["numeric_columns"], "{}")
+    macro("twinNumN", _dsc["test_rows_with_numeric_twin_in_pool"], "{}"); macro("twinNumPct", pct(_dsc["test_numeric_twin_fraction"]), "{:.2f}")
     cols = [c for c in sample.columns if c not in ("id", "label", "attack_cat")]
     tr, _, te = stratified_split(sample, 42, deduplicate=False)
     seen = set(map(tuple, tr[cols].astype(str).values))

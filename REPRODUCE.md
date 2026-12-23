@@ -14,7 +14,7 @@ hardware measurement (`quantum/hw_package/results/hardware_*.json`); it was take
 |---|---|---|---|
 | **Original pipeline** | `src/`, `experiments/`, `qadv/`, `scripts/`, `tests/`, `reproduce.sh` | The audited UNSW-NB15 study: matched controls, official-split evaluation, the quantum-advantage search (`qadv/`), quantum-native inputs | Python **3.11**, `requirements.txt` |
 | **Rebuilt pipeline** | `classical/`, `benchmark/`, `quantum/` | The from-scratch classical study, the four-source NetFlow benchmark, the matched-control quantum evaluation, the hardware package | Python 3.11-3.13, `reproduction/requirements-rebuilt.txt` |
-| **Paper** | `paper/`, `scripts/generate_paper_numbers.py`, `scripts/scratch_numbers.py`, `scripts/scratch_numbers2.py` | `paper.tex` contains no typed result numbers: every number and table is generated from the result files | any; TeX optional |
+| **Paper** | `paper/`, `scripts/generate_paper_numbers.py`, `scripts/scratch_numbers.py`, `scripts/scratch_numbers2.py` | `paper.tex` contains no typed result numbers: every number and table is generated from the result files, except the Reproducibility-section figures (`rr` macros and the rerun table), which come from `reproduction/rerun_comparison.json`, filled in by hand | any; TeX optional |
 | **Reproduction tools** | `reproduction/` | data staging, one-command runner, smoke test, verifier | Python standard library + the pipeline's packages |
 | Archive | `archive/` | Retired manuscripts and the claims withdrawn from them. **Not evidence.** | |
 
@@ -103,7 +103,7 @@ paper macros in `paper/generated_numbers.tex` (about 380) and the 42 table files
 file is within 1e-3; 3 = paper numbers match but some raw files differ by more than 1e-3 (inspect them); 1 = not reproduced (structure or paper-number differences).
 `reproduction/logs/verification.json` has the full list.
 
-Then run `python3 -m pytest -q tests` (17 tests, including one that fails if `paper.tex` contains a typed decimal) and, if TeX is installed, `cd paper && latexmk -pdf paper.tex` (expect 0 undefined references).
+Then run `python3 -m pytest -q tests` (18 tests, including one that fails if `paper.tex` contains a typed decimal) and, if TeX is installed, `cd paper && latexmk -pdf paper.tex` (expect 0 undefined references).
 
 ## 6. How to read differences
 
