@@ -1,0 +1,15 @@
+ok       classical_raw/UNSW_NB15_training-set_part1.csv
+ok       classical_raw/UNSW_NB15_training-set_part2.csv
+ok       classical_raw/UNSW_NB15_testing-set.csv
+ok       classical_raw/cicids2017_raw.csv
+ok       classical_raw/train_test_network.csv
+ok       nf2_legacy/NF-UNSW-NB15-v2_sample.csv
+ok       nf2_legacy/NF-ToN-IoT-v2_sample.csv
+ok       nf2_legacy/NF-CSE-CIC-IDS2018-v2_sample.csv
+ok       nf2/NF-UNSW-NB15-v2_sample.csv
+ok       nf2/NF-ToN-IoT-v2_sample.csv
+ok       nf2/NF-CSE-CIC-IDS2018-v2_sample.csv
+ok       nf3/NF-UNSW-NB15-v3_sample.csv
+ok       nf3/NF-ToN-IoT-v3_sample.csv
+ok       nf3/NF-BoT-IoT-v3_sample.csv
+ok       nf3/NF-CICIDS2018-v3_sample.csv

@@ -1,18 +1,18 @@
 {
  "ks_mean": {
-  "spearman_vs_auc": -0.8394283672740264,
-  "within_pair_mean_spearman": -1.0
+  "spearman_vs_auc": -0.8377706323687031,
+  "within_pair_mean_spearman": -0.9968253968253968
  },
  "mean_conf": {
-  "spearman_vs_auc": 0.4353411932833154,
-  "within_pair_mean_spearman": 1.0
+  "spearman_vs_auc": 0.43672263903775155,
+  "within_pair_mean_spearman": 0.9492063492063492
  },
  "attack_rate_shift": {
-  "spearman_vs_auc": -0.5913397642015006,
-  "within_pair_mean_spearman": -0.980952380952381
+  "spearman_vs_auc": -0.6115755627009646,
+  "within_pair_mean_spearman": -0.9904761904761905
  },
  "score_ks": {
-  "spearman_vs_auc": -0.6517390776226123,
+  "spearman_vs_auc": -0.67098409190161,
   "within_pair_mean_spearman": -1.0
  }
 }

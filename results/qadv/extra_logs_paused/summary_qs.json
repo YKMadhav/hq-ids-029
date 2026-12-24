@@ -1,0 +1,47 @@
+[
+ {
+  "job": "qstate_sweep",
+  "rc": 0,
+  "seconds": 189
+ },
+ {
+  "job": "qstate_scaling",
+  "rc": 0,
+  "seconds": 70
+ },
+ {
+  "job": "qstate_bounds",
+  "rc": 0,
+  "seconds": 261
+ },
+ {
+  "job": "qstate_bounds_G2",
+  "rc": 0,
+  "seconds": 287
+ },
+ {
+  "job": "qstate_confirm",
+  "rc": 0,
+  "seconds": 376
+ },
+ {
+  "job": "qstate_confirm_axes",
+  "rc": 0,
+  "seconds": 122
+ },
+ {
+  "job": "qstate_final1",
+  "rc": 0,
+  "seconds": 1417
+ },
+ {
+  "job": "qstate_final2",
+  "rc": 0,
+  "seconds": 828
+ },
+ {
+  "job": "qstate_final3",
+  "rc": 0,
+  "seconds": 131
+ }
+]

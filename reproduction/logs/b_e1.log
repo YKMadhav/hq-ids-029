@@ -1,0 +1,12 @@
+benign n 45000 acc 0.9944 macroAUC 0.9997
+top features: {'MAX_TTL': 0.113, 'DNS_TTL_ANSWER': 0.108, 'MIN_TTL': 0.092, 'SRC_TO_DST_AVG_THROUGHPUT': 0.086, 'NUM_PKTS_UP_TO_128_BYTES': 0.076, 'RETRANSMITTED_OUT_BYTES': 0.062}
+  drop top 1 acc 0.9941 AUC 0.9997
+  drop top 3 acc 0.9825 AUC 0.9983
+  drop top 5 acc 0.9826 AUC 0.9983
+  drop top 10 acc 0.9828 AUC 0.9983
+  drop top 20 acc 0.9802 AUC 0.9979
+DoS n 24145 acc 1.0 macroAUC 1.0
+attack_all n 45000 acc 0.9982 macroAUC 1.0
+pair NF_UNSW NF_TON 0.9992
+pair NF_UNSW NF_CIC18 0.9988
+pair NF_TON NF_CIC18 0.9948

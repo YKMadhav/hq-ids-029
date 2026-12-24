@@ -1,0 +1,6 @@
+47 features, 8 temporal
+{'features': 'all47', 'n_per_source': 12000, 'acc': 0.9955833333333334, 'macro_auc': 0.9999211765046296, 'recall_NF3_UNSW': 0.9995833333333334, 'recall_NF3_TON': 0.99025, 'recall_NF3_BOT': 0.99525, 'recall_NF3_CIC18': 0.99725}
+{'features': 'without_temporal', 'n_per_source': 12000, 'acc': 0.9958541666666667, 'macro_auc': 0.9999249728009258, 'recall_NF3_UNSW': 0.9994166666666666, 'recall_NF3_TON': 0.991, 'recall_NF3_BOT': 0.99575, 'recall_NF3_CIC18': 0.99725}
+{'features': 'temporal_only', 'n_per_source': 12000, 'acc': 0.7610833333333333, 'macro_auc': 0.9339647656250001, 'recall_NF3_UNSW': 0.8373333333333334, 'recall_NF3_TON': 0.9308333333333333, 'recall_NF3_BOT': 0.712, 'recall_NF3_CIC18': 0.5641666666666667}
+{'features': 'attack_only', 'n_per_source': 6000, 'acc': 0.9966666666666667, 'macro_auc': 0.9999645115740741}
+{'features': 'DoS_only', 'n_per_source': 5258, 'acc': 0.9997147204260175, 'macro_auc': 0.9999995418357714}

@@ -1,0 +1,21 @@
+model               logreg    xgb
+variant                          
+coral                0.550  0.566
+fewlabel_100         0.781  0.913
+fewlabel_1000        0.794  0.973
+multisource_zscore   0.426  0.579
+quantile             0.477  0.585
+raw                  0.587  0.480
+shape                0.399  0.511
+zscore               0.540  0.537
+src                  CIC       CIC+TON   TON        UNSW       UNSW+CIC UNSW+TON
+dst                  TON  UNSW    UNSW   CIC  UNSW   CIC   TON      TON      CIC
+variant                                                                         
+coral               0.39  0.68     NaN  0.55  0.53  0.78  0.47      NaN      NaN
+fewlabel_100        0.94  0.84     NaN  0.94  0.84  0.96  0.96      NaN      NaN
+fewlabel_1000       0.99  0.94     NaN  0.99  0.94  0.99  0.99      NaN      NaN
+multisource_zscore   NaN   NaN    0.64   NaN   NaN   NaN   NaN     0.37     0.73
+quantile            0.54  0.53     NaN  0.74  0.56  0.76  0.39      NaN      NaN
+raw                 0.37  0.65     NaN  0.50  0.45  0.54  0.37      NaN      NaN
+shape               0.34  0.53     NaN  0.53  0.58  0.59  0.50      NaN      NaN
+zscore              0.42  0.59     NaN  0.64  0.56  0.75  0.26      NaN      NaN

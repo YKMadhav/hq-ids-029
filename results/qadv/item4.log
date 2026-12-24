@@ -1,0 +1,47 @@
+seed 0 done
+seed 1 done
+seed 2 done
+seed 3 done
+seed 4 done
+seed 5 done
+seed 6 done
+seed 7 done
+seed 8 done
+seed 9 done
+                                                      auc  fpr_at_95tpr
+detector                                                               
+kNN(k=10, 8d PCA)                                   0.881         0.339
+OCSVM-Laplacian(8d,gamma=10.0)                      0.880         0.371
+OCSVM-QuantumKernel(8q,bw=1.0)                      0.874         0.468
+OCSVM-RBF(8d,gamma=30.0)                            0.866         0.468
+OCSVM-Laplacian(8d,gamma=3.0)                       0.862         0.455
+OCSVM-QuantumKernel(8q,bw=0.5)                      0.859         0.501
+IsolationForest                                     0.858         0.334
+kNN(k=10)                                           0.846         0.445
+Mahalanobis                                         0.842         0.433
+OCSVM-RBF(8d,gamma=10.0)                            0.830         0.568
+OCSVM-QuantumKernel(8q,bw=0.25)                     0.813         0.667
+IsolationForest(8d PCA)                             0.793         0.460
+OCSVM-RBF(8d,gamma=3.0)                             0.779         0.698
+OCSVM-Laplacian(8d,gamma=1.0)                       0.774         0.675
+Autoencoder                                         0.731         0.699
+OCSVM-ProductStateKernel(8q,no-entanglement,bw=...  0.731         0.739
+MPS-BornMachine(8d,chi=12)                          0.706         0.730
+MPS-BornMachine(8d,chi=6)                           0.706         0.723
+OCSVM-RBF(8d,gamma=1.0)                             0.697         0.795
+OCSVM-RBF(8d,gamma=0.03)                            0.629         0.757
+OCSVM-RBF(39d)                                      0.625         0.766
+OCSVM-RBF(8d,gamma=0.1)                             0.594         0.767
+OCSVM-RBF(8d,gamma=0.3)                             0.578         0.797
+OCSVM-ProductStateKernel(8q,no-entanglement,bw=...  0.572         0.797
+detector        Autoencoder  IsolationForest  IsolationForest(8d PCA)  MPS-BornMachine(8d,chi=12)  MPS-BornMachine(8d,chi=6)  Mahalanobis  OCSVM-Laplacian(8d,gamma=1.0)  OCSVM-Laplacian(8d,gamma=10.0)  OCSVM-Laplacian(8d,gamma=3.0)  OCSVM-ProductStateKernel(8q,no-entanglement,bw=1.0)  OCSVM-ProductStateKernel(8q,no-entanglement,bw=2.0)  OCSVM-QuantumKernel(8q,bw=0.25)  OCSVM-QuantumKernel(8q,bw=0.5)  OCSVM-QuantumKernel(8q,bw=1.0)  OCSVM-RBF(39d)  OCSVM-RBF(8d,gamma=0.03)  OCSVM-RBF(8d,gamma=0.1)  OCSVM-RBF(8d,gamma=0.3)  OCSVM-RBF(8d,gamma=1.0)  OCSVM-RBF(8d,gamma=10.0)  OCSVM-RBF(8d,gamma=3.0)  OCSVM-RBF(8d,gamma=30.0)  kNN(k=10)  kNN(k=10, 8d PCA)
+family                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            
+Analysis               0.69             0.93                     0.87                        0.58                       0.61         0.90                           0.76                            0.86                           0.86                                                 0.46                                                 0.70                             0.79                            0.87                            0.89            0.64                      0.52                     0.48                     0.46                     0.61                      0.81                     0.73                      0.85       0.84               0.87
+Backdoor               0.71             0.91                     0.85                        0.60                       0.61         0.88                           0.79                            0.89                           0.88                                                 0.45                                                 0.72                             0.84                            0.90                            0.92            0.65                      0.49                     0.46                     0.45                     0.64                      0.85                     0.81                      0.89       0.87               0.89
+DoS                    0.74             0.87                     0.81                        0.74                       0.75         0.87                           0.82                            0.91                           0.92                                                 0.56                                                 0.78                             0.86                            0.90                            0.91            0.60                      0.61                     0.57                     0.57                     0.74                      0.89                     0.85                      0.91       0.88               0.91
+Exploits               0.82             0.85                     0.77                        0.85                       0.84         0.89                           0.85                            0.95                           0.94                                                 0.58                                                 0.82                             0.88                            0.91                            0.91            0.55                      0.64                     0.59                     0.60                     0.81                      0.93                     0.89                      0.94       0.92               0.94
+Fuzzers                0.56             0.77                     0.67                        0.62                       0.63         0.67                           0.54                            0.75                           0.67                                                 0.48                                                 0.51                             0.58                            0.65                            0.68            0.44                      0.56                     0.54                     0.49                     0.47                      0.62                     0.54                      0.70       0.66               0.75
+Generic                0.92             0.96                     0.94                        0.74                       0.71         0.96                           0.95                            0.97                           0.97                                                 0.80                                                 0.94                             0.95                            0.97                            0.97            0.89                      0.85                     0.81                     0.81                     0.93                      0.96                     0.95                      0.97       0.97               0.97
+Reconnaissance         0.69             0.78                     0.70                        0.68                       0.67         0.78                           0.66                            0.80                           0.74                                                 0.53                                                 0.62                             0.74                            0.77                            0.79            0.55                      0.58                     0.56                     0.53                     0.59                      0.68                     0.63                      0.75       0.77               0.79
+Shellcode              0.59             0.79                     0.73                        0.72                       0.72         0.72                           0.71                            0.84                           0.82                                                 0.63                                                 0.63                             0.77                            0.83                            0.85            0.61                      0.69                     0.67                     0.63                     0.64                      0.79                     0.70                      0.83       0.78               0.84
+Worms                  0.86             0.86                     0.78                        0.83                       0.81         0.91                           0.88                            0.96                           0.96                                                 0.65                                                 0.87                             0.91                            0.94                            0.94            0.69                      0.72                     0.68                     0.66                     0.86                      0.95                     0.91                      0.95       0.93               0.96

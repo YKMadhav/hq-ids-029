@@ -2,36 +2,36 @@
  {
   "job": "check_real_trace",
   "rc": 0,
-  "seconds": 1
+  "seconds": 2
  },
  {
   "job": "fuzzers_diagnostic",
   "rc": 0,
-  "seconds": 9
+  "seconds": 6
  },
  {
   "job": "item1_scale12",
   "rc": 0,
-  "seconds": 43
+  "seconds": 40
  },
  {
   "job": "item2_mps_tuning",
   "rc": 0,
-  "seconds": 629
+  "seconds": 330
  },
  {
   "job": "qubo_featsel",
   "rc": 0,
-  "seconds": 7194
+  "seconds": 4424
  },
  {
   "job": "qstate_heldout",
   "rc": 0,
-  "seconds": 771
+  "seconds": 2797
  },
  {
   "job": "qstate_heldout_axes",
   "rc": 0,
-  "seconds": 1438
+  "seconds": 697
  }
 ]

@@ -1,0 +1,4 @@
+{'job': 'check_real_trace', 'rc': 0, 'seconds': 2}
+{'job': 'fuzzers_diagnostic', 'rc': 0, 'seconds': 6}
+{'job': 'item1_scale12', 'rc': 0, 'seconds': 68}
+{'job': 'item2_mps_tuning', 'rc': 0, 'seconds': 587}

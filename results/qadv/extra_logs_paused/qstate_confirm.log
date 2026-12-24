@@ -1,0 +1,3 @@
+{'N': 2, 'helstrom': 0.2286, 'fixed8': 0.2477, 'adaptive8': 0.2317, 'fixed24': 0.2463, 'gap_adaptive': 0.0031, 'gap_fixed24': 0.0177, 'vqc_L1': 0.297, 'vqc_L2': 0.2287, 'vqc_L3': 0.2287, 'vqc_L4': 0.2286, 'best_vqc': 0.2286, 'vqc_vs_bestclassical': 0.0031}
+{'N': 3, 'helstrom': 0.1828, 'fixed8': 0.2113, 'adaptive8': 0.1883, 'fixed24': 0.2084, 'gap_adaptive': 0.0054, 'gap_fixed24': 0.0256, 'vqc_L1': 0.297, 'vqc_L2': 0.2287, 'vqc_L3': 0.185, 'vqc_L4': 0.1843, 'best_vqc': 0.1843, 'vqc_vs_bestclassical': 0.004}
+{'N': 4, 'helstrom': 0.15, 'fixed8': 0.1874, 'adaptive8': 0.1566, 'fixed24': 0.1801, 'gap_adaptive': 0.0066, 'gap_fixed24': 0.0301, 'vqc_L1': 0.297, 'vqc_L2': 0.2287, 'vqc_L3': 0.185, 'vqc_L4': 0.1542, 'best_vqc': 0.1542, 'vqc_vs_bestclassical': 0.0023}

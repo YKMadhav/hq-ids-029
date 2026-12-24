@@ -2,46 +2,46 @@
  {
   "job": "qstate_sweep",
   "rc": 0,
-  "seconds": 190
+  "seconds": 189
  },
  {
   "job": "qstate_scaling",
   "rc": 0,
-  "seconds": 63
+  "seconds": 70
  },
  {
   "job": "qstate_bounds",
   "rc": 0,
-  "seconds": 332
+  "seconds": 261
  },
  {
   "job": "qstate_bounds_G2",
   "rc": 0,
-  "seconds": 417
+  "seconds": 287
  },
  {
   "job": "qstate_confirm",
   "rc": 0,
-  "seconds": 460
+  "seconds": 376
  },
  {
   "job": "qstate_confirm_axes",
   "rc": 0,
-  "seconds": 67
+  "seconds": 122
  },
  {
   "job": "qstate_final1",
   "rc": 0,
-  "seconds": 1328
+  "seconds": 1417
  },
  {
   "job": "qstate_final2",
   "rc": 0,
-  "seconds": 1042
+  "seconds": 828
  },
  {
   "job": "qstate_final3",
   "rc": 0,
-  "seconds": 174
+  "seconds": 131
  }
 ]

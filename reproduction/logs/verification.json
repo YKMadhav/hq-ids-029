@@ -1,0 +1,1127 @@
+{
+ "files": [
+  {
+   "file": "benchmark/results/e1_pairs.csv",
+   "tier": "<=1e-3",
+   "note": "max abs diff 5e-05"
+  },
+  {
+   "file": "benchmark/results/e1_source_id.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.00362"
+  },
+  {
+   "file": "benchmark/results/e2_compat.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.29"
+  },
+  {
+   "file": "benchmark/results/e3_family.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.413"
+  },
+  {
+   "file": "benchmark/results/e3_loso.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.172"
+  },
+  {
+   "file": "benchmark/results/v3_e1_source_id.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.001"
+  },
+  {
+   "file": "benchmark/results/v3_gap.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.531"
+  },
+  {
+   "file": "benchmark/results/v3_invariant.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.348"
+  },
+  {
+   "file": "benchmark/results/v3_invariant_diag.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.0117"
+  },
+  {
+   "file": "benchmark/results/v3_novelty.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.974"
+  },
+  {
+   "file": "classical/calib/calibration_all.csv",
+   "tier": "<=1e-6",
+   "note": "max abs diff 4.81e-07"
+  },
+  {
+   "file": "classical/calib/calibration_summary.csv",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "classical/calib/group_splits.csv",
+   "tier": "<=1e-6",
+   "note": "max abs diff 3.13e-09"
+  },
+  {
+   "file": "classical/directions/artifact.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.00232"
+  },
+  {
+   "file": "classical/directions/extra.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 241"
+  },
+  {
+   "file": "classical/directions/permutation_importance_top15.json",
+   "tier": "STRUCTURE",
+   "note": "keys differ"
+  },
+  {
+   "file": "classical/directions/seed_ci.json",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.00131"
+  },
+  {
+   "file": "classical/directions/seeds.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.00205"
+  },
+  {
+   "file": "classical/directions/thresh.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.00605"
+  },
+  {
+   "file": "classical/directions/unsup.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.00438"
+  },
+  {
+   "file": "classical/netflow/netflow_audit.json",
+   "tier": ">1e-3",
+   "note": "max abs diff 1"
+  },
+  {
+   "file": "classical/netflow/netflow_cross_all.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.435"
+  },
+  {
+   "file": "classical/netflow_dir/active_labelling.csv",
+   "tier": "STRUCTURE",
+   "note": "NaN pattern differs"
+  },
+  {
+   "file": "classical/netflow_dir/drift.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.134"
+  },
+  {
+   "file": "classical/netflow_dir/drift_summary.json",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.0508"
+  },
+  {
+   "file": "classical/netflow_dir/evasion.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 8"
+  },
+  {
+   "file": "classical/netflow_dir/feature_importance.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.143"
+  },
+  {
+   "file": "classical/netflow_dir/feature_stability.json",
+   "tier": "STRUCTURE",
+   "note": "keys differ"
+  },
+  {
+   "file": "classical/results/data_audit.json",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "classical/results/results_all.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.0568"
+  },
+  {
+   "file": "classical/results/results_summary.csv",
+   "tier": "STRUCTURE",
+   "note": "text/label columns differ"
+  },
+  {
+   "file": "classical/ton/ton_audit.json",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "classical/ton/ton_cross_all.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.0405"
+  },
+  {
+   "file": "classical/transfer/transfer_fix_all.csv",
+   "tier": "<=1e-3",
+   "note": "max abs diff 1.64e-06"
+  },
+  {
+   "file": "classical/tuning/best_params.json",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.001"
+  },
+  {
+   "file": "classical/tuning/tuned_vs_default.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.00343"
+  },
+  {
+   "file": "quantum/hw_package/results/ideal_200pc.json",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "quantum/hw_package/results/noisy_200pc.json",
+   "tier": "STRUCTURE",
+   "note": "keys differ"
+  },
+  {
+   "file": "quantum/results/ablation_30seeds.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.53"
+  },
+  {
+   "file": "quantum/results/ablation_stats.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 7"
+  },
+  {
+   "file": "quantum/results/control_30seeds.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.0158"
+  },
+  {
+   "file": "quantum/results/control_stats.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 2"
+  },
+  {
+   "file": "quantum/results/fewlabel.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.465"
+  },
+  {
+   "file": "quantum/results/fewlabel_stats.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 2.56"
+  },
+  {
+   "file": "quantum/results/kernel.csv",
+   "tier": "STRUCTURE",
+   "note": "text/label columns differ"
+  },
+  {
+   "file": "quantum/results/kernel_stats.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 2"
+  },
+  {
+   "file": "quantum/results/noise.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.0037"
+  },
+  {
+   "file": "quantum/results/novel_family.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 1"
+  },
+  {
+   "file": "quantum/results/novel_screened.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 1"
+  },
+  {
+   "file": "quantum/results/novel_screened_stats.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 3"
+  },
+  {
+   "file": "quantum/results/novel_stats.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 3"
+  },
+  {
+   "file": "quantum/results/sweep.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.0251"
+  },
+  {
+   "file": "quantum/results/sweep_stats.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 2"
+  },
+  {
+   "file": "results/PAPER_NUMBERS.json",
+   "tier": "STRUCTURE",
+   "note": "value differs at /accByp"
+  },
+  {
+   "file": "results/RUN_MANIFEST.json",
+   "tier": "STRUCTURE",
+   "note": "value differs at /git_commit"
+  },
+  {
+   "file": "results/ablation_results.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 19.5"
+  },
+  {
+   "file": "results/baselines_all_seeds.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 4"
+  },
+  {
+   "file": "results/cross_dataset_results.csv",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "results/cross_dataset_summary.json",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "results/grouped_artifact_results.csv",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "results/hybrid_all_seeds.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 18.6"
+  },
+  {
+   "file": "results/matched_mlp_results.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 7"
+  },
+  {
+   "file": "results/metrics.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 5.16"
+  },
+  {
+   "file": "results/multiclass_summary.json",
+   "tier": "STRUCTURE",
+   "note": "value differs at /models/ClassicalMLP/latency_ms/formatted"
+  },
+  {
+   "file": "results/noise_results.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 9"
+  },
+  {
+   "file": "results/official_heldout_bootstrap.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.0222"
+  },
+  {
+   "file": "results/official_heldout_bootstrap_dedup_test.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.00117"
+  },
+  {
+   "file": "results/official_heldout_bootstrap_official_30k.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.0442"
+  },
+  {
+   "file": "results/official_heldout_bootstrap_official_30k_ablation.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.0442"
+  },
+  {
+   "file": "results/official_heldout_bootstrap_official_full.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.0111"
+  },
+  {
+   "file": "results/official_heldout_results.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 2.22e+03"
+  },
+  {
+   "file": "results/official_heldout_results_dedup_test.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 172"
+  },
+  {
+   "file": "results/official_heldout_results_official_30k.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 3.96e+03"
+  },
+  {
+   "file": "results/official_heldout_results_official_30k_ablation.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 3.96e+03"
+  },
+  {
+   "file": "results/official_heldout_results_official_full.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 722"
+  },
+  {
+   "file": "results/official_heldout_summary.json",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.0209"
+  },
+  {
+   "file": "results/official_heldout_summary_dedup_test.json",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.00109"
+  },
+  {
+   "file": "results/official_heldout_summary_official_30k.json",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.0126"
+  },
+  {
+   "file": "results/official_heldout_summary_official_30k_ablation.json",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.0126"
+  },
+  {
+   "file": "results/official_heldout_summary_official_full.json",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.00788"
+  },
+  {
+   "file": "results/phase4_setup_header_results.csv",
+   "tier": "<=1e-3",
+   "note": "max abs diff 0.000351"
+  },
+  {
+   "file": "results/phase4_setup_header_summary.json",
+   "tier": "STRUCTURE",
+   "note": "value differs at /metadata/testing_source"
+  },
+  {
+   "file": "results/qadv/extra_logs/summary_a.json",
+   "tier": ">1e-3",
+   "note": "max abs diff 2.77e+03"
+  },
+  {
+   "file": "results/qadv/extra_logs/summary_pb.json",
+   "tier": ">1e-3",
+   "note": "max abs diff 1.99e+03"
+  },
+  {
+   "file": "results/qadv/extra_logs/summary_qs.json",
+   "tier": ">1e-3",
+   "note": "max abs diff 214"
+  },
+  {
+   "file": "results/qadv/fuzzers_diagnostic.json",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "results/qadv/fuzzers_learning_curve.csv",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "results/qadv/handshake_sizes.csv",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "results/qadv/item1_geometric.csv",
+   "tier": "<=1e-9",
+   "note": "max abs diff 2.1e-12"
+  },
+  {
+   "file": "results/qadv/item1_performance.csv",
+   "tier": "<=1e-3",
+   "note": "max abs diff 0.000134"
+  },
+  {
+   "file": "results/qadv/item1_scale12.csv",
+   "tier": "<=1e-9",
+   "note": "max abs diff 2.54e-13"
+  },
+  {
+   "file": "results/qadv/item2_mps_tuning.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.239"
+  },
+  {
+   "file": "results/qadv/item3_fewshot.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.00133"
+  },
+  {
+   "file": "results/qadv/item4_zeroday.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.262"
+  },
+  {
+   "file": "results/qadv/item4_zeroday_cic.csv",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "results/qadv/item4_zeroday_pqc.csv",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "results/qadv/item5_cic2017_alarm_test.csv",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "results/qadv/item5_cic2017_days.csv",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "results/qadv/item5_cic2017_grid.csv",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "results/qadv/item5_cic2017_thursday.csv",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "results/qadv/item6_summary.csv",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "results/qadv/item6_supervised_temporal.csv",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "results/qadv/item6_supervised_temporal_b.csv",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "results/qadv/param_budget_0.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 46.6"
+  },
+  {
+   "file": "results/qadv/param_budget_3.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 73.1"
+  },
+  {
+   "file": "results/qadv/param_budget_auc_table.csv",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "results/qadv/param_budget_latency_table.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 28.8"
+  },
+  {
+   "file": "results/qadv/param_budget_posthoc_summary.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.00236"
+  },
+  {
+   "file": "results/qadv/param_budget_summary.csv",
+   "tier": "<=1e-3",
+   "note": "max abs diff 2.85e-05"
+  },
+  {
+   "file": "results/qadv/param_budget_tuned.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 1.75"
+  },
+  {
+   "file": "results/qadv/qkd_eval_0.csv",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "results/qadv/qkd_eval_5.csv",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "results/qadv/qkd_real_0.csv",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "results/qadv/qkd_real_5.csv",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "results/qadv/qkd_real_summary.csv",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "results/qadv/qkd_summary.csv",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "results/qadv/qstate_adaptive_20_15_15.csv",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "results/qadv/qstate_adaptive_N23.csv",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "results/qadv/qstate_bounds.csv",
+   "tier": "<=1e-6",
+   "note": "max abs diff 4.17e-07"
+  },
+  {
+   "file": "results/qadv/qstate_bounds_G2.csv",
+   "tier": "STRUCTURE",
+   "note": "columns differ"
+  },
+  {
+   "file": "results/qadv/qstate_confirm.csv",
+   "tier": "<=1e-6",
+   "note": "max abs diff 2.38e-07"
+  },
+  {
+   "file": "results/qadv/qstate_confirm_axes.csv",
+   "tier": "<=1e-9",
+   "note": "max abs diff 1.11e-16"
+  },
+  {
+   "file": "results/qadv/qstate_final1.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 57.4"
+  },
+  {
+   "file": "results/qadv/qstate_final2.csv",
+   "tier": "<=1e-6",
+   "note": "max abs diff 1.49e-07"
+  },
+  {
+   "file": "results/qadv/qstate_final3.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 37.6"
+  },
+  {
+   "file": "results/qadv/qstate_heldout.csv",
+   "tier": "<=1e-6",
+   "note": "max abs diff 2.09e-07"
+  },
+  {
+   "file": "results/qadv/qstate_heldout_axes.csv",
+   "tier": "<=1e-9",
+   "note": "max abs diff 1.11e-16"
+  },
+  {
+   "file": "results/qadv/qstate_hw_sim_H3_L6_fake.json",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "results/qadv/qstate_hw_sim_H3_L6_ideal.json",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "results/qadv/qstate_scaling.csv",
+   "tier": "<=1e-9",
+   "note": "max abs diff 1.11e-16"
+  },
+  {
+   "file": "results/qadv/qstate_sweep.csv",
+   "tier": "<=1e-9",
+   "note": "max abs diff 6e-16"
+  },
+  {
+   "file": "results/qadv/qubo_featsel_results.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 3.73e+08"
+  },
+  {
+   "file": "results/qadv/real_trace_check.json",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "results/qml_comparison_results.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 30.8"
+  },
+  {
+   "file": "results/qml_comparison_summary.json",
+   "tier": "STRUCTURE",
+   "note": "value differs at /models/ClassicalMLP/accuracy/formatted"
+  },
+  {
+   "file": "results/rff_surrogate_results.csv",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "results/rff_surrogate_summary.json",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "results/scaled_inference_summary.json",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "results/scaled_predictions.csv",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "results/stress_30seeds.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.0635"
+  },
+  {
+   "file": "results/stress_test_report.json",
+   "tier": "STRUCTURE",
+   "note": "value differs at /overall_summary/leakage_status"
+  },
+  {
+   "file": "results/thread_sensitivity.json",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.0402"
+  },
+  {
+   "file": "results/zeroday_results.csv",
+   "tier": "STRUCTURE",
+   "note": "text/label columns differ"
+  },
+  {
+   "file": "results/zeroday_summary.json",
+   "tier": ">1e-3",
+   "note": "max abs diff 148"
+  }
+ ],
+ "skipped": [
+  [
+   "quantum/hw_package/results/hardware_200pc.json",
+   "real IBM ibm_kingston output, not regenerable"
+  ],
+  [
+   "quantum/hw_package/results/hardware_5pc.json",
+   "real IBM ibm_kingston output, not regenerable"
+  ]
+ ],
+ "macros": {
+  "counts": {
+   "DIFFERENT": 88,
+   "same": 336,
+   "last-digit": 20
+  },
+  "different": {
+   "accByp": [
+    "85.82",
+    "85.38"
+   ],
+   "accFrz": [
+    "84.09",
+    "84.40"
+   ],
+   "accHqnn": [
+    "84.11",
+    "84.41"
+   ],
+   "accMlp": [
+    "84.09",
+    "84.66"
+   ],
+   "accMlpFull": [
+    "84.75",
+    "84.70"
+   ],
+   "accSHqnn": [
+    "92.75",
+    "92.69"
+   ],
+   "accSMlp": [
+    "92.75",
+    "92.84"
+   ],
+   "accSRf": [
+    "93.18",
+    "93.16"
+   ],
+   "accSdByp": [
+    "1.04",
+    "0.89"
+   ],
+   "accSdFrz": [
+    "1.69",
+    "1.60"
+   ],
+   "accSdHqnn": [
+    "1.05",
+    "0.48"
+   ],
+   "accSdMlp": [
+    "0.97",
+    "0.88"
+   ],
+   "aucDiffHqMlp": [
+    "0.003",
+    "0.000"
+   ],
+   "aucHqnn": [
+    "0.970",
+    "0.967"
+   ],
+   "bootDiffHqnnMlp": [
+    "0.01",
+    "-0.26"
+   ],
+   "bootDiffMax": [
+    "+1.55",
+    "+0.42"
+   ],
+   "bootDiffMin": [
+    "-2.48",
+    "-1.34"
+   ],
+   "bypDiffAcc": [
+    "+1.71",
+    "+0.97"
+   ],
+   "dFullByp": [
+    "-0.16",
+    "0.03"
+   ],
+   "dFullFrz": [
+    "0.08",
+    "-0.03"
+   ],
+   "fprHqnn": [
+    "31.6",
+    "31.1"
+   ],
+   "fprMlp": [
+    "31.4",
+    "30.2"
+   ],
+   "maeNoisyLo": [
+    "0.061",
+    "0.065"
+   ],
+   "noiseAccDelta": [
+    "0.23",
+    "0.34"
+   ],
+   "pFullByp": [
+    "0.391",
+    "0.866"
+   ],
+   "pFullFrz": [
+    "0.651",
+    "0.866"
+   ],
+   "pOffByp": [
+    "0.058",
+    "0.049"
+   ],
+   "pbLatVqcHi": [
+    "118",
+    "89"
+   ],
+   "permDropOne": [
+    "11.1",
+    "10.2"
+   ],
+   "permDropThree": [
+    "7.9",
+    "9.0"
+   ],
+   "permDropTwo": [
+    "8.9",
+    "9.4"
+   ],
+   "permFeatOne": [
+    "dttl",
+    "swin"
+   ],
+   "permFeatThree": [
+    "ct\\_state\\_ttl",
+    "dttl"
+   ],
+   "permFeatTwo": [
+    "swin",
+    "sttl"
+   ],
+   "qCtrlClsMax": [
+    "+0.0037",
+    "+0.0030"
+   ],
+   "qKernHi": [
+    "+0.0018",
+    "+0.0015"
+   ],
+   "qNoiseMax": [
+    "0.0001",
+    "0.0003"
+   ],
+   "qNovXfHi": [
+    "+0.034",
+    "+0.032"
+   ],
+   "qSwFrMax": [
+    "0.0024",
+    "0.0019"
+   ],
+   "qZsFb": [
+    "+0.0079",
+    "+0.0032"
+   ],
+   "qZsFbMax": [
+    "+0.259",
+    "+0.231"
+   ],
+   "qZsFf": [
+    "+0.0009",
+    "+0.0064"
+   ],
+   "quboGap": [
+    "0.014",
+    "0.018"
+   ],
+   "scFprHi": [
+    "5.6",
+    "5.4"
+   ],
+   "scGapLongClassical": [
+    "0.9395",
+    "0.9392"
+   ],
+   "scGapLongDClassical": [
+    "+0.0044",
+    "+0.0049"
+   ],
+   "scGapLongDFrozen": [
+    "+0.0017",
+    "+0.0025"
+   ],
+   "scGapLongDMlp": [
+    "+0.0004",
+    "+0.0010"
+   ],
+   "scGapLongFrozen": [
+    "0.9422",
+    "0.9416"
+   ],
+   "scGapLongFull": [
+    "0.9438",
+    "0.9441"
+   ],
+   "scGapLongHiClassical": [
+    "+0.0089",
+    "+0.0085"
+   ],
+   "scGapLongHiFrozen": [
+    "+0.0053",
+    "+0.0065"
+   ],
+   "scGapLongHiMlp": [
+    "+0.0040",
+    "+0.0046"
+   ],
+   "scGapLongLoClassical": [
+    "-0.0002",
+    "+0.0013"
+   ],
+   "scGapLongLoFrozen": [
+    "-0.0020",
+    "-0.0015"
+   ],
+   "scGapLongLoMlp": [
+    "-0.0031",
+    "-0.0026"
+   ],
+   "scGapLongMlp": [
+    "0.9434",
+    "0.9431"
+   ],
+   "scGapShortClassical": [
+    "0.9213",
+    "0.9207"
+   ],
+   "scGapShortDClassical": [
+    "+0.0087",
+    "+0.0095"
+   ],
+   "scGapShortDFrozen": [
+    "+0.0031",
+    "+0.0035"
+   ],
+   "scGapShortDMlp": [
+    "+0.0029",
+    "+0.0022"
+   ],
+   "scGapShortFrozen": [
+    "0.9269",
+    "0.9267"
+   ],
+   "scGapShortHiFrozen": [
+    "+0.0075",
+    "+0.0078"
+   ],
+   "scGapShortHiMlp": [
+    "+0.0077",
+    "+0.0064"
+   ],
+   "scGapShortLoClassical": [
+    "-0.0006",
+    "+0.0008"
+   ],
+   "scGapShortLoFrozen": [
+    "-0.0013",
+    "-0.0008"
+   ],
+   "scGapShortMlp": [
+    "0.9272",
+    "0.9279"
+   ],
+   "scHwAucNoisy": [
+    "0.9186",
+    "0.9174"
+   ],
+   "scLosoBest": [
+    "0.630",
+    "0.603"
+   ],
+   "scLosoDann": [
+    "0.445",
+    "0.448"
+   ],
+   "scLosoRaw": [
+    "0.618",
+    "0.595"
+   ],
+   "scNovKept": [
+    "0.615",
+    "0.606"
+   ],
+   "scNovP": [
+    "0.74",
+    "0.82"
+   ],
+   "scNovRem": [
+    "0.608",
+    "0.604"
+   ],
+   "scNovWithin": [
+    "0.869",
+    "0.867"
+   ],
+   "scShotFive": [
+    "0.882",
+    "0.887"
+   ],
+   "shuffleAuc": [
+    "0.390",
+    "0.517"
+   ],
+   "shuffleAucLo": [
+    "0.17",
+    "0.23"
+   ],
+   "shuffleAucSe": [
+    "0.052",
+    "0.055"
+   ],
+   "threadSumPDiff": [
+    "0.0099",
+    "0.0686"
+   ],
+   "xActUnc": [
+    "0.80",
+    "0.77"
+   ],
+   "xArtDropB": [
+    "0.9",
+    "0.7"
+   ],
+   "xCalFprB": [
+    "5.6",
+    "5.2"
+   ],
+   "xEvLogHi": [
+    "45",
+    "48"
+   ],
+   "xTopCicShare": [
+    "75",
+    "80"
+   ],
+   "xTuneMeanB": [
+    "+0.67",
+    "+0.65"
+   ],
+   "xTuneTopMaxB": [
+    "0.19",
+    "0.17"
+   ],
+   "xXgbSd": [
+    "0.10",
+    "0.14"
+   ]
+  },
+  "extra": []
+ },
+ "tables_differing": [
+  "paper/tab_ablation_official.tex",
+  "paper/tab_multiclass.tex",
+  "paper/tab_pb.tex",
+  "paper/tab_phase4.tex",
+  "paper/tab_primary.tex",
+  "paper/tab_primary_fulltrain.tex",
+  "paper/tab_qabl.tex",
+  "paper/tab_qadv_zeroday.tex",
+  "paper/tab_qctrl.tex",
+  "paper/tab_qfew.tex",
+  "paper/tab_qkern.tex",
+  "paper/tab_qnoise.tex",
+  "paper/tab_qnov.tex",
+  "paper/tab_qsweep.tex",
+  "paper/tab_qzs.tex",
+  "paper/tab_sample30.tex",
+  "paper/tab_scgap.tex",
+  "paper/tab_schw.tex",
+  "paper/tab_scloso.tex",
+  "paper/tab_xactive.tex",
+  "paper/tab_xartifact.tex",
+  "paper/tab_xcross.tex",
+  "paper/tab_xevasion.tex",
+  "paper/tab_xextra.tex",
+  "paper/tab_xseeds.tex",
+  "paper/tab_xthresh.tex",
+  "paper/tab_xtune.tex",
+  "paper/tab_xunsup.tex",
+  "paper/tab_zeroday.tex"
+ ]
+}

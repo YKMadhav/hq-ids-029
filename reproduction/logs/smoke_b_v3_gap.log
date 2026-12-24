@@ -1,0 +1,33 @@
+/Users/yippilikhatwangmadhav/Desktop/Backup/hq-ids-029-audit/.venv-rebuilt/lib/python3.13/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/Users/yippilikhatwangmadhav/Desktop/Backup/hq-ids-029-audit/.venv-rebuilt/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/Users/yippilikhatwangmadhav/Desktop/Backup/hq-ids-029-audit/.venv-rebuilt/lib/python3.13/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/Users/yippilikhatwangmadhav/Desktop/Backup/hq-ids-029-audit/.venv-rebuilt/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/Users/yippilikhatwangmadhav/Desktop/Backup/hq-ids-029-audit/.venv-rebuilt/lib/python3.13/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/Users/yippilikhatwangmadhav/Desktop/Backup/hq-ids-029-audit/.venv-rebuilt/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/Users/yippilikhatwangmadhav/Desktop/Backup/hq-ids-029-audit/.venv-rebuilt/lib/python3.13/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/Users/yippilikhatwangmadhav/Desktop/Backup/hq-ids-029-audit/.venv-rebuilt/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/Users/yippilikhatwangmadhav/Desktop/Backup/hq-ids-029-audit/.venv-rebuilt/lib/python3.13/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/Users/yippilikhatwangmadhav/Desktop/Backup/hq-ids-029-audit/.venv-rebuilt/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/Users/yippilikhatwangmadhav/Desktop/Backup/hq-ids-029-audit/.venv-rebuilt/lib/python3.13/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/Users/yippilikhatwangmadhav/Desktop/Backup/hq-ids-029-audit/.venv-rebuilt/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/Users/yippilikhatwangmadhav/Desktop/Backup/hq-ids-029-audit/.venv-rebuilt/lib/python3.13/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/Users/yippilikhatwangmadhav/Desktop/Backup/hq-ids-029-audit/.venv-rebuilt/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+/Users/yippilikhatwangmadhav/Desktop/Backup/hq-ids-029-audit/.venv-rebuilt/lib/python3.13/site-packages/sklearn/metrics/_ranking.py:469: UndefinedMetricWarning: Only one class is present in y_true. ROC AUC score is not defined in that case.
+  warnings.warn(
+/Users/yippilikhatwangmadhav/Desktop/Backup/hq-ids-029-audit/.venv-rebuilt/lib/python3.13/site-packages/sklearn/metrics/_classification.py:2939: UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+DoS NF3_UNSW done 7 s

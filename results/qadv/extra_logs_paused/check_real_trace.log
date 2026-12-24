@@ -1,0 +1,4 @@
+WARNING: No IPv4 address found on anpi0 !
+WARNING: No IPv4 address found on anpi1 !
+WARNING: more No IPv4 address found on en3 !
+{'source': 'salrashid123/ml-kem-tls-keyexchange trace.cap (Go client, single handshake)', 'first_client_payload': 1471, 'client_to_server_bytes': 1652, 'server_to_client_bytes': 2855}

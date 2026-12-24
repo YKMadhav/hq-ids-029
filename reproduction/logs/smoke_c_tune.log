@@ -1,0 +1,6 @@
+dt done 12 s val_auc 0.9699
+logreg done 15 s val_auc 0.9544
+knn done 39 s val_auc 0.9694
+gnb done 1 s val_auc 0.8682
+/opt/homebrew/Cellar/python@3.13/3.13.15/Frameworks/Python.framework/Versions/3.13/lib/python3.13/multiprocessing/resource_tracker.py:479: UserWarning: resource_tracker: There appear to be 2 leaked semaphore objects to clean up at shutdown: {'/loky-19232-prm002j9', '/loky-19232-4o_lgtxm'}
+  warnings.warn(

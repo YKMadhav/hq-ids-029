@@ -1,0 +1,16 @@
+                                   auc  recall  fpr_mean  fpr_median  fpr_p90
+method               k    alpha                                              
+fixed_0.5            0    0.00   0.550   0.485     0.422       0.414    0.765
+source_val_threshold 0    0.01   0.550   0.386     0.231       0.081    0.575
+                          0.05   0.550   0.492     0.435       0.420    0.819
+target_calibrated    100  0.01   0.874   0.405     0.053       0.044    0.103
+                          0.05   0.874   0.405     0.053       0.044    0.103
+                     1000 0.01   0.964   0.526     0.011       0.007    0.026
+                          0.05   0.964   0.812     0.056       0.053    0.073
+                            acc           auc       
+                           mean    min   mean    min
+split                                               
+TON_by_dst_ip             0.851  0.526  0.925  0.814
+TON_by_src_ip             0.888  0.727  0.963  0.875
+UNSW_leave_out_proto_tcp  0.793  0.793  0.854  0.854
+UNSW_leave_out_proto_udp  0.848  0.848  0.936  0.936

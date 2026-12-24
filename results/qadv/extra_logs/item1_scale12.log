@@ -1,0 +1,6 @@
+{'qubits': 12, 'bw': 0.5, 'seed': 0, 'g_C_to_Q_min': 2.1347698031383846, 'best_classical': 'rbf_g3.0', 'sqrtN': 22.360679774997898}
+{'qubits': 12, 'bw': 0.5, 'seed': 1, 'g_C_to_Q_min': 2.64654927446573, 'best_classical': 'rbf_g3.0', 'sqrtN': 22.360679774997898}
+{'qubits': 12, 'bw': 0.5, 'seed': 2, 'g_C_to_Q_min': 2.0950514633573962, 'best_classical': 'rbf_g3.0', 'sqrtN': 22.360679774997898}
+{'qubits': 12, 'bw': 1.0, 'seed': 0, 'g_C_to_Q_min': 2.0190076117285365, 'best_classical': 'rbf_g3.0', 'sqrtN': 22.360679774997898}
+{'qubits': 12, 'bw': 1.0, 'seed': 1, 'g_C_to_Q_min': 2.64360914508834, 'best_classical': 'rbf_g3.0', 'sqrtN': 22.360679774997898}
+{'qubits': 12, 'bw': 1.0, 'seed': 2, 'g_C_to_Q_min': 2.332240465030079, 'best_classical': 'rbf_g3.0', 'sqrtN': 22.360679774997898}

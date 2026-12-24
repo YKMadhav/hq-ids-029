@@ -1,0 +1,65 @@
+{
+ "raw_train": 175341,
+ "raw_test": 82332,
+ "n_features": 39,
+ "pooled_raw": 257673,
+ "conflicting_label_rows": 1898,
+ "exact_dups_removed": 102950,
+ "pooled_clean": 152825,
+ "attack_rate": 0.44185833469654834,
+ "train_test_feature_overlap_after_dedupe": 0,
+ "single_feature_auc_top8": {
+  "sttl": 0.8192374788695042,
+  "ct_state_ttl": 0.8031293532401068,
+  "dload": 0.755062884535354,
+  "ct_srv_dst": 0.7055757668847915,
+  "ct_dst_ltm": 0.6921198169249091,
+  "dttl": 0.6821249324421378,
+  "ackdat": 0.6747413264324075,
+  "ct_srv_src": 0.6685119223482785
+ },
+ "official_train_clean": 100421,
+ "official_test_clean": 52690,
+ "official_test_prevalence": 0.35953691402543175,
+ "official_train_prevalence": 0.48556576811623064,
+ "cic_rows": 56661,
+ "cic_after_dedupe": 40607,
+ "cic_attack_rate": 0.5268303494471397
+}
+                                          acc  bal_acc  recall    fpr     f1    auc
+protocol                   model                                                   
+A_label_shuffle_control    rf           0.525    0.501   0.296  0.294  0.355  0.502
+A_pooled_dedup_random      logreg       0.870    0.874   0.903  0.155  0.860  0.952
+                           mlp          0.906    0.903   0.876  0.070  0.892  0.975
+                           rf           0.919    0.918   0.906  0.071  0.908  0.981
+                           stump(sttl)  0.812    0.832   1.000  0.336  0.825  0.832
+                           xgb          0.920    0.918   0.897  0.062  0.908  0.982
+B_official_split_dedup     logreg       0.763    0.806   0.957  0.345  0.744  0.916
+                           mlp          0.817    0.845   0.945  0.255  0.788  0.951
+                           rf           0.820    0.854   0.972  0.265  0.796  0.959
+                           stump(sttl)  0.679    0.749   1.000  0.501  0.691  0.749
+                           xgb          0.829    0.860   0.970  0.250  0.803  0.968
+C_leave_out_Analysis       rf           0.746    0.746   0.548  0.056  0.684  0.890
+                           xgb          0.737    0.737   0.540  0.065  0.672  0.885
+C_leave_out_Backdoor       rf           0.973    0.973   1.000  0.054  0.974  0.999
+                           xgb          0.969    0.969   0.996  0.058  0.970  0.999
+C_leave_out_DoS            rf           0.955    0.955   0.981  0.072  0.956  0.993
+                           xgb          0.957    0.957   0.978  0.064  0.958  0.994
+C_leave_out_Exploits       rf           0.942    0.938   0.957  0.080  0.952  0.985
+                           xgb          0.948    0.944   0.964  0.076  0.957  0.990
+C_leave_out_Fuzzers        rf           0.547    0.569   0.158  0.020  0.268  0.818
+                           xgb          0.534    0.556   0.128  0.017  0.225  0.884
+C_leave_out_Generic        rf           0.959    0.959   0.990  0.071  0.960  0.975
+                           xgb          0.959    0.959   0.989  0.070  0.961  0.995
+C_leave_out_Reconnaissance rf           0.926    0.926   0.926  0.073  0.926  0.974
+                           xgb          0.948    0.948   0.966  0.070  0.949  0.982
+C_leave_out_Shellcode      rf           0.940    0.940   0.944  0.063  0.941  0.986
+                           xgb          0.954    0.954   0.970  0.062  0.955  0.988
+D_aligned_in_domain_UNSW   logreg       0.728    0.739   0.837  0.359  0.731  0.796
+                           mlp          0.881    0.881   0.875  0.114  0.867  0.963
+                           rf           0.894    0.892   0.879  0.095  0.879  0.967
+                           xgb          0.899    0.898   0.891  0.095  0.886  0.972
+D_zero_shot_UNSW_to_CIC    logreg       0.618    0.620   0.572  0.332  0.612  0.661
+                           mlp          0.605    0.595   0.792  0.603  0.677  0.727
+                           rf           0.536    0.527   0.691  0.637  0.611  0.452
+                           xgb          0.488    0.485   0.534  0.564  0.521  0.424

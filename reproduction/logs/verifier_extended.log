@@ -1,0 +1,168 @@
+144 result files compared with HEAD:
+  <=1e-3     5
+  <=1e-6     6
+  <=1e-9     6
+  >1e-3      78
+  STRUCTURE  14
+  identical  35
+
+files needing attention:
+  >1e-3     benchmark/results/e1_source_id.csv   max abs diff 0.00362
+  >1e-3     benchmark/results/e2_compat.csv   max abs diff 0.29
+  >1e-3     benchmark/results/e3_family.csv   max abs diff 0.413
+  >1e-3     benchmark/results/e3_loso.csv   max abs diff 0.172
+  >1e-3     benchmark/results/v3_e1_source_id.csv   max abs diff 0.001
+  >1e-3     benchmark/results/v3_gap.csv   max abs diff 0.531
+  >1e-3     benchmark/results/v3_invariant.csv   max abs diff 0.348
+  >1e-3     benchmark/results/v3_invariant_diag.csv   max abs diff 0.0117
+  >1e-3     benchmark/results/v3_novelty.csv   max abs diff 0.974
+  >1e-3     classical/directions/artifact.csv   max abs diff 0.00232
+  >1e-3     classical/directions/extra.csv   max abs diff 241
+  STRUCTURE classical/directions/permutation_importance_top15.json   keys differ
+  >1e-3     classical/directions/seed_ci.json   max abs diff 0.00131
+  >1e-3     classical/directions/seeds.csv   max abs diff 0.00205
+  >1e-3     classical/directions/thresh.csv   max abs diff 0.00605
+  >1e-3     classical/directions/unsup.csv   max abs diff 0.00438
+  >1e-3     classical/netflow/netflow_audit.json   max abs diff 1
+  >1e-3     classical/netflow/netflow_cross_all.csv   max abs diff 0.435
+  STRUCTURE classical/netflow_dir/active_labelling.csv   NaN pattern differs
+  >1e-3     classical/netflow_dir/drift.csv   max abs diff 0.134
+  >1e-3     classical/netflow_dir/drift_summary.json   max abs diff 0.0508
+  >1e-3     classical/netflow_dir/evasion.csv   max abs diff 8
+  >1e-3     classical/netflow_dir/feature_importance.csv   max abs diff 0.143
+  STRUCTURE classical/netflow_dir/feature_stability.json   keys differ
+  >1e-3     classical/results/results_all.csv   max abs diff 0.0568
+  STRUCTURE classical/results/results_summary.csv   text/label columns differ
+  >1e-3     classical/ton/ton_cross_all.csv   max abs diff 0.0405
+  >1e-3     classical/tuning/best_params.json   max abs diff 0.001
+  >1e-3     classical/tuning/tuned_vs_default.csv   max abs diff 0.00343
+  STRUCTURE quantum/hw_package/results/noisy_200pc.json   keys differ
+  >1e-3     quantum/results/ablation_30seeds.csv   max abs diff 0.53
+  >1e-3     quantum/results/ablation_stats.csv   max abs diff 7
+  >1e-3     quantum/results/control_30seeds.csv   max abs diff 0.0158
+  >1e-3     quantum/results/control_stats.csv   max abs diff 2
+  >1e-3     quantum/results/fewlabel.csv   max abs diff 0.465
+  >1e-3     quantum/results/fewlabel_stats.csv   max abs diff 2.56
+  STRUCTURE quantum/results/kernel.csv   text/label columns differ
+  >1e-3     quantum/results/kernel_stats.csv   max abs diff 2
+  >1e-3     quantum/results/noise.csv   max abs diff 0.0037
+  >1e-3     quantum/results/novel_family.csv   max abs diff 1
+  >1e-3     quantum/results/novel_screened.csv   max abs diff 1
+  >1e-3     quantum/results/novel_screened_stats.csv   max abs diff 3
+  >1e-3     quantum/results/novel_stats.csv   max abs diff 3
+  >1e-3     quantum/results/sweep.csv   max abs diff 0.0251
+  >1e-3     quantum/results/sweep_stats.csv   max abs diff 2
+  STRUCTURE results/PAPER_NUMBERS.json   value differs at /accByp
+  STRUCTURE results/RUN_MANIFEST.json   value differs at /git_commit
+  >1e-3     results/ablation_results.csv   max abs diff 19.5
+  >1e-3     results/baselines_all_seeds.csv   max abs diff 4
+  >1e-3     results/hybrid_all_seeds.csv   max abs diff 18.6
+  >1e-3     results/matched_mlp_results.csv   max abs diff 7
+  >1e-3     results/metrics.csv   max abs diff 5.16
+  STRUCTURE results/multiclass_summary.json   value differs at /models/ClassicalMLP/latency_ms/formatted
+  >1e-3     results/noise_results.csv   max abs diff 9
+  >1e-3     results/official_heldout_bootstrap.csv   max abs diff 0.0222
+  >1e-3     results/official_heldout_bootstrap_dedup_test.csv   max abs diff 0.00117
+  >1e-3     results/official_heldout_bootstrap_official_30k.csv   max abs diff 0.0442
+  >1e-3     results/official_heldout_bootstrap_official_30k_ablation.csv   max abs diff 0.0442
+  >1e-3     results/official_heldout_bootstrap_official_full.csv   max abs diff 0.0111
+  >1e-3     results/official_heldout_results.csv   max abs diff 2.22e+03
+  >1e-3     results/official_heldout_results_dedup_test.csv   max abs diff 172
+  >1e-3     results/official_heldout_results_official_30k.csv   max abs diff 3.96e+03
+  >1e-3     results/official_heldout_results_official_30k_ablation.csv   max abs diff 3.96e+03
+  >1e-3     results/official_heldout_results_official_full.csv   max abs diff 722
+  >1e-3     results/official_heldout_summary.json   max abs diff 0.0209
+  >1e-3     results/official_heldout_summary_dedup_test.json   max abs diff 0.00109
+  >1e-3     results/official_heldout_summary_official_30k.json   max abs diff 0.0126
+  >1e-3     results/official_heldout_summary_official_30k_ablation.json   max abs diff 0.0126
+  >1e-3     results/official_heldout_summary_official_full.json   max abs diff 0.00788
+  STRUCTURE results/phase4_setup_header_summary.json   value differs at /metadata/testing_source
+  >1e-3     results/qadv/extra_logs/summary_a.json   max abs diff 2.77e+03
+  >1e-3     results/qadv/extra_logs/summary_pb.json   max abs diff 1.99e+03
+  >1e-3     results/qadv/extra_logs/summary_qs.json   max abs diff 214
+  >1e-3     results/qadv/item2_mps_tuning.csv   max abs diff 0.239
+  >1e-3     results/qadv/item3_fewshot.csv   max abs diff 0.00133
+  >1e-3     results/qadv/item4_zeroday.csv   max abs diff 0.262
+  >1e-3     results/qadv/param_budget_0.csv   max abs diff 46.6
+  >1e-3     results/qadv/param_budget_3.csv   max abs diff 73.1
+  >1e-3     results/qadv/param_budget_latency_table.csv   max abs diff 28.8
+  >1e-3     results/qadv/param_budget_posthoc_summary.csv   max abs diff 0.00236
+  >1e-3     results/qadv/param_budget_tuned.csv   max abs diff 1.75
+  STRUCTURE results/qadv/qstate_bounds_G2.csv   columns differ
+  >1e-3     results/qadv/qstate_final1.csv   max abs diff 57.4
+  >1e-3     results/qadv/qstate_final3.csv   max abs diff 37.6
+  >1e-3     results/qadv/qubo_featsel_results.csv   max abs diff 3.73e+08
+  >1e-3     results/qml_comparison_results.csv   max abs diff 30.8
+  STRUCTURE results/qml_comparison_summary.json   value differs at /models/ClassicalMLP/accuracy/formatted
+  >1e-3     results/stress_30seeds.csv   max abs diff 0.0635
+  STRUCTURE results/stress_test_report.json   value differs at /overall_summary/leakage_status
+  >1e-3     results/thread_sensitivity.json   max abs diff 0.0402
+  STRUCTURE results/zeroday_results.csv   text/label columns differ
+  >1e-3     results/zeroday_summary.json   max abs diff 148
+skipped quantum/hw_package/results/hardware_200pc.json: real IBM ibm_kingston output, not regenerable
+skipped quantum/hw_package/results/hardware_5pc.json: real IBM ibm_kingston output, not regenerable
+
+paper macros (444 committed): DIFFERENT=88, last-digit=20, same=336
+  DIFFERENT \accByp: committed 85.82  |  now 85.38
+  DIFFERENT \accFrz: committed 84.09  |  now 84.40
+  DIFFERENT \accHqnn: committed 84.11  |  now 84.41
+  DIFFERENT \accMlp: committed 84.09  |  now 84.66
+  DIFFERENT \accMlpFull: committed 84.75  |  now 84.70
+  DIFFERENT \accSHqnn: committed 92.75  |  now 92.69
+  DIFFERENT \accSMlp: committed 92.75  |  now 92.84
+  DIFFERENT \accSRf: committed 93.18  |  now 93.16
+  DIFFERENT \accSdByp: committed 1.04  |  now 0.89
+  DIFFERENT \accSdFrz: committed 1.69  |  now 1.60
+  DIFFERENT \accSdHqnn: committed 1.05  |  now 0.48
+  DIFFERENT \accSdMlp: committed 0.97  |  now 0.88
+  DIFFERENT \aucDiffHqMlp: committed 0.003  |  now 0.000
+  DIFFERENT \aucHqnn: committed 0.970  |  now 0.967
+  DIFFERENT \bootDiffHqnnMlp: committed 0.01  |  now -0.26
+  DIFFERENT \bootDiffMax: committed +1.55  |  now +0.42
+  DIFFERENT \bootDiffMin: committed -2.48  |  now -1.34
+  DIFFERENT \bypDiffAcc: committed +1.71  |  now +0.97
+  DIFFERENT \dFullByp: committed -0.16  |  now 0.03
+  DIFFERENT \dFullFrz: committed 0.08  |  now -0.03
+  DIFFERENT \fprHqnn: committed 31.6  |  now 31.1
+  DIFFERENT \fprMlp: committed 31.4  |  now 30.2
+  DIFFERENT \maeNoisyLo: committed 0.061  |  now 0.065
+  DIFFERENT \noiseAccDelta: committed 0.23  |  now 0.34
+  DIFFERENT \pFullByp: committed 0.391  |  now 0.866
+  DIFFERENT \pFullFrz: committed 0.651  |  now 0.866
+  DIFFERENT \pOffByp: committed 0.058  |  now 0.049
+  DIFFERENT \pbLatVqcHi: committed 118  |  now 89
+  DIFFERENT \permDropOne: committed 11.1  |  now 10.2
+  DIFFERENT \permDropThree: committed 7.9  |  now 9.0
+  DIFFERENT \permDropTwo: committed 8.9  |  now 9.4
+  DIFFERENT \permFeatOne: committed dttl  |  now swin
+  DIFFERENT \permFeatThree: committed ct\_state\_ttl  |  now dttl
+  DIFFERENT \permFeatTwo: committed swin  |  now sttl
+  DIFFERENT \qCtrlClsMax: committed +0.0037  |  now +0.0030
+  DIFFERENT \qKernHi: committed +0.0018  |  now +0.0015
+  DIFFERENT \qNoiseMax: committed 0.0001  |  now 0.0003
+  DIFFERENT \qNovXfHi: committed +0.034  |  now +0.032
+  DIFFERENT \qSwFrMax: committed 0.0024  |  now 0.0019
+  DIFFERENT \qZsFb: committed +0.0079  |  now +0.0032
+  DIFFERENT \qZsFbMax: committed +0.259  |  now +0.231
+  DIFFERENT \qZsFf: committed +0.0009  |  now +0.0064
+  DIFFERENT \quboGap: committed 0.014  |  now 0.018
+  DIFFERENT \scFprHi: committed 5.6  |  now 5.4
+  DIFFERENT \scGapLongClassical: committed 0.9395  |  now 0.9392
+  DIFFERENT \scGapLongDClassical: committed +0.0044  |  now +0.0049
+  DIFFERENT \scGapLongDFrozen: committed +0.0017  |  now +0.0025
+  DIFFERENT \scGapLongDMlp: committed +0.0004  |  now +0.0010
+  DIFFERENT \scGapLongFrozen: committed 0.9422  |  now 0.9416
+  DIFFERENT \scGapLongFull: committed 0.9438  |  now 0.9441
+  DIFFERENT \scGapLongHiClassical: committed +0.0089  |  now +0.0085
+  DIFFERENT \scGapLongHiFrozen: committed +0.0053  |  now +0.0065
+  DIFFERENT \scGapLongHiMlp: committed +0.0040  |  now +0.0046
+  DIFFERENT \scGapLongLoClassical: committed -0.0002  |  now +0.0013
+  DIFFERENT \scGapLongLoFrozen: committed -0.0020  |  now -0.0015
+  DIFFERENT \scGapLongLoMlp: committed -0.0031  |  now -0.0026
+  DIFFERENT \scGapLongMlp: committed 0.9434  |  now 0.9431
+  DIFFERENT \scGapShortClassical: committed 0.9213  |  now 0.9207
+  DIFFERENT \scGapShortDClassical: committed +0.0087  |  now +0.0095
+  DIFFERENT \scGapShortDFrozen: committed +0.0031  |  now +0.0035
+paper tables: 13 of 42 byte-identical; differing: ['paper/tab_ablation_official.tex', 'paper/tab_multiclass.tex', 'paper/tab_pb.tex', 'paper/tab_phase4.tex', 'paper/tab_primary.tex', 'paper/tab_primary_fulltrain.tex', 'paper/tab_qabl.tex', 'paper/tab_qadv_zeroday.tex', 'paper/tab_qctrl.tex', 'paper/tab_qfew.tex', 'paper/tab_qkern.tex', 'paper/tab_qnoise.tex', 'paper/tab_qnov.tex', 'paper/tab_qsweep.tex', 'paper/tab_qzs.tex', 'paper/tab_sample30.tex', 'paper/tab_scgap.tex', 'paper/tab_schw.tex', 'paper/tab_scloso.tex', 'paper/tab_xactive.tex', 'paper/tab_xartifact.tex', 'paper/tab_xcross.tex', 'paper/tab_xevasion.tex', 'paper/tab_xextra.tex', 'paper/tab_xseeds.tex', 'paper/tab_xthresh.tex', 'paper/tab_xtune.tex', 'paper/tab_xunsup.tex', 'paper/tab_zeroday.tex']
+
+VERDICT: NOT REPRODUCED - structure/macro differences above

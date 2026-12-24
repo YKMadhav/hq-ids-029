@@ -1,0 +1,20 @@
+NF3_UNSW top source-identifying features: ['DURATION_IN', 'DNS_TTL_ANSWER', 'DST_TO_SRC_SECOND_BYTES', 'OUT_BYTES', 'SHORTEST_FLOW_PKT']
+{'target': 'NF3_UNSW', 'rep': 'mlp_no_adversary', 'source_id_acc': 0.9655}
+{'target': 'NF3_UNSW', 'rep': 'dann', 'source_id_acc': 0.9626}
+diag [{'target': 'NF3_UNSW', 'rep': 'raw', 'source_id_acc': 0.99}, {'target': 'NF3_UNSW', 'rep': 'drop20', 'source_id_acc': 0.9686}, {'target': 'NF3_UNSW', 'rep': 'benign_norm', 'source_id_acc': 1.0}]
+NF3_UNSW done
+NF3_TON top source-identifying features: ['RETRANSMITTED_OUT_PKTS', 'RETRANSMITTED_OUT_BYTES', 'NUM_PKTS_256_TO_512_BYTES', 'DST_TO_SRC_SECOND_BYTES', 'OUT_BYTES']
+{'target': 'NF3_TON', 'rep': 'mlp_no_adversary', 'source_id_acc': 0.9652}
+{'target': 'NF3_TON', 'rep': 'dann', 'source_id_acc': 0.9604}
+diag [{'target': 'NF3_TON', 'rep': 'raw', 'source_id_acc': 0.9898}, {'target': 'NF3_TON', 'rep': 'drop20', 'source_id_acc': 0.9774}, {'target': 'NF3_TON', 'rep': 'benign_norm', 'source_id_acc': 1.0}]
+NF3_TON done
+NF3_BOT top source-identifying features: ['RETRANSMITTED_OUT_BYTES', 'RETRANSMITTED_OUT_PKTS', 'MAX_TTL', 'DNS_TTL_ANSWER', 'DST_TO_SRC_SECOND_BYTES']
+{'target': 'NF3_BOT', 'rep': 'mlp_no_adversary', 'source_id_acc': 0.9622}
+{'target': 'NF3_BOT', 'rep': 'dann', 'source_id_acc': 0.9615}
+diag [{'target': 'NF3_BOT', 'rep': 'raw', 'source_id_acc': 0.9867}, {'target': 'NF3_BOT', 'rep': 'drop20', 'source_id_acc': 0.9738}, {'target': 'NF3_BOT', 'rep': 'benign_norm', 'source_id_acc': 1.0}]
+NF3_BOT done
+NF3_CIC18 top source-identifying features: ['RETRANSMITTED_OUT_PKTS', 'RETRANSMITTED_OUT_BYTES', 'IN_PKTS', 'DNS_QUERY_TYPE', 'FLOW_DURATION_MILLISECONDS']
+{'target': 'NF3_CIC18', 'rep': 'mlp_no_adversary', 'source_id_acc': 0.9631}
+{'target': 'NF3_CIC18', 'rep': 'dann', 'source_id_acc': 0.9543}
+diag [{'target': 'NF3_CIC18', 'rep': 'raw', 'source_id_acc': 0.9875}, {'target': 'NF3_CIC18', 'rep': 'drop20', 'source_id_acc': 0.9724}, {'target': 'NF3_CIC18', 'rep': 'benign_norm', 'source_id_acc': 1.0}]
+NF3_CIC18 done

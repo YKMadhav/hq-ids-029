@@ -1,0 +1,60 @@
+{
+ "ton_raw": 211043,
+ "ton_attack_rate_raw": 0.7630814573333397,
+ "ton_conflicting": 0,
+ "ton_clean": 190474,
+ "ton_attack_rate_clean": 0.7792874618058108,
+ "ton_clean_ignoring_ip_port": 93726,
+ "aligned_UNSW_rows": 152825,
+ "aligned_CIC_rows": 40348,
+ "aligned_TON_rows": 93726,
+ "aligned_UNSW_attack_rate": 0.44185833469654834,
+ "aligned_CIC_attack_rate": 0.5353177356994151,
+ "aligned_TON_attack_rate": 0.7448413460512557
+}
+                                    acc  bal_acc  recall    fpr    auc
+exp                       model                                       
+TON_ONLY_ip_port_features xgb     1.000    1.000   1.000  0.000  1.000
+TON_WITH_ip_port          logreg  0.988    0.982   0.994  0.031  0.995
+                          rf      1.000    1.000   1.000  0.000  1.000
+                          xgb     1.000    1.000   1.000  0.000  1.000
+TON_leave_out_backdoor    xgb     0.990    0.990   0.991  0.011  0.999
+TON_leave_out_ddos        xgb     0.811    0.865   0.739  0.009  0.989
+TON_leave_out_dos         xgb     0.883    0.897   0.803  0.010  0.938
+TON_leave_out_injection   xgb     0.788    0.865   0.739  0.010  0.993
+TON_leave_out_mitm        xgb     0.870    0.870   0.749  0.010  0.983
+TON_leave_out_password    xgb     0.675    0.783   0.576  0.009  0.987
+TON_leave_out_ransomware  xgb     0.990    0.990   0.992  0.012  0.996
+TON_leave_out_scanning    xgb     0.994    0.994   0.998  0.010  1.000
+TON_leave_out_xss         xgb     0.834    0.869   0.748  0.009  0.993
+TON_without_ip_port       logreg  0.951    0.928   0.975  0.118  0.977
+                          mlp     0.991    0.987   0.996  0.022  0.998
+                          rf      0.996    0.994   0.998  0.011  1.000
+                          xgb     0.996    0.995   0.998  0.009  1.000
+X_CIC_in_domain           logreg  0.857    0.858   0.844  0.128  0.934
+                          rf      0.978    0.977   0.979  0.024  0.998
+                          xgb     0.980    0.980   0.981  0.021  0.999
+X_CIC_to_TON              logreg  0.343    0.373   0.311  0.564  0.373
+                          rf      0.231    0.344   0.112  0.424  0.342
+                          xgb     0.314    0.513   0.107  0.080  0.391
+X_CIC_to_UNSW             logreg  0.558    0.505   0.053  0.042  0.518
+                          rf      0.567    0.510   0.024  0.003  0.567
+                          xgb     0.571    0.515   0.036  0.006  0.637
+X_TON_in_domain           logreg  0.900    0.853   0.950  0.245  0.926
+                          rf      0.991    0.989   0.993  0.015  1.000
+                          xgb     0.992    0.990   0.993  0.012  1.000
+X_TON_to_CIC              logreg  0.486    0.460   0.836  0.917  0.553
+                          rf      0.488    0.469   0.739  0.801  0.370
+                          xgb     0.442    0.429   0.620  0.763  0.412
+X_TON_to_UNSW             logreg  0.444    0.502   0.993  0.990  0.411
+                          rf      0.415    0.459   0.843  0.925  0.396
+                          xgb     0.403    0.428   0.638  0.783  0.363
+X_UNSW_in_domain          logreg  0.717    0.729   0.834  0.376  0.780
+                          rf      0.893    0.891   0.876  0.094  0.969
+                          xgb     0.898    0.897   0.882  0.089  0.972
+X_UNSW_to_CIC             logreg  0.660    0.664   0.601  0.272  0.686
+                          rf      0.553    0.543   0.678  0.591  0.437
+                          xgb     0.482    0.477   0.555  0.602  0.490
+X_UNSW_to_TON             logreg  0.332    0.470   0.189  0.248  0.639
+                          rf      0.375    0.368   0.383  0.646  0.341
+                          xgb     0.339    0.275   0.406  0.857  0.270

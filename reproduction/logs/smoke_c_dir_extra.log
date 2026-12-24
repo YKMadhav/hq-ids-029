@@ -1,0 +1,7 @@
+lda {'model': 'lda', 'protocol': 'A_test', 'acc': 0.8600732840410914, 'auc': 0.9489018557858615, 'fit_s': 0.39173388481140137, 'us_per_flow': 0.08531775234616537, 'size_kb': 2.3310546875, 'accB': 0.7404630859745682, 'aucB': 0.9204950957776176}
+qda {'model': 'qda', 'protocol': 'A_test', 'acc': 0.8390368383170843, 'auc': 0.9307648947304735, 'fit_s': 0.18654203414916992, 'us_per_flow': 0.615359553880173, 'size_kb': 25.68359375, 'accB': 0.7301385462137028, 'aucB': 0.8768156657968773}
+linear_svm_cal {'model': 'linear_svm_cal', 'protocol': 'A_test', 'acc': 0.8752862657855133, 'auc': 0.9538552098507216, 'fit_s': 23.790465116500854, 'us_per_flow': 0.28907258200300684, 'size_kb': 2.4736328125, 'accB': 0.7350161320933764, 'aucB': 0.8970492598922635}
+/Users/yippilikhatwangmadhav/Desktop/Backup/hq-ids-029-audit/.venv-rebuilt/lib/python3.13/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/Users/yippilikhatwangmadhav/Desktop/Backup/hq-ids-029-audit/.venv-rebuilt/lib/python3.13/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(

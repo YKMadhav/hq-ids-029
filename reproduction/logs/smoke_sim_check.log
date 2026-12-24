@@ -1,0 +1,4 @@
+max |PennyLane - torch simulator| = 4.18932327828081e-07
+4 2 max diff 4.18932327828081e-07
+6 2 max diff 3.315454968344511e-07
+8 4 max diff 4.900304247934528e-07

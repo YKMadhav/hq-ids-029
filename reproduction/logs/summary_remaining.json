@@ -1,0 +1,56 @@
+[
+ {
+  "stage": "q_noise",
+  "rc": 0,
+  "seconds": 75,
+  "mode": "full"
+ },
+ {
+  "stage": "q_fewlabel",
+  "rc": 0,
+  "seconds": 218,
+  "mode": "full"
+ },
+ {
+  "stage": "q_novel",
+  "rc": 0,
+  "seconds": 1289,
+  "mode": "full"
+ },
+ {
+  "stage": "q_novel2",
+  "rc": 0,
+  "seconds": 4329,
+  "mode": "full"
+ },
+ {
+  "stage": "q_stats",
+  "rc": 0,
+  "seconds": 11,
+  "mode": "full"
+ },
+ {
+  "stage": "hw_inputs",
+  "rc": 0,
+  "seconds": 8,
+  "mode": "full"
+ },
+ {
+  "stage": "hw_ideal_noisy",
+  "rc": 0,
+  "seconds": 28,
+  "mode": "full"
+ },
+ {
+  "stage": "p_numbers",
+  "rc": 0,
+  "seconds": 9,
+  "mode": "full"
+ },
+ {
+  "stage": "p_pdf",
+  "rc": 127,
+  "seconds": 0,
+  "mode": "full"
+ }
+]

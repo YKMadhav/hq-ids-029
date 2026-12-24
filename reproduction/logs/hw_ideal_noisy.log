@@ -1,0 +1,26 @@
+400 circuits x 1000 shots, mode=ideal
+saved results/ideal_200pc.json circuits: 400
+400 circuits x 1000 shots, mode=noisy
+transpiled depth 27 two-qubit gates 6
+saved results/noisy_200pc.json circuits: 400
+results/ideal_200pc.json
+   n 400
+   mean_abs_dZ 0.0172
+   auc 0.9168
+   auc_exact 0.9165
+   auc_diff_vs_exact 0.0003
+   diff_ci95 [-0.0023175331832676394, 0.003250663499344768]
+results/noisy_200pc.json
+   n 400
+   mean_abs_dZ 0.0759
+   auc 0.9174
+   auc_exact 0.9165
+   auc_diff_vs_exact 0.0009
+   diff_ci95 [-0.006626474908135107, 0.008588833427730244]
+results/hardware_200pc.json
+   n 400
+   mean_abs_dZ 0.027
+   auc 0.9179
+   auc_exact 0.9165
+   auc_diff_vs_exact 0.0014
+   diff_ci95 [-0.002452276094553513, 0.005441816113479273]

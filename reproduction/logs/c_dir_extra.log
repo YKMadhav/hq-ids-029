@@ -1,0 +1,22 @@
+lda {'model': 'lda', 'protocol': 'A_test', 'acc': 0.8600732840410914, 'auc': 0.9489018557858615, 'fit_s': 0.20235109329223633, 'us_per_flow': 0.049140778915783674, 'size_kb': 2.3310546875, 'accB': 0.7404630859745682, 'aucB': 0.9204950957776176}
+qda {'model': 'qda', 'protocol': 'A_test', 'acc': 0.8390368383170843, 'auc': 0.9307648947304735, 'fit_s': 0.1187589168548584, 'us_per_flow': 0.343057237697632, 'size_kb': 25.68359375, 'accB': 0.7301385462137028, 'aucB': 0.8768156657968773}
+linear_svm_cal {'model': 'linear_svm_cal', 'protocol': 'A_test', 'acc': 0.8752862657855133, 'auc': 0.9538552098507216, 'fit_s': 9.540452241897583, 'us_per_flow': 0.17074470642325468, 'size_kb': 2.4736328125, 'accB': 0.7350161320933764, 'aucB': 0.8970492598922635}
+/Users/yippilikhatwangmadhav/Desktop/Backup/hq-ids-029-audit/.venv-rebuilt/lib/python3.13/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+/Users/yippilikhatwangmadhav/Desktop/Backup/hq-ids-029-audit/.venv-rebuilt/lib/python3.13/site-packages/sklearn/svm/_base.py:236: FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`
+  warnings.warn(
+rbf_svm_20k {'model': 'rbf_svm_20k', 'protocol': 'A_test', 'acc': 0.8994307400379506, 'auc': 0.9660876135290659, 'fit_s': 21.88426899909973, 'us_per_flow': 269.9103302678879, 'size_kb': 1578.2568359375, 'accB': 0.7985576010628203, 'aucB': 0.922561143945889}
+voting_soft {'model': 'voting_soft', 'protocol': 'A_test', 'acc': 0.9212196558267356, 'auc': 0.9822082960306469, 'fit_s': 44.99998998641968, 'us_per_flow': 15.173229506321075, 'size_kb': 33060.47265625, 'accB': 0.826039096602771, 'aucB': 0.967651666936802}
+stacking {'model': 'stacking', 'protocol': 'A_test', 'acc': 0.9193548387096774, 'auc': 0.9816490703884115, 'fit_s': 146.63123297691345, 'us_per_flow': 8.153102632390418, 'size_kb': 31774.6328125, 'accB': 0.8354906054279749, 'aucB': 0.9565721787622278}
+             model protocol    acc    auc    fit_s  us_per_flow    size_kb   accB   aucB
+0              lda   A_test  0.860  0.949    0.202        0.049      2.331  0.740  0.920
+1              qda   A_test  0.839  0.931    0.119        0.343     25.684  0.730  0.877
+2   linear_svm_cal   A_test  0.875  0.954    9.540        0.171      2.474  0.735  0.897
+3      rbf_svm_20k   A_test  0.899  0.966   21.884      269.910   1578.257  0.799  0.923
+4      voting_soft   A_test  0.921  0.982   45.000       15.173  33060.473  0.826  0.968
+5         stacking   A_test  0.919  0.982  146.631        8.153  31774.633  0.835  0.957
+6              xgb   A_test  0.921  0.982    1.271        1.158    880.936    NaN    NaN
+7               rf   A_test  0.920  0.981   38.322        6.575  30673.113    NaN    NaN
+8           histgb   A_test  0.920  0.982    4.239        7.512   1505.373    NaN    NaN
+9              mlp   A_test  0.904  0.975    6.296        0.478    215.125    NaN    NaN
+10          logreg   A_test  0.874  0.954    3.504        0.047      0.996    NaN    NaN

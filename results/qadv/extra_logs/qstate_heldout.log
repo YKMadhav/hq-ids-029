@@ -1,0 +1,3 @@
+{'N': 2, 'helstrom': 0.2872, 'adaptive32': 0.2874, 'gap': 0.0002, 'vqc': 0.2872, 'vqc_better_by': 0.0002, 'vqc_L2': 0.2873, 'vqc_L4': 0.2872, 'vqc_L6': 0.2872, 'vqc_L8': 0.2872}
+{'N': 3, 'helstrom': 0.2456, 'adaptive32': 0.2543, 'gap': 0.0087, 'vqc': 0.2456, 'vqc_better_by': 0.0087, 'vqc_L2': 0.2873, 'vqc_L4': 0.2488, 'vqc_L6': 0.2456, 'vqc_L8': 0.2456}
+{'N': 4, 'helstrom': 0.2153, 'adaptive32': 0.2307, 'gap': 0.0153, 'vqc': 0.2176, 'vqc_better_by': 0.0131, 'vqc_L2': 0.2873, 'vqc_L4': 0.2325, 'vqc_L6': 0.223, 'vqc_L8': 0.2176}

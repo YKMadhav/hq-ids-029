@@ -211,3 +211,31 @@ This document provides a real-time, chronological audit trail of all architectur
 - `[2026-11-14 10:32:02] [VERIFICATION]` Official held-out evaluation: 20 runs on 73791 unseen official-test flows.
 - `[2026-11-14 10:38:49] [VERIFICATION]` Official held-out evaluation: 25 runs on 73791 unseen official-test flows.
 - `[2026-11-27 18:14:07] [GROUPED/ARTIFACT ABLATION]` Wrote 80 rows to results/grouped_artifact_results.csv (random vs leave-one-family-out; full vs no_artifacts features).
+- `[2026-12-22 20:10:45] [ACTION]` Started Step 1 classical baseline benchmark over seeds [42, 43, 44, 45, 46] on real UNSW-NB15 flows.
+- `[2026-12-22 20:11:16] [VERIFICATION]` Step 1 complete: 25 per-seed trials (5 models x 5 seeds) written to results/baselines_all_seeds.csv and results/metrics.csv.
+- `[2026-12-22 20:11:21] [ACTION]` Started Step 2 hybrid QNN training over seeds [42, 43, 44, 45, 46] on real UNSW-NB15 flows.
+- `[2026-12-22 20:12:19] [VERIFICATION]` Step 2 complete: 5 hybrid QNN runs saved to results/hybrid_all_seeds.csv; trained circuit depth 9, CNOTs 6, parameters 16; ZZ reference depth 18, CNOTs 12.
+- `[2026-12-22 20:14:38] [run_qml_comparison.py]` Completed 5-seed master benchmark across all 3 QML paradigms (VQC, QCNN, QSVM), classical baselines, and ablation controls.
+- `[2026-12-22 20:14:41] [ACTION]` Started Step 3 ablation (3 variants) and 1024-shot Qiskit Aer NISQ simulation over seeds [42, 43, 44, 45, 46].
+- `[2026-12-22 20:14:41] [AUTONOMOUS CHOICE]` Ran the NISQ replay on the complete 1000-flow held-out test partition for every seed rather than a subsample: Aer executes 1000 four-qubit circuits at 1024 shots in about 1.3 s, so subsampling would have discarded statistical power for no benefit.
+- `[2026-12-22 20:16:25] [VERIFICATION]` Step 3 complete: 15 ablation rows (3 variants x 5 seeds) and 5 shot-based Aer NISQ rows written to results/ablation_results.csv and results/noise_results.csv.
+- `[2026-12-22 20:29:30] [ACTION]` Completed 5-pillar stress-test battery in 391.0s. Report written to /Users/yippilikhatwangmadhav/Desktop/Backup/hq-ids-029-audit/results/stress_test_report.json
+- `[2026-12-22 20:33:27] [VERIFICATION]` Official held-out evaluation: 40 runs on 73791 unseen official-test flows.
+- `[2026-12-22 20:33:31] [run_multiclass_benchmark.py]` Completed 10-class multi-class threat taxonomy benchmark with Class-Weighted Focal Loss across 7 paradigms.
+- `[2026-12-22 21:27:28] [VERIFICATION]` Official held-out evaluation: 40 runs on 80717 unseen official-test flows.
+- `[2026-12-22 21:28:22] [VERIFICATION]` Official held-out evaluation: 25 runs on 53758 unseen official-test flows.
+- `[2026-12-23 08:14:12] [ACTION]` Started Step 1 classical baseline benchmark over seeds [42, 43, 44, 45, 46] on real UNSW-NB15 flows.
+- `[2026-12-23 08:14:35] [VERIFICATION]` Step 1 complete: 25 per-seed trials (5 models x 5 seeds) written to results/baselines_all_seeds.csv and results/metrics.csv.
+- `[2026-12-23 08:14:39] [ACTION]` Started Step 2 hybrid QNN training over seeds [42, 43, 44, 45, 46] on real UNSW-NB15 flows.
+- `[2026-12-23 08:16:11] [VERIFICATION]` Step 2 complete: 5 hybrid QNN runs saved to results/hybrid_all_seeds.csv; trained circuit depth 9, CNOTs 6, parameters 16; ZZ reference depth 18, CNOTs 12.
+- `[2026-12-23 08:18:42] [run_qml_comparison.py]` Completed 5-seed master benchmark across all 3 QML paradigms (VQC, QCNN, QSVM), classical baselines, and ablation controls.
+- `[2026-12-23 08:18:48] [ACTION]` Started Step 3 ablation (3 variants) and 1024-shot Qiskit Aer NISQ simulation over seeds [42, 43, 44, 45, 46].
+- `[2026-12-23 08:18:48] [AUTONOMOUS CHOICE]` Ran the NISQ replay on the complete 1000-flow held-out test partition for every seed rather than a subsample: Aer executes 1000 four-qubit circuits at 1024 shots in about 1.3 s, so subsampling would have discarded statistical power for no benefit.
+- `[2026-12-23 08:20:37] [VERIFICATION]` Step 3 complete: 15 ablation rows (3 variants x 5 seeds) and 5 shot-based Aer NISQ rows written to results/ablation_results.csv and results/noise_results.csv.
+- `[2026-12-23 08:37:51] [ACTION]` Completed 5-pillar stress-test battery in 405.1s. Report written to /Users/yippilikhatwangmadhav/Desktop/Backup/hq-ids-029-audit/results/stress_test_report.json
+- `[2026-12-23 08:42:35] [run_multiclass_benchmark.py]` Completed 10-class multi-class threat taxonomy benchmark with Class-Weighted Focal Loss across 7 paradigms.
+- `[2026-12-23 10:24:30] [VERIFICATION]` Official held-out evaluation: 40 runs on 80717 unseen official-test flows.
+- `[2026-12-23 10:24:48] [VERIFICATION]` Official held-out evaluation: 25 runs on 53758 unseen official-test flows.
+- `[2026-12-23 10:38:04] [VERIFICATION]` Official held-out evaluation: 40 runs on 73791 unseen official-test flows.
+- `[2026-12-23 10:50:15] [VERIFICATION]` Official held-out evaluation: 20 runs on 73791 unseen official-test flows.
+- `[2026-12-23 10:53:31] [VERIFICATION]` Official held-out evaluation: 25 runs on 73791 unseen official-test flows.

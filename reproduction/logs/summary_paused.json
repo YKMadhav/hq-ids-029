@@ -1,0 +1,26 @@
+[
+ {
+  "stage": "env",
+  "rc": 0,
+  "seconds": 0,
+  "mode": "full"
+ },
+ {
+  "stage": "data_check",
+  "rc": 0,
+  "seconds": 1,
+  "mode": "full"
+ },
+ {
+  "stage": "tests",
+  "rc": 0,
+  "seconds": 12,
+  "mode": "full"
+ },
+ {
+  "stage": "sim_check",
+  "rc": 0,
+  "seconds": 7,
+  "mode": "full"
+ }
+]

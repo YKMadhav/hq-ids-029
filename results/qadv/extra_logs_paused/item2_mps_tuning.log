@@ -1,0 +1,23 @@
+seed 0
+seed 1
+seed 2
+                                     auc  fpr_at_95tpr
+model                                                 
+kNN(k=10, 8d PCA)                  0.881         0.337
+kNN(k=10, 4d PCA)                  0.760         0.596
+MPS(d=8,bins=8,chi=6,steps=250)    0.722         0.691
+MPS(d=8,bins=8,chi=16,steps=600)   0.720         0.719
+MPS(d=8,bins=8,chi=6,steps=600)    0.717         0.705
+MPS(d=8,bins=8,chi=16,steps=250)   0.710         0.732
+MPS(d=8,bins=16,chi=16,steps=600)  0.696         0.710
+MPS(d=8,bins=16,chi=16,steps=250)  0.674         0.739
+MPS(d=8,bins=16,chi=6,steps=600)   0.673         0.759
+MPS(d=8,bins=16,chi=6,steps=250)   0.669         0.769
+MPS(d=4,bins=8,chi=16,steps=600)   0.591         0.843
+MPS(d=4,bins=8,chi=16,steps=250)   0.589         0.841
+MPS(d=4,bins=8,chi=6,steps=250)    0.579         0.864
+MPS(d=4,bins=8,chi=6,steps=600)    0.577         0.862
+MPS(d=4,bins=16,chi=6,steps=250)   0.556         0.865
+MPS(d=4,bins=16,chi=16,steps=600)  0.539         0.880
+MPS(d=4,bins=16,chi=16,steps=250)  0.534         0.889
+MPS(d=4,bins=16,chi=6,steps=600)   0.530         0.899

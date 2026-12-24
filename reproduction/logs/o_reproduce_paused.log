@@ -1,0 +1,997 @@
+========================================================================
+HQ-IDS-029: Commencing Forensic Verification and Pipeline Reproduction
+========================================================================
+[Setup] Installing / verifying dependencies from requirements.txt ...
+
+[Step 1] Running pytest leakage and preprocessing verification ...
+================================================= test session starts ==================================================
+platform darwin -- Python 3.11.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/yippilikhatwangmadhav/Desktop/Backup/hq-ids-029-audit/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /Users/yippilikhatwangmadhav/Desktop/Backup/hq-ids-029-audit
+configfile: pytest.ini
+testpaths: tests
+collecting ... collected 18 items
+
+tests/test_audit_remediations.py::test_matrix_inversion_uses_a_real_simplex_projection PASSED                    [  5%]
+tests/test_audit_remediations.py::test_phase4_protocol_codes_do_not_collide_for_arp_and_hopopt PASSED            [ 11%]
+tests/test_audit_remediations.py::test_unknown_multiclass_label_is_not_silently_mapped_to_normal PASSED          [ 16%]
+tests/test_audit_remediations.py::test_dedup_removes_train_test_twins PASSED                                     [ 22%]
+tests/test_audit_remediations.py::test_constant_train_column_maps_to_midpoint_not_saturation PASSED              [ 27%]
+tests/test_audit_remediations.py::test_threads_are_pinned_for_portable_results PASSED                            [ 33%]
+tests/test_audit_remediations.py::test_trivial_baselines_behave_as_references PASSED                             [ 38%]
+tests/test_audit_remediations.py::test_seed_before_construction_makes_initial_weights_reproducible PASSED        [ 44%]
+tests/test_audit_remediations.py::test_sequential_qnn_batched_circuit_matches_per_sample_reference PASSED        [ 50%]
+tests/test_leakage.py::test_raw_data_loading_and_columns PASSED                                                  [ 55%]
+tests/test_leakage.py::test_feature_dimension_is_strictly_39 PASSED                                              [ 61%]
+tests/test_leakage.py::test_target_and_metadata_columns_strictly_excluded PASSED                                 [ 66%]
+tests/test_leakage.py::test_scaler_fitted_strictly_on_train_split PASSED                                         [ 72%]
+tests/test_leakage.py::test_anomaly_loader_feature_dimension_is_39 PASSED                                        [ 77%]
+tests/test_paper_numbers.py::test_no_typed_decimal_results_in_manuscript PASSED                                  [ 83%]
+tests/test_paper_numbers.py::test_every_macro_used_is_generated PASSED                                           [ 88%]
+tests/test_paper_numbers.py::test_generated_numbers_match_json PASSED                                            [ 94%]
+tests/test_paper_numbers.py::test_no_typed_integer_counts_in_prose PASSED                                        [100%]
+
+=================================================== warnings summary ===================================================
+.venv/lib/python3.11/site-packages/matplotlib/_fontconfig_pattern.py:64
+  /Users/yippilikhatwangmadhav/Desktop/Backup/hq-ids-029-audit/.venv/lib/python3.11/site-packages/matplotlib/_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+    prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+
+.venv/lib/python3.11/site-packages/matplotlib/_fontconfig_pattern.py:85
+.venv/lib/python3.11/site-packages/matplotlib/_fontconfig_pattern.py:85
+.venv/lib/python3.11/site-packages/matplotlib/_fontconfig_pattern.py:85
+.venv/lib/python3.11/site-packages/matplotlib/_fontconfig_pattern.py:85
+.venv/lib/python3.11/site-packages/matplotlib/_fontconfig_pattern.py:85
+.venv/lib/python3.11/site-packages/matplotlib/_fontconfig_pattern.py:85
+  /Users/yippilikhatwangmadhav/Desktop/Backup/hq-ids-029-audit/.venv/lib/python3.11/site-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    parse = parser.parseString(pattern)
+
+.venv/lib/python3.11/site-packages/matplotlib/_fontconfig_pattern.py:89
+.venv/lib/python3.11/site-packages/matplotlib/_fontconfig_pattern.py:89
+.venv/lib/python3.11/site-packages/matplotlib/_fontconfig_pattern.py:89
+.venv/lib/python3.11/site-packages/matplotlib/_fontconfig_pattern.py:89
+.venv/lib/python3.11/site-packages/matplotlib/_fontconfig_pattern.py:89
+.venv/lib/python3.11/site-packages/matplotlib/_fontconfig_pattern.py:89
+  /Users/yippilikhatwangmadhav/Desktop/Backup/hq-ids-029-audit/.venv/lib/python3.11/site-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+    parser.resetCache()
+
+.venv/lib/python3.11/site-packages/matplotlib/_mathtext.py:45
+  /Users/yippilikhatwangmadhav/Desktop/Backup/hq-ids-029-audit/.venv/lib/python3.11/site-packages/matplotlib/_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+    ParserElement.enablePackrat()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================================== 18 passed, 14 warnings in 5.55s ============================================
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+18 deselected, 14 warnings in 3.30s
+
+[Step 2] Verifying statistical tests and TOST equivalence ...
+================================================================================
+  PROJECT HQ-IDS-029: RECOMPUTED STATISTICAL AUDIT REPORT
+================================================================================
+
+================================================================================
+  1. 5-SEED ABLATION HYPOTHESIS TESTS (N=5)
+================================================================================
+Models: Full_HybridQNN, Control_A_Quantum_Bypassed, Control_B_Quantum_Frozen
+
+Metric: Accuracy
+  Means: Full = 0.9275 +/- 0.0049 | Bypassed = 0.9264 +/- 0.0062 | Frozen = 0.9266 +/- 0.0051
+  Full vs Bypassed: t=+0.5774, p_raw=0.5946, p_Holm=1.0000, Cohen's d=+0.2582, TOST p(±0.01)=0.0053
+  Full vs Frozen:   t=+0.6667, p_raw=0.5415, p_Holm=1.0000, Cohen's d=+0.2981, TOST p(±0.01)=0.0013
+
+Metric: Macro_F1
+  Means: Full = 0.9178 +/- 0.0061 | Bypassed = 0.9170 +/- 0.0068 | Frozen = 0.9170 +/- 0.0055
+  Full vs Bypassed: t=+0.3798, p_raw=0.7234, p_Holm=1.0000, Cohen's d=+0.1698, TOST p(±0.01)=0.0077
+  Full vs Frozen:   t=+0.4764, p_raw=0.6587, p_Holm=1.0000, Cohen's d=+0.2130, TOST p(±0.01)=0.0032
+
+Metric: ROC_AUC
+  Means: Full = 0.9785 +/- 0.0071 | Bypassed = 0.9774 +/- 0.0087 | Frozen = 0.9779 +/- 0.0063
+  Full vs Bypassed: t=+0.4804, p_raw=0.6560, p_Holm=1.0000, Cohen's d=+0.2148, TOST p(±0.01)=0.0072
+  Full vs Frozen:   t=+0.5114, p_raw=0.6360, p_Holm=1.0000, Cohen's d=+0.2287, TOST p(±0.01)=0.0005
+
+Metric: FPR
+  Means: Full = 0.1784 +/- 0.0187 | Bypassed = 0.1714 +/- 0.0157 | Frozen = 0.1765 +/- 0.0120
+  Full vs Bypassed: t=+0.7759, p_raw=0.4811, p_Holm=1.0000, Cohen's d=+0.3470, TOST p(±0.01)=0.3772
+  Full vs Frozen:   t=+0.1728, p_raw=0.8712, p_Holm=1.0000, Cohen's d=+0.0773, TOST p(±0.01)=0.2517
+
+================================================================================
+  2. EXPANDED 30-SEED ABLATION HYPOTHESIS TESTS (N=30)
+================================================================================
+
+Metric: Accuracy (N=30)
+  Full:     0.9264 +/- 0.0082
+  Bypassed: 0.9271 +/- 0.0082
+  Frozen:   0.9261 +/- 0.0087
+  Full vs Bypassed: t=-0.8706, p=0.3911, Cohen's d=-0.1590, TOST p(±0.01)=4.6652e-13
+  Full vs Frozen:   t=+0.4571, p=0.6510, Cohen's d=+0.0835, TOST p(±0.01)=8.4902e-13
+
+Metric: Macro_F1 (N=30)
+  Full:     0.9170 +/- 0.0096
+  Bypassed: 0.9175 +/- 0.0094
+  Frozen:   0.9164 +/- 0.0101
+  Full vs Bypassed: t=-0.5865, p=0.5621, Cohen's d=-0.1071, TOST p(±0.01)=7.3068e-12
+  Full vs Frozen:   t=+0.6393, p=0.5276, Cohen's d=+0.1167, TOST p(±0.01)=1.4670e-11
+
+================================================================================
+  3. CLASSICAL FOURIER SURROGATES VS HYBRID VQC (N=5)
+================================================================================
+
+--- In-Domain Macro F1 (UNSW-NB15) ---
+  VQC (0.8790) vs Classical MLP (0.8822): t=-0.3986, p_raw=0.7106, Cohen's d=-0.1782
+  VQC (0.8790) vs Classical RFF (0.8857): t=-0.9542, p_raw=0.3940, Cohen's d=-0.4267
+  VQC (0.8790) vs Trainable Fourier (0.8930): t=-3.2692, p_raw=0.0308, Cohen's d=-1.4620
+
+--- Cross-Domain Macro F1 (CIC-IDS2017) ---
+  VQC (0.4822) vs Classical MLP (0.4497): t=+0.9788, p_raw=0.3831, Cohen's d=+0.4377
+  VQC (0.4822) vs Classical RFF (0.4906): t=-0.1222, p_raw=0.9087, Cohen's d=-0.0546
+  VQC (0.4822) vs Trainable Fourier (0.4920): t=-0.2833, p_raw=0.7910, Cohen's d=-0.1267
+
+Holm-Bonferroni Corrected P-values:
+  In-Domain VQC vs Classical MLP: p_raw=0.7106 -> p_adj=0.7880
+  In-Domain VQC vs Classical RFF: p_raw=0.3940 -> p_adj=0.7880
+  In-Domain VQC vs Trainable Fourier: p_raw=0.0308 -> p_adj=0.0924
+  Cross-Domain VQC vs Classical MLP: p_raw=0.3831 -> p_adj=1.0000
+  Cross-Domain VQC vs Classical RFF: p_raw=0.9087 -> p_adj=1.0000
+  Cross-Domain VQC vs Trainable Fourier: p_raw=0.7910 -> p_adj=1.0000
+
+================================================================================
+  4. ZERO-DAY UNSUPERVISED ANOMALY DETECTION (UN-LEAKED, N=5)
+================================================================================
+CAE ROC-AUC:    0.6734 +/- 0.0370
+QAE ROC-AUC:    0.6844 +/- 0.1311
+Hybrid ROC-AUC: 0.7187 +/- 0.1112
+  Hybrid vs CAE ROC-AUC: t=+1.0178, p=0.3663, Cohen's d=+0.4552 (Statistically Significant: False)
+  Hybrid vs QAE ROC-AUC: t=+2.1586, p=0.0970, Cohen's d=+0.9653 (Statistically Significant: False)
+
+CAE PR-AUC:     0.8638 +/- 0.0140
+Hybrid PR-AUC:  0.8867 +/- 0.0412
+  Hybrid vs CAE PR-AUC:  t=+1.4160, p=0.2297, Cohen's d=+0.6333 (Statistically Significant: False)
+
+================================================================================
+  5. M3 READOUT MITIGATION AND EXPECTATION DRIFT (N=5)
+================================================================================
+Per-Seed Breakdown:
+  Seed 42: Noisy_MAE=0.0690, Mitigated_MAE=0.0328, Drift Recovery=52.4% | Noisy_Acc=0.9255, Mit_Acc=0.9255
+  Seed 43: Noisy_MAE=0.0768, Mitigated_MAE=0.0365, Drift Recovery=52.5% | Noisy_Acc=0.9221, Mit_Acc=0.9233
+  Seed 44: Noisy_MAE=0.0610, Mitigated_MAE=0.0334, Drift Recovery=45.2% | Noisy_Acc=0.9289, Mit_Acc=0.9323
+  Seed 45: Noisy_MAE=0.0704, Mitigated_MAE=0.0332, Drift Recovery=52.9% | Noisy_Acc=0.9357, Mit_Acc=0.9357
+  Seed 46: Noisy_MAE=0.0705, Mitigated_MAE=0.0324, Drift Recovery=54.0% | Noisy_Acc=0.9323, Mit_Acc=0.9300
+
+Summary (Analytic Baseline):
+  Noisy vs Analytic MAE:     0.0695 +/- 0.0057 [range: 0.0610 - 0.0768]
+  Mitigated vs Analytic MAE: 0.0337 +/- 0.0016 [range: 0.0324 - 0.0365]
+  Analytic Recovery %:       51.38% +/- 3.54%
+
+Summary (Finite-Shot Noiseless Baseline):
+  Noisy vs Noiseless MAE:     0.0716 +/- 0.0049
+  Mitigated vs Noiseless MAE: 0.0374 +/- 0.0015
+  Finite-Shot Recovery %:     47.57% +/- 4.24%
+
+================================================================================
+  6. TOST SENSITIVITY ANALYSIS & HOLM CORRECTION ACROSS FAMILY
+================================================================================
+Total TOST comparisons in family: 36
+Dataset  Metric     Comparison         Margin   p_raw          p_Holm        
+--------------------------------------------------------------------------
+5-seed   Accuracy   Full vs Bypassed   0.005    5.9380e-02     7.1256e-01    
+5-seed   Accuracy   Full vs Frozen     0.005    1.9486e-02     2.7280e-01    
+5-seed   Accuracy   Full vs Bypassed   0.010    5.2567e-03     8.9363e-02    
+5-seed   Accuracy   Full vs Frozen     0.010    1.2791e-03     2.4303e-02    
+5-seed   Accuracy   Full vs Bypassed   0.020    3.2208e-04     7.0859e-03    
+5-seed   Accuracy   Full vs Frozen     0.020    7.3421e-05     1.7621e-03    
+5-seed   Macro_F1   Full vs Bypassed   0.005    7.0055e-02     7.7060e-01    
+5-seed   Macro_F1   Full vs Frozen     0.005    3.8381e-02     4.9896e-01    
+5-seed   Macro_F1   Full vs Bypassed   0.010    7.7157e-03     1.1903e-01    
+5-seed   Macro_F1   Full vs Frozen     0.010    3.2186e-03     5.7935e-02    
+5-seed   Macro_F1   Full vs Bypassed   0.020    5.2844e-04     1.1097e-02    
+5-seed   Macro_F1   Full vs Frozen     0.020    2.0025e-04     4.6058e-03    
+5-seed   FPR        Full vs Bypassed   0.005    5.8183e-01     1.0000e+00    
+5-seed   FPR        Full vs Frozen     0.005    3.9641e-01     1.0000e+00    
+5-seed   FPR        Full vs Bypassed   0.010    3.7721e-01     1.0000e+00    
+5-seed   FPR        Full vs Frozen     0.010    2.5175e-01     1.0000e+00    
+5-seed   FPR        Full vs Bypassed   0.020    1.1086e-01     9.9774e-01    
+5-seed   FPR        Full vs Frozen     0.020    8.8034e-02     8.8034e-01    
+30-seed  Accuracy   Full vs Bypassed   0.005    2.6978e-06     7.2841e-05    
+30-seed  Accuracy   Full vs Frozen     0.005    2.2839e-06     6.3949e-05    
+30-seed  Accuracy   Full vs Bypassed   0.010    4.6652e-13     1.4929e-11    
+30-seed  Accuracy   Full vs Frozen     0.010    8.4902e-13     2.6320e-11    
+30-seed  Accuracy   Full vs Bypassed   0.020    3.2515e-22     1.1706e-20    
+30-seed  Accuracy   Full vs Frozen     0.020    6.6769e-21     2.3369e-19    
+30-seed  Macro_F1   Full vs Bypassed   0.005    1.1177e-05     2.9061e-04    
+30-seed  Macro_F1   Full vs Frozen     0.005    1.8671e-05     4.6678e-04    
+30-seed  Macro_F1   Full vs Bypassed   0.010    7.3068e-12     2.1920e-10    
+30-seed  Macro_F1   Full vs Frozen     0.010    1.4670e-11     4.2544e-10    
+30-seed  Macro_F1   Full vs Bypassed   0.020    1.5702e-20     5.3387e-19    
+30-seed  Macro_F1   Full vs Frozen     0.020    1.3678e-19     4.5137e-18    
+30-seed  FPR        Full vs Bypassed   0.005    5.3546e-01     1.0000e+00    
+30-seed  FPR        Full vs Frozen     0.005    4.5996e-01     1.0000e+00    
+30-seed  FPR        Full vs Bypassed   0.010    2.1417e-01     1.0000e+00    
+30-seed  FPR        Full vs Frozen     0.010    1.1447e-01     9.9774e-01    
+30-seed  FPR        Full vs Bypassed   0.020    7.4396e-03     1.1903e-01    
+30-seed  FPR        Full vs Frozen     0.020    7.9452e-04     1.5890e-02    
+
+================================================================================
+  END OF STATISTICAL AUDIT REPORT
+================================================================================
+
+[Step 3] Reproducing matched-MLP Control A results ...
+[42] acc=0.9210 f1=0.9117 auc=0.9748 fpr=0.1619  (3.7s)
+[43] acc=0.9187 f1=0.9090 auc=0.9718 fpr=0.1683  (0.6s)
+[44] acc=0.9266 f1=0.9160 auc=0.9711 fpr=0.1968  (0.6s)
+[45] acc=0.9402 f1=0.9326 auc=0.9802 fpr=0.1492  (0.5s)
+[46] acc=0.9312 f1=0.9222 auc=0.9879 fpr=0.1683  (0.5s)
+Saved /Users/yippilikhatwangmadhav/Desktop/Backup/hq-ids-029-audit/results/matched_mlp_results.csv
+
+[Step 4] Running baselines (writes results/metrics.csv) ...
+======================================================================
+Project HQ-IDS-029: Step 1 - Classical Baseline Benchmark
+======================================================================
+[Benchmark] Ingested 5000 real UNSW-NB15 flows (3403 attack / 1597 benign, attack ratio 68.06%)
+[Benchmark] After exact-duplicate removal: 4429 unique flows (571 duplicates dropped before splitting)
+
+==================================================================
+  BASELINE BENCHMARK 1/5  (seed=42)
+==================================================================
+[seed 42] train=3100 val=443 test=886 | model input dim=39
+  [MajorityClass(flag-all) ] Acc 0.6445 | F1-Macro 0.3919 | ROC-AUC 0.5000 | FPR 1.0000 | Latency 0.1788 ms | Train 0.00s
+  [SingleSplitStump        ] Acc 0.9153 | F1-Macro 0.9018 | ROC-AUC 0.8817 | FPR 0.2349 | Latency 0.0562 ms | Train 0.01s
+  [RandomForest            ] Acc 0.9278 | F1-Macro 0.9188 | ROC-AUC 0.9756 | FPR 0.1619 | Latency 3.6796 ms | Train 0.55s
+  [XGBoost                 ] Acc 0.9221 | F1-Macro 0.9135 | ROC-AUC 0.9778 | FPR 0.1460 | Latency 0.2404 ms | Train 0.38s
+  [ClassicalMLP            ] Acc 0.9221 | F1-Macro 0.9117 | ROC-AUC 0.9716 | FPR 0.1873 | Latency 0.0538 ms | Train 2.24s
+
+==================================================================
+  BASELINE BENCHMARK 2/5  (seed=43)
+==================================================================
+[seed 43] train=3100 val=443 test=886 | model input dim=39
+  [MajorityClass(flag-all) ] Acc 0.6445 | F1-Macro 0.3919 | ROC-AUC 0.5000 | FPR 1.0000 | Latency 0.1829 ms | Train 0.00s
+  [SingleSplitStump        ] Acc 0.9052 | F1-Macro 0.8893 | ROC-AUC 0.8681 | FPR 0.2603 | Latency 0.0789 ms | Train 0.01s
+  [RandomForest            ] Acc 0.9187 | F1-Macro 0.9084 | ROC-AUC 0.9800 | FPR 0.1810 | Latency 5.6724 ms | Train 0.52s
+  [XGBoost                 ] Acc 0.9255 | F1-Macro 0.9172 | ROC-AUC 0.9773 | FPR 0.1429 | Latency 0.3288 ms | Train 0.32s
+  [ClassicalMLP            ] Acc 0.9266 | F1-Macro 0.9173 | ROC-AUC 0.9694 | FPR 0.1683 | Latency 0.0532 ms | Train 0.97s
+
+==================================================================
+  BASELINE BENCHMARK 3/5  (seed=44)
+==================================================================
+[seed 44] train=3100 val=443 test=886 | model input dim=39
+  [MajorityClass(flag-all) ] Acc 0.6445 | F1-Macro 0.3919 | ROC-AUC 0.5000 | FPR 1.0000 | Latency 0.2022 ms | Train 0.00s
+  [SingleSplitStump        ] Acc 0.9131 | F1-Macro 0.8990 | ROC-AUC 0.8785 | FPR 0.2413 | Latency 0.0642 ms | Train 0.01s
+  [RandomForest            ] Acc 0.9323 | F1-Macro 0.9234 | ROC-AUC 0.9850 | FPR 0.1683 | Latency 4.2714 ms | Train 0.53s
+  [XGBoost                 ] Acc 0.9300 | F1-Macro 0.9226 | ROC-AUC 0.9822 | FPR 0.1270 | Latency 0.2204 ms | Train 0.25s
+  [ClassicalMLP            ] Acc 0.9244 | F1-Macro 0.9134 | ROC-AUC 0.9743 | FPR 0.2000 | Latency 0.0298 ms | Train 0.75s
+
+==================================================================
+  BASELINE BENCHMARK 4/5  (seed=45)
+==================================================================
+[seed 45] train=3100 val=443 test=886 | model input dim=39
+  [MajorityClass(flag-all) ] Acc 0.6445 | F1-Macro 0.3919 | ROC-AUC 0.5000 | FPR 1.0000 | Latency 0.1278 ms | Train 0.00s
+  [SingleSplitStump        ] Acc 0.9165 | F1-Macro 0.9034 | ROC-AUC 0.8840 | FPR 0.2286 | Latency 0.0378 ms | Train 0.01s
+  [RandomForest            ] Acc 0.9402 | F1-Macro 0.9326 | ROC-AUC 0.9872 | FPR 0.1492 | Latency 3.3450 ms | Train 0.40s
+  [XGBoost                 ] Acc 0.9402 | F1-Macro 0.9336 | ROC-AUC 0.9869 | FPR 0.1206 | Latency 0.1008 ms | Train 0.22s
+  [ClassicalMLP            ] Acc 0.9436 | F1-Macro 0.9365 | ROC-AUC 0.9833 | FPR 0.1429 | Latency 0.0315 ms | Train 0.55s
+
+==================================================================
+  BASELINE BENCHMARK 5/5  (seed=46)
+==================================================================
+[seed 46] train=3100 val=443 test=886 | model input dim=39
+  [MajorityClass(flag-all) ] Acc 0.6445 | F1-Macro 0.3919 | ROC-AUC 0.5000 | FPR 1.0000 | Latency 0.1448 ms | Train 0.00s
+  [SingleSplitStump        ] Acc 0.9131 | F1-Macro 0.8994 | ROC-AUC 0.8799 | FPR 0.2349 | Latency 0.0300 ms | Train 0.01s
+  [RandomForest            ] Acc 0.9391 | F1-Macro 0.9305 | ROC-AUC 0.9885 | FPR 0.1714 | Latency 1.7834 ms | Train 0.36s
+  [XGBoost                 ] Acc 0.9447 | F1-Macro 0.9381 | ROC-AUC 0.9892 | FPR 0.1302 | Latency 0.0918 ms | Train 0.12s
+  [ClassicalMLP            ] Acc 0.9255 | F1-Macro 0.9147 | ROC-AUC 0.9886 | FPR 0.2000 | Latency 0.0276 ms | Train 0.74s
+
+[Benchmark] Aggregated metrics -> /Users/yippilikhatwangmadhav/Desktop/Backup/hq-ids-029-audit/results/metrics.csv
+[Benchmark] Per-seed trials     -> /Users/yippilikhatwangmadhav/Desktop/Backup/hq-ids-029-audit/results/baselines_all_seeds.csv
+
+======================================================================
+  5-SEED AGGREGATED CLASSICAL BASELINE RESULTS
+======================================================================
+                  model  accuracy_mean  accuracy_std  f1_macro_mean  f1_macro_std  f1_weighted_mean  f1_weighted_std  roc_auc_mean  roc_auc_std  fpr_mean  fpr_std  latency_ms_mean  latency_ms_std
+MajorityClass(flag-all)       0.644470      0.000000       0.391901      0.000000          0.505137         0.000000      0.500000     0.000000  1.000000 0.000000         0.167296        0.030237
+       SingleSplitStump       0.912641      0.004415       0.898572      0.005505          0.909486         0.004786      0.878424     0.006128  0.240000 0.012213         0.053425        0.019766
+           RandomForest       0.931603      0.008801       0.922747      0.009754          0.930303         0.008868      0.983268     0.005398  0.166349 0.011793         3.750369        1.414530
+                XGBoost       0.932506      0.009624       0.925024      0.010520          0.931866         0.009629      0.982681     0.005330  0.133333 0.010766         0.196429        0.100150
+           ClassicalMLP       0.928442      0.008618       0.918713      0.010144          0.926836         0.008995      0.977439     0.008160  0.179683 0.024343         0.039192        0.013138
+
+[Step 4b] Running the HybridQNN 5-seed benchmark (appends the HybridQNN row to metrics.csv) ...
+          (run_baselines.py overwrites metrics.csv, so this MUST come after it)
+======================================================================
+Project HQ-IDS-029: Step 2 - Hybrid Quantum Neural Network Simulation
+======================================================================
+[Circuit Profiling] Building AngleEmbedding(4) + RealAmplitudes(4, reps=2, linear)
+[Circuit Profiling] Trained circuit (AngleEmbedding): depth 9 | CNOTs 6 | params 16 (4 data + 12 variational) | gates {'r': 16, 'cx': 6}
+[Circuit Profiling] Hardware reference (ZZFeatureMap): depth 18 | CNOTs 12 | params 16
+[Circuit Profiling] PennyLane/Qiskit <Z_i> parity: 2.153e-07
+[Dataset] Using all 5000 real flows (68.06% malicious), full 70/10/20 partitioning per seed
+
+==================================================================
+  HYBRID QNN 1/5  (seed=42)
+==================================================================
+[HybridQNN] Epoch  1/20 | Train Loss: 0.3456 | Val Loss: 0.2242
+[HybridQNN] Epoch  5/20 | Train Loss: 0.1638 | Val Loss: 0.2186
+[HybridQNN] Epoch 10/20 | Train Loss: 0.1572 | Val Loss: 0.2013
+[HybridQNN] Epoch 15/20 | Train Loss: 0.1470 | Val Loss: 0.2199
+[HybridQNN] Epoch 20/20 | Train Loss: 0.1523 | Val Loss: 0.1933
+  [seed 42] Acc 0.9266 | F1-Macro 0.9168 | ROC-AUC 0.9715 | FPR 0.1810 | Latency 3.3066 ms | Train 8.19s
+
+==================================================================
+  HYBRID QNN 2/5  (seed=43)
+==================================================================
+[HybridQNN] Epoch  1/20 | Train Loss: 0.4117 | Val Loss: 0.2799
+[HybridQNN] Epoch  5/20 | Train Loss: 0.1623 | Val Loss: 0.2123
+[HybridQNN] Epoch 10/20 | Train Loss: 0.1560 | Val Loss: 0.2480
+[HybridQNN] Epoch 15/20 | Train Loss: 0.1485 | Val Loss: 0.2027
+[HybridQNN] Epoch 20/20 | Train Loss: 0.1473 | Val Loss: 0.2210
+  [seed 43] Acc 0.9210 | F1-Macro 0.9106 | ROC-AUC 0.9692 | FPR 0.1841 | Latency 3.2401 ms | Train 8.87s
+
+==================================================================
+  HYBRID QNN 3/5  (seed=44)
+==================================================================
+[HybridQNN] Epoch  1/20 | Train Loss: 0.3819 | Val Loss: 0.2190
+[HybridQNN] Epoch  5/20 | Train Loss: 0.1752 | Val Loss: 0.1845
+[HybridQNN] Epoch 10/20 | Train Loss: 0.1575 | Val Loss: 0.1583
+[HybridQNN] Epoch 15/20 | Train Loss: 0.1494 | Val Loss: 0.2624
+[HybridQNN] Epoch 20/20 | Train Loss: 0.1518 | Val Loss: 0.1543
+  [seed 44] Acc 0.9289 | F1-Macro 0.9196 | ROC-AUC 0.9771 | FPR 0.1714 | Latency 3.2975 ms | Train 7.50s
+
+==================================================================
+  HYBRID QNN 4/5  (seed=45)
+==================================================================
+[HybridQNN] Epoch  1/20 | Train Loss: 0.3926 | Val Loss: 0.2595
+[HybridQNN] Epoch  5/20 | Train Loss: 0.1835 | Val Loss: 0.1950
+[HybridQNN] Epoch 10/20 | Train Loss: 0.1640 | Val Loss: 0.1887
+[HybridQNN] Epoch 15/20 | Train Loss: 0.1641 | Val Loss: 0.1874
+[HybridQNN] Epoch 20/20 | Train Loss: 0.1543 | Val Loss: 0.2031
+  [seed 45] Acc 0.9334 | F1-Macro 0.9254 | ROC-AUC 0.9809 | FPR 0.1492 | Latency 3.4303 ms | Train 7.62s
+
+==================================================================
+  HYBRID QNN 5/5  (seed=46)
+==================================================================
+[HybridQNN] Epoch  1/20 | Train Loss: 0.3981 | Val Loss: 0.2660
+[HybridQNN] Epoch  5/20 | Train Loss: 0.1783 | Val Loss: 0.1457
+[HybridQNN] Epoch 10/20 | Train Loss: 0.1653 | Val Loss: 0.1510
+[HybridQNN] Epoch 15/20 | Train Loss: 0.1656 | Val Loss: 0.1351
+[HybridQNN] Epoch 20/20 | Train Loss: 0.1598 | Val Loss: 0.1573
+  [seed 46] Acc 0.9244 | F1-Macro 0.9133 | ROC-AUC 0.9833 | FPR 0.2032 | Latency 3.3615 ms | Train 7.66s
+
+[Results] Per-seed hybrid runs -> /Users/yippilikhatwangmadhav/Desktop/Backup/hq-ids-029-audit/results/hybrid_all_seeds.csv
+[Results] Combined benchmark table -> /Users/yippilikhatwangmadhav/Desktop/Backup/hq-ids-029-audit/results/metrics.csv
+
+======================================================================
+  5-SEED AGGREGATED HYBRID QNN RESULTS
+======================================================================
+    model  n_features  accuracy_mean  accuracy_std  f1_macro_mean  f1_macro_std  f1_weighted_mean  f1_weighted_std  roc_auc_mean  roc_auc_std  fpr_mean  fpr_std  latency_ms_mean  latency_ms_std  circuit_depth  cnot_count  num_parameters  reference_depth  reference_cnot_count
+HybridQNN          39       0.926862      0.004681       0.917126      0.005731          0.925331         0.004998      0.976396     0.006009  0.177778 0.019698         3.327204        0.071907              9           6              16               18                    12
+
+[Step 5] Running QML comparison benchmark ...
+================================================================================
+HQ-IDS-029: MASTER MULTI-PARADIGM QML BENCHMARK SUITE
+Variational (VQC) vs. Convolutional (QCNN) vs. Kernel (QSVM) vs. Baselines
+================================================================================
+Loaded dataset: 5000 flows, seeds: [42, 43, 44, 45, 46]
+
+--- [Seed 42 (1/5)] Generating Stratified Partitions ---
+[42] Fitting 1/7: XGBoost...
+[42] Fitting 2/7: Random Forest...
+[42] Fitting 3/7: Depth-Matched Classical MLP (39->16->4->2)...
+[42] Fitting 4/7: Hybrid VQC...
+[42] Fitting 5/7: Hybrid QCNN (Conv + Pooling)...
+[42] Fitting 6/7: QSVM (Autoencoder Caching + Quantum Kernel)...
+[42] Fitting 7/7: Control A (Quantum Bypassed)...
+
+--- [Seed 43 (2/5)] Generating Stratified Partitions ---
+[43] Fitting 1/7: XGBoost...
+[43] Fitting 2/7: Random Forest...
+[43] Fitting 3/7: Depth-Matched Classical MLP (39->16->4->2)...
+[43] Fitting 4/7: Hybrid VQC...
+[43] Fitting 5/7: Hybrid QCNN (Conv + Pooling)...
+[43] Fitting 6/7: QSVM (Autoencoder Caching + Quantum Kernel)...
+[43] Fitting 7/7: Control A (Quantum Bypassed)...
+
+--- [Seed 44 (3/5)] Generating Stratified Partitions ---
+[44] Fitting 1/7: XGBoost...
+[44] Fitting 2/7: Random Forest...
+[44] Fitting 3/7: Depth-Matched Classical MLP (39->16->4->2)...
+[44] Fitting 4/7: Hybrid VQC...
+[44] Fitting 5/7: Hybrid QCNN (Conv + Pooling)...
+[44] Fitting 6/7: QSVM (Autoencoder Caching + Quantum Kernel)...
+[44] Fitting 7/7: Control A (Quantum Bypassed)...
+
+--- [Seed 45 (4/5)] Generating Stratified Partitions ---
+[45] Fitting 1/7: XGBoost...
+[45] Fitting 2/7: Random Forest...
+[45] Fitting 3/7: Depth-Matched Classical MLP (39->16->4->2)...
+[45] Fitting 4/7: Hybrid VQC...
+[45] Fitting 5/7: Hybrid QCNN (Conv + Pooling)...
+[45] Fitting 6/7: QSVM (Autoencoder Caching + Quantum Kernel)...
+[45] Fitting 7/7: Control A (Quantum Bypassed)...
+
+--- [Seed 46 (5/5)] Generating Stratified Partitions ---
+[46] Fitting 1/7: XGBoost...
+[46] Fitting 2/7: Random Forest...
+[46] Fitting 3/7: Depth-Matched Classical MLP (39->16->4->2)...
+[46] Fitting 4/7: Hybrid VQC...
+[46] Fitting 5/7: Hybrid QCNN (Conv + Pooling)...
+[46] Fitting 6/7: QSVM (Autoencoder Caching + Quantum Kernel)...
+[46] Fitting 7/7: Control A (Quantum Bypassed)...
+
+Saved full per-seed results to: /Users/yippilikhatwangmadhav/Desktop/Backup/hq-ids-029-audit/results/qml_comparison_results.csv
+Saved summary JSON to: /Users/yippilikhatwangmadhav/Desktop/Backup/hq-ids-029-audit/results/qml_comparison_summary.json
+
+===============================================================================================
+Model                  | Accuracy          | Macro F1          | FPR               | Latency (ms)   
+-----------------------------------------------------------------------------------------------
+XGBoost                | 0.9325 +/- 0.0096 | 0.9250 +/- 0.0105 | 0.1333 +/- 0.0108 | 0.0946 +/- 0.0046
+Random Forest          | 0.9316 +/- 0.0088 | 0.9227 +/- 0.0098 | 0.1663 +/- 0.0118 | 1.8813 +/- 0.2872
+Classical MLP          | 0.9284 +/- 0.0086 | 0.9187 +/- 0.0101 | 0.1797 +/- 0.0243 | 0.0336 +/- 0.0142
+Hybrid VQC             | 0.9269 +/- 0.0047 | 0.9171 +/- 0.0057 | 0.1778 +/- 0.0197 | 4.1735 +/- 2.4024
+Hybrid QCNN            | 0.9289 +/- 0.0112 | 0.9199 +/- 0.0128 | 0.1644 +/- 0.0249 | 5.6958 +/- 0.8728
+QSVM (Kernel)          | 0.9203 +/- 0.0046 | 0.9078 +/- 0.0056 | 0.2229 +/- 0.0115 | 0.6831 +/- 0.0408
+Control A (Bypassed)   | 0.9275 +/- 0.0086 | 0.9183 +/- 0.0094 | 0.1689 +/- 0.0174 | 0.0332 +/- 0.0007
+===============================================================================================
+Generated publication comparison figure: /Users/yippilikhatwangmadhav/Desktop/Backup/hq-ids-029-audit/results/figures/qml_architecture_comparison.png
+
+[Step 6] Running ablation and NISQ noise / M3 mitigation study ...
+======================================================================
+Project HQ-IDS-029: Step 3 - Ablation & True Aer NISQ Simulation
+======================================================================
+[Aer] shots=1024 | depolarizing p1=0.001, p2=0.01 | readout p=0.03
+[M3]  assignment matrix (16, 16), condition number 1.2808
+[Aer] Replaying up to 1000 test-set flows per seed, 3 conditions
+
+==================================================================
+  ABLATION + NISQ 1/5  (seed=42)
+==================================================================
+  [Full_HybridQNN             ] Acc 0.9266 | F1-Macro 0.9168 | ROC-AUC 0.9715 | FPR 0.1810 | 8.8s
+  [Control_A_Quantum_Bypassed ] Acc 0.9210 | F1-Macro 0.9117 | ROC-AUC 0.9748 | FPR 0.1619 | 0.5s
+  [Control_B_Quantum_Frozen   ] Acc 0.9289 | F1-Macro 0.9189 | ROC-AUC 0.9724 | FPR 0.1873 | 5.7s
+  [Aer] 886 flows x 3 conditions @ 1024 shots in 4.65s | Acc nois 0.9289 -> noisy 0.9300 -> M3 0.9312 | |d<Z>| noisy-analytic 0.0664 -> M3-analytic 0.0322
+
+==================================================================
+  ABLATION + NISQ 2/5  (seed=43)
+==================================================================
+  [Full_HybridQNN             ] Acc 0.9210 | F1-Macro 0.9106 | ROC-AUC 0.9692 | FPR 0.1841 | 6.8s
+  [Control_A_Quantum_Bypassed ] Acc 0.9187 | F1-Macro 0.9090 | ROC-AUC 0.9718 | FPR 0.1683 | 0.5s
+  [Control_B_Quantum_Frozen   ] Acc 0.9131 | F1-Macro 0.9029 | ROC-AUC 0.9720 | FPR 0.1714 | 5.6s
+  [Aer] 886 flows x 3 conditions @ 1024 shots in 4.21s | Acc nois 0.9221 -> noisy 0.9221 -> M3 0.9221 | |d<Z>| noisy-analytic 0.0771 -> M3-analytic 0.0367
+
+==================================================================
+  ABLATION + NISQ 3/5  (seed=44)
+==================================================================
+  [Full_HybridQNN             ] Acc 0.9289 | F1-Macro 0.9196 | ROC-AUC 0.9771 | FPR 0.1714 | 8.1s
+  [Control_A_Quantum_Bypassed ] Acc 0.9266 | F1-Macro 0.9160 | ROC-AUC 0.9711 | FPR 0.1968 | 0.6s
+  [Control_B_Quantum_Frozen   ] Acc 0.9357 | F1-Macro 0.9288 | ROC-AUC 0.9759 | FPR 0.1206 | 9.6s
+  [Aer] 886 flows x 3 conditions @ 1024 shots in 5.06s | Acc nois 0.9278 -> noisy 0.9312 -> M3 0.9300 | |d<Z>| noisy-analytic 0.0650 -> M3-analytic 0.0339
+
+==================================================================
+  ABLATION + NISQ 4/5  (seed=45)
+==================================================================
+  [Full_HybridQNN             ] Acc 0.9334 | F1-Macro 0.9254 | ROC-AUC 0.9809 | FPR 0.1492 | 8.6s
+  [Control_A_Quantum_Bypassed ] Acc 0.9402 | F1-Macro 0.9326 | ROC-AUC 0.9802 | FPR 0.1492 | 0.6s
+  [Control_B_Quantum_Frozen   ] Acc 0.9345 | F1-Macro 0.9261 | ROC-AUC 0.9813 | FPR 0.1619 | 7.6s
+  [Aer] 886 flows x 3 conditions @ 1024 shots in 4.64s | Acc nois 0.9334 -> noisy 0.9334 -> M3 0.9323 | |d<Z>| noisy-analytic 0.0726 -> M3-analytic 0.0337
+
+==================================================================
+  ABLATION + NISQ 5/5  (seed=46)
+==================================================================
+  [Full_HybridQNN             ] Acc 0.9244 | F1-Macro 0.9133 | ROC-AUC 0.9833 | FPR 0.2032 | 10.6s
+  [Control_A_Quantum_Bypassed ] Acc 0.9312 | F1-Macro 0.9222 | ROC-AUC 0.9879 | FPR 0.1683 | 0.5s
+  [Control_B_Quantum_Frozen   ] Acc 0.9278 | F1-Macro 0.9172 | ROC-AUC 0.9871 | FPR 0.1968 | 6.2s
+  [Aer] 886 flows x 3 conditions @ 1024 shots in 4.30s | Acc nois 0.9255 -> noisy 0.9266 -> M3 0.9266 | |d<Z>| noisy-analytic 0.0710 -> M3-analytic 0.0326
+
+[Results] Ablation (15 rows) -> /Users/yippilikhatwangmadhav/Desktop/Backup/hq-ids-029-audit/results/ablation_results.csv
+[Results] NISQ noise (5 rows) -> /Users/yippilikhatwangmadhav/Desktop/Backup/hq-ids-029-audit/results/noise_results.csv
+
+======================================================================
+  ABLATION SUMMARY (mean +/- sd across seeds)
+======================================================================
+                            Accuracy            Macro_F1             ROC_AUC                 FPR          
+                                mean       std      mean       std      mean       std      mean       std
+Model                                                                                                     
+Control_A_Quantum_Bypassed  0.927540  0.008573  0.918288  0.009431  0.977138  0.007009  0.168889  0.017446
+Control_B_Quantum_Frozen    0.927991  0.009008  0.918782  0.010099  0.977758  0.006401  0.167619  0.029560
+Full_HybridQNN              0.926862  0.004681  0.917126  0.005731  0.976396  0.006009  0.177778  0.019698
+
+======================================================================
+  NISQ AER SUMMARY (mean +/- sd across seeds)
+======================================================================
+                                mean       std
+Noiseless_Accuracy          0.927540  0.004178
+Noisy_Accuracy              0.928668  0.004400
+Mitigated_Accuracy          0.928442  0.004116
+Noiseless_F1                0.917911  0.005119
+Noisy_F1                    0.919155  0.005247
+Mitigated_F1                0.918917  0.004896
+Noisy_vs_Noiseless_MAE      0.072461  0.004331
+Mitigated_vs_Noiseless_MAE  0.037379  0.001321
+
+[Step 7/8] SKIPPED: data/aligned_data_manifest.json is absent or field_semantics_verified is not true. The aligned UNSW/CIC CSVs have
+           no generating code or verified field semantics (see data/ALIGNED_DATA_PROVENANCE.md);
+           the RFF-surrogate and cross-dataset claims are therefore withdrawn, not reproduced.
+
+[Step 9] Running zero-day anomaly benchmark ...
+================================================================================
+PROJECT HQ-IDS-029: PHASE 3 ZERO-DAY UNSUPERVISED ANOMALY DETECTION BENCHMARK
+Seeds: [42, 43, 44, 45, 46] | Paradigms: Classical Autoencoder, Quantum Autoencoder, Hybrid Ensemble
+================================================================================
+
+[Seed 42 (1/5)] Initializing Zero-Day Data Partition...
+[DataLoader] Ingesting real flow dataset from: ./data/real_flows.csv
+  Train: 1100 Benign flows | Val: 300 (Benign + Exploits)
+  Test: 1651 flows (Benign + Unseen Zero-Days: ['DoS', 'Reconnaissance', 'Fuzzers', 'Analysis', 'Backdoor', 'Shellcode', 'Worms'])
+  Training Classical Autoencoder (39 -> 16 -> 4 -> 16 -> 39)...
+  CAE Train Complete (1.0s) | Final Loss: 0.53983
+    CAE Test: ROC-AUC=0.6157 | PR-AUC=0.8466 | Recall=0.0491 | FPR=0.0173 | F1-Macro=0.2234
+  Training Quantum Autoencoder (Romero et al. 4-Qubit Compression)...
+  QAE Train Complete (58.6s) | Final Infidelity: 0.42793 | Mean P(|00>): 0.5721
+    QAE Test: ROC-AUC=0.5637 | PR-AUC=0.7947 | Recall=0.0322 | FPR=0.0663 | F1-Macro=0.1983
+    HYB Test: ROC-AUC=0.5941 | PR-AUC=0.8365 | Recall=0.0606 | FPR=0.0231 | F1-Macro=0.2342
+
+[Seed 43 (2/5)] Initializing Zero-Day Data Partition...
+[DataLoader] Ingesting real flow dataset from: ./data/real_flows.csv
+  Train: 1100 Benign flows | Val: 300 (Benign + Exploits)
+  Test: 1651 flows (Benign + Unseen Zero-Days: ['DoS', 'Reconnaissance', 'Fuzzers', 'Analysis', 'Backdoor', 'Shellcode', 'Worms'])
+  Training Classical Autoencoder (39 -> 16 -> 4 -> 16 -> 39)...
+  CAE Train Complete (0.3s) | Final Loss: 0.53980
+    CAE Test: ROC-AUC=0.6683 | PR-AUC=0.8574 | Recall=0.0767 | FPR=0.0519 | F1-Macro=0.2453
+  Training Quantum Autoencoder (Romero et al. 4-Qubit Compression)...
+  QAE Train Complete (82.6s) | Final Infidelity: 0.42229 | Mean P(|00>): 0.5777
+    QAE Test: ROC-AUC=0.8322 | PR-AUC=0.9157 | Recall=0.1779 | FPR=0.0663 | F1-Macro=0.3347
+    HYB Test: ROC-AUC=0.8315 | PR-AUC=0.9256 | Recall=0.1373 | FPR=0.0490 | F1-Macro=0.3025
+
+[Seed 44 (3/5)] Initializing Zero-Day Data Partition...
+[DataLoader] Ingesting real flow dataset from: ./data/real_flows.csv
+  Train: 1100 Benign flows | Val: 300 (Benign + Exploits)
+  Test: 1651 flows (Benign + Unseen Zero-Days: ['DoS', 'Reconnaissance', 'Fuzzers', 'Analysis', 'Backdoor', 'Shellcode', 'Worms'])
+  Training Classical Autoencoder (39 -> 16 -> 4 -> 16 -> 39)...
+  CAE Train Complete (0.3s) | Final Loss: 0.50619
+    CAE Test: ROC-AUC=0.6964 | PR-AUC=0.8750 | Recall=0.0606 | FPR=0.0346 | F1-Macro=0.2323
+  Training Quantum Autoencoder (Romero et al. 4-Qubit Compression)...
+  QAE Train Complete (68.5s) | Final Infidelity: 0.30462 | Mean P(|00>): 0.6954
+    QAE Test: ROC-AUC=0.8192 | PR-AUC=0.8967 | Recall=0.1097 | FPR=0.0922 | F1-Macro=0.2695
+    HYB Test: ROC-AUC=0.8346 | PR-AUC=0.9281 | Recall=0.1733 | FPR=0.0432 | F1-Macro=0.3352
+
+[Seed 45 (4/5)] Initializing Zero-Day Data Partition...
+[DataLoader] Ingesting real flow dataset from: ./data/real_flows.csv
+  Train: 1100 Benign flows | Val: 300 (Benign + Exploits)
+  Test: 1651 flows (Benign + Unseen Zero-Days: ['DoS', 'Reconnaissance', 'Fuzzers', 'Analysis', 'Backdoor', 'Shellcode', 'Worms'])
+  Training Classical Autoencoder (39 -> 16 -> 4 -> 16 -> 39)...
+  CAE Train Complete (0.3s) | Final Loss: 0.55735
+    CAE Test: ROC-AUC=0.7150 | PR-AUC=0.8816 | Recall=0.0882 | FPR=0.0375 | F1-Macro=0.2589
+  Training Quantum Autoencoder (Romero et al. 4-Qubit Compression)...
+  QAE Train Complete (63.6s) | Final Infidelity: 0.46958 | Mean P(|00>): 0.5304
+    QAE Test: ROC-AUC=0.5966 | PR-AUC=0.7676 | Recall=0.0031 | FPR=0.0461 | F1-Macro=0.1704
+    HYB Test: ROC-AUC=0.6899 | PR-AUC=0.8843 | Recall=0.2339 | FPR=0.0576 | F1-Macro=0.3827
+
+[Seed 46 (5/5)] Initializing Zero-Day Data Partition...
+[DataLoader] Ingesting real flow dataset from: ./data/real_flows.csv
+  Train: 1100 Benign flows | Val: 300 (Benign + Exploits)
+  Test: 1651 flows (Benign + Unseen Zero-Days: ['DoS', 'Reconnaissance', 'Fuzzers', 'Analysis', 'Backdoor', 'Shellcode', 'Worms'])
+  Training Classical Autoencoder (39 -> 16 -> 4 -> 16 -> 39)...
+  CAE Train Complete (0.3s) | Final Loss: 0.53150
+    CAE Test: ROC-AUC=0.6750 | PR-AUC=0.8591 | Recall=0.0613 | FPR=0.0519 | F1-Macro=0.2302
+  Training Quantum Autoencoder (Romero et al. 4-Qubit Compression)...
+  QAE Train Complete (64.7s) | Final Infidelity: 0.42991 | Mean P(|00>): 0.5701
+    QAE Test: ROC-AUC=0.6078 | PR-AUC=0.7754 | Recall=0.0046 | FPR=0.0836 | F1-Macro=0.1665
+    HYB Test: ROC-AUC=0.6402 | PR-AUC=0.8572 | Recall=0.0844 | FPR=0.0288 | F1-Macro=0.2567
+
+================================================================================
+PHASE 3 ZERO-DAY BENCHMARK SUMMARY (5-Seed Mean ± Std):
+================================================================================
+[ClassicalAutoencoder]
+  ROC-AUC:   0.6741 ± 0.0335
+  PR-AUC:    0.8639 ± 0.0127
+  Recall:    0.0672 ± 0.0137 (Zero-Day Detection Rate)
+  FPR:       0.0386 ± 0.0128
+  Macro-F1:  0.2380 ± 0.0126
+  Train Time:0.4s
+  Zero-Day Detection Breakdown:
+    - Analysis       : 5.0% ± 1.5% (n=52)
+    - Backdoor       : 10.7% ± 1.1% (n=56)
+    - DoS            : 6.7% ± 1.4% (n=318)
+    - Fuzzers        : 8.7% ± 2.0% (n=545)
+    - Reconnaissance : 3.5% ± 0.5% (n=296)
+    - Shellcode      : 0.0% ± 0.0% (n=32)
+    - Worms          : 4.0% ± 8.0% (n=5)
+    - Normal (FPR)  : 3.9%
+
+[QuantumAutoencoder]
+  ROC-AUC:   0.6839 ± 0.1168
+  PR-AUC:    0.8300 ± 0.0631
+  Recall:    0.0655 ± 0.0683 (Zero-Day Detection Rate)
+  FPR:       0.0709 ± 0.0160
+  Macro-F1:  0.2279 ± 0.0650
+  Train Time:67.6s
+  Zero-Day Detection Breakdown:
+    - Analysis       : 6.9% ± 7.9% (n=52)
+    - Backdoor       : 7.9% ± 6.0% (n=56)
+    - DoS            : 6.0% ± 5.7% (n=318)
+    - Fuzzers        : 7.6% ± 9.3% (n=545)
+    - Reconnaissance : 5.2% ± 6.3% (n=296)
+    - Shellcode      : 3.1% ± 6.2% (n=32)
+    - Worms          : 12.0% ± 16.0% (n=5)
+    - Normal (FPR)  : 7.1%
+
+[HybridEnsemble]
+  ROC-AUC:   0.7181 ± 0.0987
+  PR-AUC:    0.8863 ± 0.0364
+  Recall:    0.1379 ± 0.0622 (Zero-Day Detection Rate)
+  FPR:       0.0403 ± 0.0128
+  Macro-F1:  0.3023 ± 0.0534
+  Train Time:68.0s
+  Zero-Day Detection Breakdown:
+    - Analysis       : 8.1% ± 2.8% (n=52)
+    - Backdoor       : 13.2% ± 2.7% (n=56)
+    - DoS            : 11.9% ± 4.1% (n=318)
+    - Fuzzers        : 13.4% ± 5.0% (n=545)
+    - Reconnaissance : 16.5% ± 12.3% (n=296)
+    - Shellcode      : 20.6% ± 18.2% (n=32)
+    - Worms          : 36.0% ± 19.6% (n=5)
+    - Normal (FPR)  : 4.0%
+
+Generating Publication Figures...
+  Saved figure: results/figures/reconstruction_loss_distribution.png
+  Saved figure: results/figures/zeroday_roc_curve.png
+  Saved figure: results/figures/zeroday_detection_by_category.png
+Benchmark complete. Artifacts saved to results/.
+
+[Step 10] Running stress tests (30 seeds) ...
+======================================================================
+Project HQ-IDS-029: Commencing 5-Pillar Diagnostic Stress-Test Battery
+======================================================================
+
+======================================================================
+TEST 1: Leakage Screening + Label-Shuffling Negative Control
+======================================================================
+  [Shuffles]            : K=10
+  [Raw Test Accuracy]   : 0.6439 (Base class prior: 0.6445)
+  [Balanced Accuracy]   : mean 0.4996, max 0.5000 (chance = 0.5000)
+  [ROC-AUC]             : mean 0.5171 +/- 0.0546 SE (per-shuffle range 0.229-0.710; chance = 0.5, individual runs scatter widely)
+  [Top single-feature AUC] : ct_state_ttl=0.887, sttl=0.880, dload=0.871, dmean=0.807, dpkts=0.770
+
+======================================================================
+TEST 2: Expanded Statistical Significance (30-Seed Protocol, Seeds 100-129)
+======================================================================
+  Progress: 05/30 seeds | Full: 0.9187 | Bypassed: 0.9153 | Frozen: 0.9052
+  Progress: 10/30 seeds | Full: 0.9357 | Bypassed: 0.9323 | Frozen: 0.9334
+  Progress: 15/30 seeds | Full: 0.9176 | Bypassed: 0.9120 | Frozen: 0.9142
+  Progress: 20/30 seeds | Full: 0.9379 | Bypassed: 0.9391 | Frozen: 0.9368
+  Progress: 25/30 seeds | Full: 0.9368 | Bypassed: 0.9323 | Frozen: 0.9312
+  Progress: 30/30 seeds | Full: 0.9312 | Bypassed: 0.9289 | Frozen: 0.9323
+  Saved 30-seed results to /Users/yippilikhatwangmadhav/Desktop/Backup/hq-ids-029-audit/results/stress_30seeds.csv
+
+  [30-Seed Statistical Analysis]
+  Full QNN Accuracy     : 0.9267 +/- 0.0082
+  Bypassed Accuracy     : 0.9266 +/- 0.0089
+  Frozen Accuracy       : 0.9269 +/- 0.0089
+  Full vs Bypassed      : p-value = 8.6647e-01, Cohen's d = 0.031
+  Full vs Frozen        : p-value = 8.6573e-01, Cohen's d = -0.031
+
+======================================================================
+TEST 3: Feature Permutation Importance Analysis
+======================================================================
+  Baseline Test Accuracy: 0.9233
+  Top 5 Most Critical Flow Features:
+    1. swin                 | delta Acc = -10.16% (Acc drops to 0.8217)
+    2. sttl                 | delta Acc = -9.37% (Acc drops to 0.8296)
+    3. dttl                 | delta Acc = -9.03% (Acc drops to 0.8330)
+    4. ct_state_ttl         | delta Acc = -7.79% (Acc drops to 0.8454)
+    5. ct_dst_sport_ltm     | delta Acc = -7.45% (Acc drops to 0.8488)
+
+======================================================================
+TEST 4: Latent Bottleneck Capacity Sweep (d in [2, 3, 4, 6, 8])
+======================================================================
+  Dimension d=2: Classical MLP Acc = 0.9244 (F1 0.9130) | Hybrid QNN Acc = 0.9153 (F1 0.9053)
+  Dimension d=3: Classical MLP Acc = 0.9210 (F1 0.9091) | Hybrid QNN Acc = 0.9221 (F1 0.9123)
+  Dimension d=4: Classical MLP Acc = 0.9221 (F1 0.9117) | Hybrid QNN Acc = 0.9233 (F1 0.9129)
+  Dimension d=6: Classical MLP Acc = 0.9199 (F1 0.9093) | Hybrid QNN Acc = 0.9187 (F1 0.9079)
+  Dimension d=8: Classical MLP Acc = 0.9221 (F1 0.9112) | Hybrid QNN Acc = 0.9233 (F1 0.9127)
+  Saved capacity sweep plot to /Users/yippilikhatwangmadhav/Desktop/Backup/hq-ids-029-audit/results/figures/bottleneck_capacity_sweep.png
+
+======================================================================
+TEST 5: Adversarial Evasion & Aggressive Readout Noise Stressing
+======================================================================
+  --- FGSM Adversarial Robustness ---
+    epsilon = 0.00 | QNN Acc = 0.9233 | MLP Acc = 0.9221 | Delta = +0.11%
+    epsilon = 0.01 | QNN Acc = 0.9221 | MLP Acc = 0.9221 | Delta = +0.00%
+    epsilon = 0.05 | QNN Acc = 0.9199 | MLP Acc = 0.9187 | Delta = +0.11%
+    epsilon = 0.10 | QNN Acc = 0.9097 | MLP Acc = 0.9097 | Delta = +0.00%
+
+  --- Aggressive Readout Noise Stressing (AerSimulator) ---
+    p_readout = 0.01 | cond(M) =   1.08 | Noisy Acc = 0.9350 | M3 Mitigated Acc = 0.9350 | Gain = +0.00%
+    p_readout = 0.03 | cond(M) =   1.28 | Noisy Acc = 0.9350 | M3 Mitigated Acc = 0.9350 | Gain = +0.00%
+    p_readout = 0.05 | cond(M) =   1.52 | Noisy Acc = 0.9350 | M3 Mitigated Acc = 0.9350 | Gain = +0.00%
+    p_readout = 0.10 | cond(M) =   2.44 | Noisy Acc = 0.9400 | M3 Mitigated Acc = 0.9400 | Gain = +0.00%
+
+======================================================================
+5-PILLAR DIAGNOSTIC STRESS-TEST COMPLETE
+Total Runtime : 391.01s
+Report JSON   : /Users/yippilikhatwangmadhav/Desktop/Backup/hq-ids-029-audit/results/stress_test_report.json
+30-Seed CSV   : /Users/yippilikhatwangmadhav/Desktop/Backup/hq-ids-029-audit/results/stress_30seeds.csv
+======================================================================
+
+[Step 11] Running multiclass benchmark ...
+=====================================================================================
+HQ-IDS-029: PHASE 2 - MULTI-CLASS THREAT TAXONOMY BENCHMARK
+10-Class UNSW-NB15 Triage across Classical, Variational, Convolutional & Kernel QML
+=====================================================================================
+Loaded dataset: 5000 flows, seeds: [42, 43, 44, 45, 46]
+
+--- [Seed 42 (1/5)] Multi-Class Stratified Partitioning ---
+Split sizes: Train=3100, Val=443, Test=886
+[42] Model 1/7: XGBoost (10-class multi:softprob)...
+[42] Model 2/7: Random Forest (10-class)...
+[42] Model 3/7: Classical MLP (39->16->4->10 with Focal Loss)...
+[42] Model 4/7: Hybrid VQC Mode B (16 Bitstring Probs -> 10 Logits)...
+[42] Model 5/7: Hybrid VQC Mode A (4 Pauli-Z Expectations -> 10 Logits)...
+[42] Model 6/7: Hybrid QCNN (2 Active Qubits -> 10 Logits)...
+[42] Model 7/7: QSVM (Autoencoder Caching + Multi-Class OVR Kernel)...
+
+--- [Seed 43 (2/5)] Multi-Class Stratified Partitioning ---
+Split sizes: Train=3100, Val=443, Test=886
+[43] Model 1/7: XGBoost (10-class multi:softprob)...
+[43] Model 2/7: Random Forest (10-class)...
+[43] Model 3/7: Classical MLP (39->16->4->10 with Focal Loss)...
+[43] Model 4/7: Hybrid VQC Mode B (16 Bitstring Probs -> 10 Logits)...
+[43] Model 5/7: Hybrid VQC Mode A (4 Pauli-Z Expectations -> 10 Logits)...
+[43] Model 6/7: Hybrid QCNN (2 Active Qubits -> 10 Logits)...
+[43] Model 7/7: QSVM (Autoencoder Caching + Multi-Class OVR Kernel)...
+
+--- [Seed 44 (3/5)] Multi-Class Stratified Partitioning ---
+Split sizes: Train=3100, Val=443, Test=886
+[44] Model 1/7: XGBoost (10-class multi:softprob)...
+[44] Model 2/7: Random Forest (10-class)...
+[44] Model 3/7: Classical MLP (39->16->4->10 with Focal Loss)...
+[44] Model 4/7: Hybrid VQC Mode B (16 Bitstring Probs -> 10 Logits)...
+[44] Model 5/7: Hybrid VQC Mode A (4 Pauli-Z Expectations -> 10 Logits)...
+[44] Model 6/7: Hybrid QCNN (2 Active Qubits -> 10 Logits)...
+[44] Model 7/7: QSVM (Autoencoder Caching + Multi-Class OVR Kernel)...
+
+--- [Seed 45 (4/5)] Multi-Class Stratified Partitioning ---
+Split sizes: Train=3100, Val=443, Test=886
+[45] Model 1/7: XGBoost (10-class multi:softprob)...
+[45] Model 2/7: Random Forest (10-class)...
+[45] Model 3/7: Classical MLP (39->16->4->10 with Focal Loss)...
+[45] Model 4/7: Hybrid VQC Mode B (16 Bitstring Probs -> 10 Logits)...
+[45] Model 5/7: Hybrid VQC Mode A (4 Pauli-Z Expectations -> 10 Logits)...
+[45] Model 6/7: Hybrid QCNN (2 Active Qubits -> 10 Logits)...
+[45] Model 7/7: QSVM (Autoencoder Caching + Multi-Class OVR Kernel)...
+
+--- [Seed 46 (5/5)] Multi-Class Stratified Partitioning ---
+Split sizes: Train=3100, Val=443, Test=886
+[46] Model 1/7: XGBoost (10-class multi:softprob)...
+[46] Model 2/7: Random Forest (10-class)...
+[46] Model 3/7: Classical MLP (39->16->4->10 with Focal Loss)...
+[46] Model 4/7: Hybrid VQC Mode B (16 Bitstring Probs -> 10 Logits)...
+[46] Model 5/7: Hybrid VQC Mode A (4 Pauli-Z Expectations -> 10 Logits)...
+[46] Model 6/7: Hybrid QCNN (2 Active Qubits -> 10 Logits)...
+[46] Model 7/7: QSVM (Autoencoder Caching + Multi-Class OVR Kernel)...
+
+Saved Multi-Class Summary JSON to: /Users/yippilikhatwangmadhav/Desktop/Backup/hq-ids-029-audit/results/multiclass_summary.json
+
+=========================================================================================================
+Model Paradigm             | Accuracy          | Macro F1          | Weighted F1       | Latency (ms)   
+---------------------------------------------------------------------------------------------------------
+XGBoost                    | 0.7995 +/- 0.0070 | 0.4911 +/- 0.0257 | 0.7890 +/- 0.0083 | 0.3079 +/- 0.0502
+Random Forest              | 0.7968 +/- 0.0056 | 0.4555 +/- 0.0167 | 0.7790 +/- 0.0055 | 2.5039 +/- 0.1937
+Classical MLP              | 0.5975 +/- 0.0473 | 0.3303 +/- 0.0393 | 0.6419 +/- 0.0457 | 0.0414 +/- 0.0067
+Hybrid VQC (Bitstrings)    | 0.6169 +/- 0.0247 | 0.3419 +/- 0.0214 | 0.6588 +/- 0.0289 | 4.1992 +/- 0.8588
+Hybrid VQC (Expectations)  | 0.5731 +/- 0.0340 | 0.3085 +/- 0.0265 | 0.6179 +/- 0.0327 | 4.3046 +/- 0.3330
+Hybrid QCNN                | 0.5801 +/- 0.0344 | 0.3068 +/- 0.0192 | 0.6114 +/- 0.0326 | 7.5257 +/- 0.8681
+QSVM (Kernel)              | 0.7151 +/- 0.0123 | 0.3290 +/- 0.0178 | 0.6933 +/- 0.0159 | 1.0538 +/- 0.2903
+=========================================================================================================
+Generated confusion matrix figure: /Users/yippilikhatwangmadhav/Desktop/Backup/hq-ids-029-audit/results/figures/multiclass_confusion_matrix.png
+Generated per-class F1 figure: /Users/yippilikhatwangmadhav/Desktop/Backup/hq-ids-029-audit/results/figures/per_class_f1_breakdown.png
+
+[Step 12] Running Phase 4 CSV setup-header proxy ...
+Saved leakage-safe Phase 4 results for 35 runs to /Users/yippilikhatwangmadhav/Desktop/Backup/hq-ids-029-audit/results
+
+[Step 13] Official-test-set held-out evaluation (all models, 5 seeds) ...
+[Partitions] {
+ "sample_rows": 5000,
+ "sample_unique_rows": 4429,
+ "train_pool_rows": 4241,
+ "train_attack_rate": 0.6368780947889648,
+ "official_test_rows": 82332,
+ "official_test_attack_rate": 0.5506000097167566,
+ "test_rows_after_overlap_removal": 80717,
+ "test_rows_final": 80717,
+ "test_attack_rate": 0.5452754686125599,
+ "max_test_subsample": 0,
+ "within_test_deduplicated": false,
+ "max_train_per_seed": 0
+}
+
+[seed 42] train=3816 val=425 test=80717 dim=39
+  [Majority    ] acc 0.5453 bal-acc 0.5000 AUC 0.5000 MCC 0.0000 FPR 1.0000 (0.1s)
+  [Stump       ] acc 0.7624 bal-acc 0.7389 AUC 0.7389 MCC 0.5757 FPR 0.5210 (0.1s)
+  [RandomForest] acc 0.8334 bal-acc 0.8178 AUC 0.9715 MCC 0.6915 FPR 0.3549 (1.4s)
+  [XGBoost     ] acc 0.8557 bal-acc 0.8432 AUC 0.9758 MCC 0.7266 FPR 0.2953 (0.6s)
+  [ClassicalMLP] acc 0.8156 bal-acc 0.7978 AUC 0.9544 MCC 0.6630 FPR 0.3984 (3.2s)
+[HybridQNN] Epoch  1/20 | Train Loss: 0.3123 | Val Loss: 0.2308
+[HybridQNN] Epoch  5/20 | Train Loss: 0.1702 | Val Loss: 0.2067
+[HybridQNN] Epoch 10/20 | Train Loss: 0.1554 | Val Loss: 0.2029
+[HybridQNN] Epoch 15/20 | Train Loss: 0.1498 | Val Loss: 0.2033
+[HybridQNN] Epoch 20/20 | Train Loss: 0.1506 | Val Loss: 0.2076
+  [HybridQNN   ] acc 0.8267 bal-acc 0.8110 AUC 0.9359 MCC 0.6764 FPR 0.3615 (24.5s)
+[HybridQNN] Epoch  1/20 | Train Loss: 0.2391 | Val Loss: 0.2420
+[HybridQNN] Epoch  5/20 | Train Loss: 0.1675 | Val Loss: 0.2032
+[HybridQNN] Epoch 10/20 | Train Loss: 0.1580 | Val Loss: 0.1949
+[HybridQNN] Epoch 15/20 | Train Loss: 0.1544 | Val Loss: 0.2015
+[HybridQNN] Epoch 20/20 | Train Loss: 0.1562 | Val Loss: 0.2003
+  [QNN_Bypassed] acc 0.8152 bal-acc 0.7981 AUC 0.9532 MCC 0.6584 FPR 0.3907 (2.0s)
+[HybridQNN] Epoch  1/20 | Train Loss: 0.3377 | Val Loss: 0.2757
+[HybridQNN] Epoch  5/20 | Train Loss: 0.1701 | Val Loss: 0.2168
+[HybridQNN] Epoch 10/20 | Train Loss: 0.1549 | Val Loss: 0.2054
+[HybridQNN] Epoch 15/20 | Train Loss: 0.1540 | Val Loss: 0.1970
+[HybridQNN] Epoch 20/20 | Train Loss: 0.1523 | Val Loss: 0.1917
+  [QNN_Frozen  ] acc 0.8266 bal-acc 0.8108 AUC 0.9524 MCC 0.6774 FPR 0.3641 (24.8s)
+
+[seed 43] train=3816 val=425 test=80717 dim=39
+  [Majority    ] acc 0.5453 bal-acc 0.5000 AUC 0.5000 MCC 0.0000 FPR 1.0000 (0.1s)
+  [Stump       ] acc 0.7624 bal-acc 0.7389 AUC 0.7389 MCC 0.5757 FPR 0.5210 (0.1s)
+  [RandomForest] acc 0.8338 bal-acc 0.8180 AUC 0.9710 MCC 0.6929 FPR 0.3559 (1.4s)
+  [XGBoost     ] acc 0.8526 bal-acc 0.8396 AUC 0.9750 MCC 0.7215 FPR 0.3038 (0.6s)
+  [ClassicalMLP] acc 0.8326 bal-acc 0.8193 AUC 0.9486 MCC 0.6791 FPR 0.3270 (1.9s)
+[HybridQNN] Epoch  1/20 | Train Loss: 0.3768 | Val Loss: 0.2334
+[HybridQNN] Epoch  5/20 | Train Loss: 0.1857 | Val Loss: 0.1761
+[HybridQNN] Epoch 10/20 | Train Loss: 0.1660 | Val Loss: 0.1870
+[HybridQNN] Epoch 15/20 | Train Loss: 0.1621 | Val Loss: 0.1566
+[HybridQNN] Epoch 20/20 | Train Loss: 0.1530 | Val Loss: 0.1568
+  [HybridQNN   ] acc 0.8074 bal-acc 0.7913 AUC 0.9384 MCC 0.6353 FPR 0.3858 (26.3s)
+[HybridQNN] Epoch  1/20 | Train Loss: 0.2479 | Val Loss: 0.2025
+[HybridQNN] Epoch  5/20 | Train Loss: 0.1700 | Val Loss: 0.1611
+[HybridQNN] Epoch 10/20 | Train Loss: 0.1653 | Val Loss: 0.1812
+[HybridQNN] Epoch 15/20 | Train Loss: 0.1656 | Val Loss: 0.1525
+[HybridQNN] Epoch 20/20 | Train Loss: 0.1561 | Val Loss: 0.1446
+  [QNN_Bypassed] acc 0.8356 bal-acc 0.8221 AUC 0.9480 MCC 0.6869 FPR 0.3275 (1.8s)
+[HybridQNN] Epoch  1/20 | Train Loss: 0.3876 | Val Loss: 0.2389
+[HybridQNN] Epoch  5/20 | Train Loss: 0.1839 | Val Loss: 0.2002
+[HybridQNN] Epoch 10/20 | Train Loss: 0.1727 | Val Loss: 0.1744
+[HybridQNN] Epoch 15/20 | Train Loss: 0.1669 | Val Loss: 0.1568
+[HybridQNN] Epoch 20/20 | Train Loss: 0.1622 | Val Loss: 0.1618
+  [QNN_Frozen  ] acc 0.8115 bal-acc 0.7950 AUC 0.9361 MCC 0.6465 FPR 0.3867 (20.4s)
+
+[seed 44] train=3816 val=425 test=80717 dim=39
+  [Majority    ] acc 0.5453 bal-acc 0.5000 AUC 0.5000 MCC 0.0000 FPR 1.0000 (0.1s)
+  [Stump       ] acc 0.7624 bal-acc 0.7389 AUC 0.7389 MCC 0.5757 FPR 0.5210 (0.1s)
+  [RandomForest] acc 0.8388 bal-acc 0.8238 AUC 0.9705 MCC 0.7005 FPR 0.3421 (1.5s)
+  [XGBoost     ] acc 0.8549 bal-acc 0.8423 AUC 0.9744 MCC 0.7248 FPR 0.2962 (0.6s)
+  [ClassicalMLP] acc 0.8145 bal-acc 0.7967 AUC 0.9473 MCC 0.6607 FPR 0.3998 (1.9s)
+[HybridQNN] Epoch  1/20 | Train Loss: 0.3444 | Val Loss: 0.2414
+[HybridQNN] Epoch  5/20 | Train Loss: 0.1737 | Val Loss: 0.1581
+[HybridQNN] Epoch 10/20 | Train Loss: 0.1550 | Val Loss: 0.1441
+[HybridQNN] Epoch 15/20 | Train Loss: 0.1560 | Val Loss: 0.1542
+[HybridQNN] Epoch 20/20 | Train Loss: 0.1545 | Val Loss: 0.1405
+  [HybridQNN   ] acc 0.8140 bal-acc 0.7964 AUC 0.9505 MCC 0.6583 FPR 0.3978 (24.2s)
+[HybridQNN] Epoch  1/20 | Train Loss: 0.2862 | Val Loss: 0.1865
+[HybridQNN] Epoch  5/20 | Train Loss: 0.1720 | Val Loss: 0.1706
+[HybridQNN] Epoch 10/20 | Train Loss: 0.1620 | Val Loss: 0.1728
+[HybridQNN] Epoch 15/20 | Train Loss: 0.1598 | Val Loss: 0.1578
+[HybridQNN] Epoch 20/20 | Train Loss: 0.1540 | Val Loss: 0.1622
+  [QNN_Bypassed] acc 0.8151 bal-acc 0.7978 AUC 0.9486 MCC 0.6594 FPR 0.3937 (1.9s)
+[HybridQNN] Epoch  1/20 | Train Loss: 0.3791 | Val Loss: 0.2520
+[HybridQNN] Epoch  5/20 | Train Loss: 0.1770 | Val Loss: 0.1592
+[HybridQNN] Epoch 10/20 | Train Loss: 0.1680 | Val Loss: 0.1680
+[HybridQNN] Epoch 15/20 | Train Loss: 0.1539 | Val Loss: 0.1488
+[HybridQNN] Epoch 20/20 | Train Loss: 0.1553 | Val Loss: 0.1553
+  [QNN_Frozen  ] acc 0.8226 bal-acc 0.8060 AUC 0.9531 MCC 0.6723 FPR 0.3772 (21.9s)
+
+[seed 45] train=3816 val=425 test=80717 dim=39
+  [Majority    ] acc 0.5453 bal-acc 0.5000 AUC 0.5000 MCC 0.0000 FPR 1.0000 (0.1s)
+  [Stump       ] acc 0.7624 bal-acc 0.7389 AUC 0.7389 MCC 0.5757 FPR 0.5210 (0.1s)
+  [RandomForest] acc 0.8327 bal-acc 0.8170 AUC 0.9694 MCC 0.6903 FPR 0.3566 (1.5s)
+  [XGBoost     ] acc 0.8517 bal-acc 0.8390 AUC 0.9726 MCC 0.7189 FPR 0.3020 (0.6s)
+  [ClassicalMLP] acc 0.8469 bal-acc 0.8365 AUC 0.9483 MCC 0.7005 FPR 0.2784 (2.3s)
+[HybridQNN] Epoch  1/20 | Train Loss: 0.3546 | Val Loss: 0.2473
+[HybridQNN] Epoch  5/20 | Train Loss: 0.1694 | Val Loss: 0.1991
+[HybridQNN] Epoch 10/20 | Train Loss: 0.1591 | Val Loss: 0.2385
+[HybridQNN] Epoch 15/20 | Train Loss: 0.1532 | Val Loss: 0.1782
+[HybridQNN] Epoch 20/20 | Train Loss: 0.1508 | Val Loss: 0.2699
+  [HybridQNN   ] acc 0.8126 bal-acc 0.7961 AUC 0.9347 MCC 0.6491 FPR 0.3861 (27.1s)
+[HybridQNN] Epoch  1/20 | Train Loss: 0.2598 | Val Loss: 0.2129
+[HybridQNN] Epoch  5/20 | Train Loss: 0.1679 | Val Loss: 0.2611
+[HybridQNN] Epoch 10/20 | Train Loss: 0.1588 | Val Loss: 0.2037
+[HybridQNN] Epoch 15/20 | Train Loss: 0.1535 | Val Loss: 0.1751
+[HybridQNN] Epoch 20/20 | Train Loss: 0.1527 | Val Loss: 0.1878
+  [QNN_Bypassed] acc 0.8258 bal-acc 0.8098 AUC 0.9511 MCC 0.6764 FPR 0.3668 (3.8s)
+[HybridQNN] Epoch  1/20 | Train Loss: 0.3748 | Val Loss: 0.2719
+[HybridQNN] Epoch  5/20 | Train Loss: 0.1750 | Val Loss: 0.1988
+[HybridQNN] Epoch 10/20 | Train Loss: 0.1603 | Val Loss: 0.1976
+[HybridQNN] Epoch 15/20 | Train Loss: 0.1556 | Val Loss: 0.1820
+[HybridQNN] Epoch 20/20 | Train Loss: 0.1500 | Val Loss: 0.1911
+  [QNN_Frozen  ] acc 0.8237 bal-acc 0.8081 AUC 0.9576 MCC 0.6701 FPR 0.3649 (26.7s)
+
+[seed 46] train=3816 val=425 test=80717 dim=39
+  [Majority    ] acc 0.5453 bal-acc 0.5000 AUC 0.5000 MCC 0.0000 FPR 1.0000 (0.1s)
+  [Stump       ] acc 0.7624 bal-acc 0.7389 AUC 0.7389 MCC 0.5757 FPR 0.5210 (0.1s)
+  [RandomForest] acc 0.8386 bal-acc 0.8236 AUC 0.9718 MCC 0.7002 FPR 0.3425 (1.5s)
+  [XGBoost     ] acc 0.8562 bal-acc 0.8436 AUC 0.9746 MCC 0.7276 FPR 0.2949 (0.6s)
+  [ClassicalMLP] acc 0.8171 bal-acc 0.8003 AUC 0.9575 MCC 0.6609 FPR 0.3851 (2.3s)
+[HybridQNN] Epoch  1/20 | Train Loss: 0.3772 | Val Loss: 0.2483
+[HybridQNN] Epoch  5/20 | Train Loss: 0.1799 | Val Loss: 0.1962
+[HybridQNN] Epoch 10/20 | Train Loss: 0.1762 | Val Loss: 0.1680
+[HybridQNN] Epoch 15/20 | Train Loss: 0.1525 | Val Loss: 0.1694
+[HybridQNN] Epoch 20/20 | Train Loss: 0.1552 | Val Loss: 0.1676
+  [HybridQNN   ] acc 0.8155 bal-acc 0.7978 AUC 0.9574 MCC 0.6623 FPR 0.3977 (25.0s)
+[HybridQNN] Epoch  1/20 | Train Loss: 0.2627 | Val Loss: 0.1713
+[HybridQNN] Epoch  5/20 | Train Loss: 0.1729 | Val Loss: 0.1648
+[HybridQNN] Epoch 10/20 | Train Loss: 0.1643 | Val Loss: 0.1728
+[HybridQNN] Epoch 15/20 | Train Loss: 0.1559 | Val Loss: 0.1520
+[HybridQNN] Epoch 20/20 | Train Loss: 0.1545 | Val Loss: 0.1567
+  [QNN_Bypassed] acc 0.8114 bal-acc 0.7935 AUC 0.9498 MCC 0.6540 FPR 0.4041 (2.3s)
+[HybridQNN] Epoch  1/20 | Train Loss: 0.3910 | Val Loss: 0.2592
+[HybridQNN] Epoch  5/20 | Train Loss: 0.1832 | Val Loss: 0.1798
+[HybridQNN] Epoch 10/20 | Train Loss: 0.1681 | Val Loss: 0.1733
+[HybridQNN] Epoch 15/20 | Train Loss: 0.1634 | Val Loss: 0.1570
+[HybridQNN] Epoch 20/20 | Train Loss: 0.1566 | Val Loss: 0.1852
+  [QNN_Frozen  ] acc 0.8094 bal-acc 0.7909 AUC 0.9509 MCC 0.6529 FPR 0.4131 (20.9s)
+
+              accuracy  balanced_accuracy  roc_auc     mcc     fpr
+model                                                             
+Majority        0.5453             0.5000   0.5000  0.0000  1.0000
+Stump           0.7624             0.7389   0.7389  0.5757  0.5210
+RandomForest    0.8354             0.8200   0.9708  0.6951  0.3504
+XGBoost         0.8542             0.8415   0.9745  0.7239  0.2985
+ClassicalMLP    0.8253             0.8101   0.9512  0.6728  0.3577
+HybridQNN       0.8152             0.7985   0.9434  0.6563  0.3858
+QNN_Bypassed    0.8206             0.8043   0.9501  0.6670  0.3766
+QNN_Frozen      0.8188             0.8022   0.9500  0.6638  0.3812
+[Partitions] {
+ "sample_rows": 5000,
+ "sample_unique_rows": 4429,
+ "train_pool_rows": 4241,
+ "train_attack_rate": 0.6368780947889648,
+ "official_test_rows": 82332,
+ "official_test_attack_rate": 0.5506000097167566,
+ "test_rows_after_overlap_removal": 80717,
+ "test_rows_final": 53758,
+ "test_attack_rate": 0.3648759254436549,
+ "max_test_subsample": 0,
+ "within_test_deduplicated": true,
+ "max_train_per_seed": 0
+}
+
+[seed 42] train=3816 val=425 test=53758 dim=39
+  [Majority    ] acc 0.3649 bal-acc 0.5000 AUC 0.5000 MCC 0.0000 FPR 1.0000 (0.1s)
+  [Stump       ] acc 0.6800 bal-acc 0.7480 AUC 0.7480 MCC 0.5140 FPR 0.5037 (0.1s)
+  [RandomForest] acc 0.7697 bal-acc 0.8148 AUC 0.9474 MCC 0.6144 FPR 0.3520 (1.4s)
+  [XGBoost     ] acc 0.8016 bal-acc 0.8365 AUC 0.9536 MCC 0.6498 FPR 0.2925 (0.6s)
+  [ClassicalMLP] acc 0.7463 bal-acc 0.7978 AUC 0.9184 MCC 0.5877 FPR 0.3925 (3.8s)
+
+[seed 43] train=3816 val=425 test=53758 dim=39
+  [Majority    ] acc 0.3649 bal-acc 0.5000 AUC 0.5000 MCC 0.0000 FPR 1.0000 (0.1s)
+  [Stump       ] acc 0.6800 bal-acc 0.7480 AUC 0.7480 MCC 0.5140 FPR 0.5037 (0.1s)
+  [RandomForest] acc 0.7698 bal-acc 0.8156 AUC 0.9471 MCC 0.6164 FPR 0.3536 (1.4s)
+  [XGBoost     ] acc 0.7971 bal-acc 0.8333 AUC 0.9511 MCC 0.6443 FPR 0.3007 (0.6s)
+  [ClassicalMLP] acc 0.7708 bal-acc 0.8048 AUC 0.9206 MCC 0.5890 FPR 0.3209 (3.1s)
+
+[seed 44] train=3816 val=425 test=53758 dim=39
+  [Majority    ] acc 0.3649 bal-acc 0.5000 AUC 0.5000 MCC 0.0000 FPR 1.0000 (0.1s)
+  [Stump       ] acc 0.6800 bal-acc 0.7480 AUC 0.7480 MCC 0.5140 FPR 0.5037 (0.1s)
+  [RandomForest] acc 0.7778 bal-acc 0.8210 AUC 0.9467 MCC 0.6248 FPR 0.3387 (1.8s)
+  [XGBoost     ] acc 0.8013 bal-acc 0.8360 AUC 0.9505 MCC 0.6488 FPR 0.2925 (0.8s)
+  [ClassicalMLP] acc 0.7441 bal-acc 0.7957 AUC 0.9210 MCC 0.5838 FPR 0.3951 (3.4s)
+
+[seed 45] train=3816 val=425 test=53758 dim=39
+  [Majority    ] acc 0.3649 bal-acc 0.5000 AUC 0.5000 MCC 0.0000 FPR 1.0000 (0.1s)
+  [Stump       ] acc 0.6800 bal-acc 0.7480 AUC 0.7480 MCC 0.5140 FPR 0.5037 (0.1s)
+  [RandomForest] acc 0.7678 bal-acc 0.8134 AUC 0.9436 MCC 0.6122 FPR 0.3553 (1.9s)
+  [XGBoost     ] acc 0.7966 bal-acc 0.8318 AUC 0.9472 MCC 0.6409 FPR 0.2984 (0.8s)
+  [ClassicalMLP] acc 0.7960 bal-acc 0.8216 AUC 0.9208 MCC 0.6194 FPR 0.2732 (4.9s)
+
+[seed 46] train=3816 val=425 test=53758 dim=39
+  [Majority    ] acc 0.3649 bal-acc 0.5000 AUC 0.5000 MCC 0.0000 FPR 1.0000 (0.1s)
+  [Stump       ] acc 0.6800 bal-acc 0.7480 AUC 0.7480 MCC 0.5140 FPR 0.5037 (0.1s)
+  [RandomForest] acc 0.7769 bal-acc 0.8203 AUC 0.9481 MCC 0.6236 FPR 0.3401 (1.8s)
+  [XGBoost     ] acc 0.8028 bal-acc 0.8373 AUC 0.9500 MCC 0.6513 FPR 0.2905 (0.7s)
+  [ClassicalMLP] acc 0.7479 bal-acc 0.7954 AUC 0.9244 MCC 0.5797 FPR 0.3804 (3.5s)
+
+              accuracy  balanced_accuracy  roc_auc     mcc     fpr
+model                                                             
+Majority        0.3649              0.500   0.5000  0.0000  1.0000
+Stump           0.6800              0.748   0.7480  0.5140  0.5037
+RandomForest    0.7724              0.817   0.9466  0.6183  0.3480
+XGBoost         0.7999              0.835   0.9505  0.6470  0.2949
+ClassicalMLP    0.7610              0.803   0.9210  0.5919  0.3524
+
+[Step 13b] Official-protocol benchmarks (primary results for the paper) ...

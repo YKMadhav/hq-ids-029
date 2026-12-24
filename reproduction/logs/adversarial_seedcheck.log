@@ -1,0 +1,149 @@
+[Partitions] {
+ "protocol": "official_train_to_official_test",
+ "official_train_rows": 175341,
+ "official_train_attack_rate": 0.6806223302022916,
+ "train_pool_rows": 99738,
+ "train_attack_rate": 0.4841885740640478,
+ "official_test_rows": 82332,
+ "official_test_attack_rate": 0.5506000097167566,
+ "test_rows_final": 73791,
+ "test_attack_rate": 0.5185320703066769,
+ "within_test_deduplicated": false,
+ "max_train_per_seed": 30000
+}
+
+[seed 42] train=27000 val=3000 test=73791 dim=39
+  [Majority    ] acc 0.4815 bal-acc 0.5000 AUC 0.5000 MCC 0.0000 FPR 0.0000 (0.1s)
+  [Stump       ] acc 0.7488 bal-acc 0.7392 AUC 0.7392 MCC 0.5668 FPR 0.5205 (0.1s)
+  [RandomForest] acc 0.8553 bal-acc 0.8503 AUC 0.9781 MCC 0.7335 FPR 0.2861 (5.8s)
+  [XGBoost     ] acc 0.8632 bal-acc 0.8586 AUC 0.9806 MCC 0.7454 FPR 0.2656 (0.7s)
+  [ClassicalMLP] acc 0.8568 bal-acc 0.8519 AUC 0.9618 MCC 0.7350 FPR 0.2800 (12.7s)
+[HybridQNN] Epoch  1/20 | Train Loss: 0.2482 | Val Loss: 0.2123
+[HybridQNN] Epoch  5/20 | Train Loss: 0.1980 | Val Loss: 0.1986
+[HybridQNN] Epoch 10/20 | Train Loss: 0.1917 | Val Loss: 0.2143
+[HybridQNN] Epoch 15/20 | Train Loss: 0.1891 | Val Loss: 0.2041
+[HybridQNN] Epoch 20/20 | Train Loss: 0.1879 | Val Loss: 0.1945
+  [HybridQNN   ] acc 0.8434 bal-acc 0.8377 AUC 0.9736 MCC 0.7155 FPR 0.3158 (63.3s)
+[HybridQNN] Epoch  1/20 | Train Loss: 0.2225 | Val Loss: 0.2238
+[HybridQNN] Epoch  5/20 | Train Loss: 0.1957 | Val Loss: 0.2023
+[HybridQNN] Epoch 10/20 | Train Loss: 0.1898 | Val Loss: 0.2204
+[HybridQNN] Epoch 15/20 | Train Loss: 0.1893 | Val Loss: 0.1994
+[HybridQNN] Epoch 20/20 | Train Loss: 0.1876 | Val Loss: 0.1924
+  [QNN_Bypassed] acc 0.8487 bal-acc 0.8433 AUC 0.9682 MCC 0.7240 FPR 0.3038 (4.3s)
+[HybridQNN] Epoch  1/20 | Train Loss: 0.2553 | Val Loss: 0.2258
+[HybridQNN] Epoch  5/20 | Train Loss: 0.1983 | Val Loss: 0.2080
+[HybridQNN] Epoch 10/20 | Train Loss: 0.1939 | Val Loss: 0.1983
+[HybridQNN] Epoch 15/20 | Train Loss: 0.1913 | Val Loss: 0.2060
+[HybridQNN] Epoch 20/20 | Train Loss: 0.1885 | Val Loss: 0.1992
+  [QNN_Frozen  ] acc 0.8508 bal-acc 0.8457 AUC 0.9536 MCC 0.7242 FPR 0.2913 (53.4s)
+
+[seed 43] train=27000 val=3000 test=73791 dim=39
+  [Majority    ] acc 0.4815 bal-acc 0.5000 AUC 0.5000 MCC 0.0000 FPR 0.0000 (0.0s)
+  [Stump       ] acc 0.7488 bal-acc 0.7392 AUC 0.7392 MCC 0.5668 FPR 0.5205 (0.1s)
+  [RandomForest] acc 0.8561 bal-acc 0.8510 AUC 0.9786 MCC 0.7354 FPR 0.2862 (4.7s)
+  [XGBoost     ] acc 0.8609 bal-acc 0.8562 AUC 0.9809 MCC 0.7422 FPR 0.2722 (0.6s)
+  [ClassicalMLP] acc 0.8382 bal-acc 0.8327 AUC 0.9669 MCC 0.7030 FPR 0.3172 (5.2s)
+[HybridQNN] Epoch  1/20 | Train Loss: 0.2487 | Val Loss: 0.2209
+[HybridQNN] Epoch  5/20 | Train Loss: 0.2039 | Val Loss: 0.1879
+[HybridQNN] Epoch 10/20 | Train Loss: 0.1979 | Val Loss: 0.1793
+[HybridQNN] Epoch 15/20 | Train Loss: 0.1943 | Val Loss: 0.1779
+[HybridQNN] Epoch 20/20 | Train Loss: 0.1899 | Val Loss: 0.1853
+  [HybridQNN   ] acc 0.8378 bal-acc 0.8319 AUC 0.9690 MCC 0.7071 FPR 0.3292 (65.1s)
+[HybridQNN] Epoch  1/20 | Train Loss: 0.2272 | Val Loss: 0.2032
+[HybridQNN] Epoch  5/20 | Train Loss: 0.1964 | Val Loss: 0.1929
+[HybridQNN] Epoch 10/20 | Train Loss: 0.1911 | Val Loss: 0.1728
+[HybridQNN] Epoch 15/20 | Train Loss: 0.1889 | Val Loss: 0.1724
+[HybridQNN] Epoch 20/20 | Train Loss: 0.1848 | Val Loss: 0.1765
+  [QNN_Bypassed] acc 0.8505 bal-acc 0.8456 AUC 0.9666 MCC 0.7223 FPR 0.2879 (4.5s)
+[HybridQNN] Epoch  1/20 | Train Loss: 0.2513 | Val Loss: 0.2055
+[HybridQNN] Epoch  5/20 | Train Loss: 0.2003 | Val Loss: 0.1897
+[HybridQNN] Epoch 10/20 | Train Loss: 0.1943 | Val Loss: 0.1759
+[HybridQNN] Epoch 15/20 | Train Loss: 0.1938 | Val Loss: 0.1760
+[HybridQNN] Epoch 20/20 | Train Loss: 0.1896 | Val Loss: 0.1723
+  [QNN_Frozen  ] acc 0.8693 bal-acc 0.8652 AUC 0.9710 MCC 0.7531 FPR 0.2443 (55.1s)
+
+[seed 44] train=27000 val=3000 test=73791 dim=39
+  [Majority    ] acc 0.4815 bal-acc 0.5000 AUC 0.5000 MCC 0.0000 FPR 0.0000 (0.1s)
+  [Stump       ] acc 0.7488 bal-acc 0.7392 AUC 0.7392 MCC 0.5668 FPR 0.5205 (0.1s)
+  [RandomForest] acc 0.8545 bal-acc 0.8494 AUC 0.9771 MCC 0.7326 FPR 0.2889 (7.6s)
+  [XGBoost     ] acc 0.8626 bal-acc 0.8580 AUC 0.9800 MCC 0.7439 FPR 0.2657 (0.8s)
+  [ClassicalMLP] acc 0.8374 bal-acc 0.8319 AUC 0.9590 MCC 0.7006 FPR 0.3164 (5.7s)
+[HybridQNN] Epoch  1/20 | Train Loss: 0.2532 | Val Loss: 0.2100
+[HybridQNN] Epoch  5/20 | Train Loss: 0.1991 | Val Loss: 0.2127
+[HybridQNN] Epoch 10/20 | Train Loss: 0.1932 | Val Loss: 0.1856
+[HybridQNN] Epoch 15/20 | Train Loss: 0.1904 | Val Loss: 0.1779
+[HybridQNN] Epoch 20/20 | Train Loss: 0.1889 | Val Loss: 0.1811
+  [HybridQNN   ] acc 0.8416 bal-acc 0.8360 AUC 0.9690 MCC 0.7109 FPR 0.3154 (79.1s)
+[HybridQNN] Epoch  1/20 | Train Loss: 0.2303 | Val Loss: 0.1937
+[HybridQNN] Epoch  5/20 | Train Loss: 0.1960 | Val Loss: 0.1955
+[HybridQNN] Epoch 10/20 | Train Loss: 0.1890 | Val Loss: 0.1813
+[HybridQNN] Epoch 15/20 | Train Loss: 0.1878 | Val Loss: 0.1777
+[HybridQNN] Epoch 20/20 | Train Loss: 0.1857 | Val Loss: 0.1751
+  [QNN_Bypassed] acc 0.8558 bal-acc 0.8509 AUC 0.9733 MCC 0.7332 FPR 0.2821 (4.9s)
+[HybridQNN] Epoch  1/20 | Train Loss: 0.2613 | Val Loss: 0.2082
+[HybridQNN] Epoch  5/20 | Train Loss: 0.2007 | Val Loss: 0.2166
+[HybridQNN] Epoch 10/20 | Train Loss: 0.1936 | Val Loss: 0.1802
+[HybridQNN] Epoch 15/20 | Train Loss: 0.1924 | Val Loss: 0.1876
+[HybridQNN] Epoch 20/20 | Train Loss: 0.1895 | Val Loss: 0.1817
+  [QNN_Frozen  ] acc 0.8330 bal-acc 0.8271 AUC 0.9703 MCC 0.6966 FPR 0.3334 (56.8s)
+
+[seed 45] train=27000 val=3000 test=73791 dim=39
+  [Majority    ] acc 0.4815 bal-acc 0.5000 AUC 0.5000 MCC 0.0000 FPR 0.0000 (0.0s)
+  [Stump       ] acc 0.7488 bal-acc 0.7392 AUC 0.7392 MCC 0.5668 FPR 0.5205 (0.1s)
+  [RandomForest] acc 0.8584 bal-acc 0.8535 AUC 0.9756 MCC 0.7389 FPR 0.2798 (4.8s)
+  [XGBoost     ] acc 0.8679 bal-acc 0.8635 AUC 0.9814 MCC 0.7540 FPR 0.2571 (0.6s)
+  [ClassicalMLP] acc 0.8537 bal-acc 0.8487 AUC 0.9712 MCC 0.7304 FPR 0.2882 (5.4s)
+[HybridQNN] Epoch  1/20 | Train Loss: 0.2428 | Val Loss: 0.2041
+[HybridQNN] Epoch  5/20 | Train Loss: 0.1924 | Val Loss: 0.1917
+[HybridQNN] Epoch 10/20 | Train Loss: 0.1856 | Val Loss: 0.1828
+[HybridQNN] Epoch 15/20 | Train Loss: 0.1807 | Val Loss: 0.1772
+[HybridQNN] Epoch 20/20 | Train Loss: 0.1796 | Val Loss: 0.1725
+  [HybridQNN   ] acc 0.8472 bal-acc 0.8417 AUC 0.9616 MCC 0.7208 FPR 0.3054 (100.8s)
+[HybridQNN] Epoch  1/20 | Train Loss: 0.2216 | Val Loss: 0.1992
+[HybridQNN] Epoch  5/20 | Train Loss: 0.1896 | Val Loss: 0.1844
+[HybridQNN] Epoch 10/20 | Train Loss: 0.1833 | Val Loss: 0.1821
+[HybridQNN] Epoch 15/20 | Train Loss: 0.1800 | Val Loss: 0.1756
+[HybridQNN] Epoch 20/20 | Train Loss: 0.1786 | Val Loss: 0.1766
+  [QNN_Bypassed] acc 0.8457 bal-acc 0.8402 AUC 0.9742 MCC 0.7184 FPR 0.3086 (6.8s)
+[HybridQNN] Epoch  1/20 | Train Loss: 0.2493 | Val Loss: 0.2094
+[HybridQNN] Epoch  5/20 | Train Loss: 0.1950 | Val Loss: 0.1927
+[HybridQNN] Epoch 10/20 | Train Loss: 0.1887 | Val Loss: 0.1890
+[HybridQNN] Epoch 15/20 | Train Loss: 0.1862 | Val Loss: 0.1782
+[HybridQNN] Epoch 20/20 | Train Loss: 0.1853 | Val Loss: 0.1906
+  [QNN_Frozen  ] acc 0.8340 bal-acc 0.8279 AUC 0.9692 MCC 0.7002 FPR 0.3358 (78.8s)
+
+[seed 47] train=27000 val=3000 test=73791 dim=39
+  [Majority    ] acc 0.4815 bal-acc 0.5000 AUC 0.5000 MCC 0.0000 FPR 0.0000 (0.1s)
+  [Stump       ] acc 0.7485 bal-acc 0.7389 AUC 0.7389 MCC 0.5663 FPR 0.5211 (0.2s)
+  [RandomForest] acc 0.8525 bal-acc 0.8473 AUC 0.9761 MCC 0.7291 FPR 0.2931 (6.1s)
+  [XGBoost     ] acc 0.8601 bal-acc 0.8553 AUC 0.9801 MCC 0.7408 FPR 0.2737 (0.8s)
+  [ClassicalMLP] acc 0.8435 bal-acc 0.8378 AUC 0.9738 MCC 0.7159 FPR 0.3158 (8.7s)
+[HybridQNN] Epoch  1/20 | Train Loss: 0.2469 | Val Loss: 0.2112
+[HybridQNN] Epoch  5/20 | Train Loss: 0.2024 | Val Loss: 0.1972
+[HybridQNN] Epoch 10/20 | Train Loss: 0.1954 | Val Loss: 0.1843
+[HybridQNN] Epoch 15/20 | Train Loss: 0.1933 | Val Loss: 0.1906
+[HybridQNN] Epoch 20/20 | Train Loss: 0.1900 | Val Loss: 0.1924
+  [HybridQNN   ] acc 0.8603 bal-acc 0.8554 AUC 0.9661 MCC 0.7419 FPR 0.2758 (92.4s)
+[HybridQNN] Epoch  1/20 | Train Loss: 0.2289 | Val Loss: 0.2055
+[HybridQNN] Epoch  5/20 | Train Loss: 0.2000 | Val Loss: 0.1966
+[HybridQNN] Epoch 10/20 | Train Loss: 0.1953 | Val Loss: 0.1881
+[HybridQNN] Epoch 15/20 | Train Loss: 0.1936 | Val Loss: 0.1917
+[HybridQNN] Epoch 20/20 | Train Loss: 0.1902 | Val Loss: 0.1831
+  [QNN_Bypassed] acc 0.8638 bal-acc 0.8596 AUC 0.9717 MCC 0.7437 FPR 0.2559 (6.3s)
+[HybridQNN] Epoch  1/20 | Train Loss: 0.2480 | Val Loss: 0.2141
+[HybridQNN] Epoch  5/20 | Train Loss: 0.2043 | Val Loss: 0.2049
+[HybridQNN] Epoch 10/20 | Train Loss: 0.1988 | Val Loss: 0.1922
+[HybridQNN] Epoch 15/20 | Train Loss: 0.1945 | Val Loss: 0.1873
+[HybridQNN] Epoch 20/20 | Train Loss: 0.1911 | Val Loss: 0.1889
+  [QNN_Frozen  ] acc 0.8583 bal-acc 0.8537 AUC 0.9676 MCC 0.7356 FPR 0.2716 (78.0s)
+
+              accuracy  balanced_accuracy  roc_auc     mcc     fpr
+model                                                             
+Majority        0.4815             0.5000   0.5000  0.0000  0.0000
+Stump           0.7488             0.7392   0.7392  0.5667  0.5206
+RandomForest    0.8554             0.8503   0.9771  0.7339  0.2868
+XGBoost         0.8629             0.8583   0.9806  0.7453  0.2669
+ClassicalMLP    0.8460             0.8406   0.9665  0.7170  0.3035
+HybridQNN       0.8461             0.8405   0.9678  0.7192  0.3084
+QNN_Bypassed    0.8529             0.8479   0.9708  0.7283  0.2877
+QNN_Frozen      0.8491             0.8439   0.9664  0.7219  0.2953

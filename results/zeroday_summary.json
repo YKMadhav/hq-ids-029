@@ -23,26 +23,26 @@
   },
   "models": {
     "ClassicalAutoencoder": {
-      "roc_auc_mean": 0.6733911175544988,
-      "roc_auc_std": 0.03306084688261298,
-      "pr_auc_mean": 0.8637530495347484,
-      "pr_auc_std": 0.01251356704499738,
-      "accuracy_mean": 0.2554815263476681,
-      "accuracy_std": 0.009686552538681437,
-      "precision_mean": 0.8696596083242791,
-      "precision_std": 0.03571767400214401,
-      "recall_mean": 0.06763803680981595,
-      "recall_std": 0.013523050579850997,
-      "f1_binary_mean": 0.12517058664261965,
-      "f1_binary_std": 0.02330924045699329,
-      "f1_macro_mean": 0.23850159082661943,
-      "f1_macro_std": 0.012503185696461446,
+      "roc_auc_mean": 0.6740908046180231,
+      "roc_auc_std": 0.03351689619145899,
+      "pr_auc_mean": 0.8639293656189391,
+      "pr_auc_std": 0.01267006382720045,
+      "accuracy_mean": 0.2551181102362205,
+      "accuracy_std": 0.009754486802760708,
+      "precision_mean": 0.8689278480296941,
+      "precision_std": 0.03509033529257271,
+      "recall_mean": 0.06717791411042943,
+      "recall_std": 0.013689026218824956,
+      "f1_binary_mean": 0.12436089854049463,
+      "f1_binary_std": 0.023584553534593367,
+      "f1_macro_mean": 0.23804111521619734,
+      "f1_macro_std": 0.012617298539090414,
       "fpr_mean": 0.03861671469740634,
       "fpr_std": 0.012836344352345872,
       "specificity_mean": 0.9613832853025936,
       "specificity_std": 0.012836344352345886,
-      "train_time_sec_mean": 1.480043888092041,
-      "train_time_sec_std": 0.4857092197262179,
+      "train_time_sec_mean": 0.577835988998413,
+      "train_time_sec_std": 0.5742974524927276,
       "per_category": {
         "Analysis": {
           "samples": 52,
@@ -56,13 +56,13 @@
         },
         "DoS": {
           "samples": 318,
-          "detection_rate_mean": 0.06792452830188679,
-          "detection_rate_std": 0.013132461017497545
+          "detection_rate_mean": 0.06666666666666667,
+          "detection_rate_std": 0.013547584420464158
         },
         "Fuzzers": {
           "samples": 545,
-          "detection_rate_mean": 0.08697247706422019,
-          "detection_rate_std": 0.01964588449809053
+          "detection_rate_mean": 0.08660550458715596,
+          "detection_rate_std": 0.019673284629255355
         },
         "Normal": {
           "samples": 347,
@@ -87,26 +87,26 @@
       }
     },
     "QuantumAutoencoder": {
-      "roc_auc_mean": 0.684425222326338,
-      "roc_auc_std": 0.11730296264470066,
-      "pr_auc_mean": 0.8310770427994116,
-      "pr_auc_std": 0.06422524984025722,
-      "accuracy_mean": 0.24894003634161113,
-      "accuracy_std": 0.0544208127296989,
-      "precision_mean": 0.5519694144270677,
-      "precision_std": 0.31121870874002716,
-      "recall_mean": 0.06794478527607362,
-      "recall_std": 0.07000924754625312,
-      "f1_binary_mean": 0.11733971555445484,
-      "f1_binary_std": 0.11735880027828853,
-      "f1_macro_mean": 0.23010211403482228,
-      "f1_macro_std": 0.06652383836498472,
+      "roc_auc_mean": 0.6839160375523771,
+      "roc_auc_std": 0.11677154624366382,
+      "pr_auc_mean": 0.8300453215002654,
+      "pr_auc_std": 0.06310495726683296,
+      "accuracy_mean": 0.24700181708055724,
+      "accuracy_std": 0.05318582340539418,
+      "precision_mean": 0.5489058392587804,
+      "precision_std": 0.30850610069195183,
+      "recall_mean": 0.06549079754601225,
+      "recall_std": 0.06826721402562787,
+      "f1_binary_mean": 0.1134726897913183,
+      "f1_binary_std": 0.11443475155321955,
+      "f1_macro_mean": 0.2278626051803796,
+      "f1_macro_std": 0.06495351161247843,
       "fpr_mean": 0.07089337175792507,
       "fpr_std": 0.015951991358038094,
       "specificity_mean": 0.9291066282420749,
       "specificity_std": 0.01595199135803807,
-      "train_time_sec_mean": 231.69720649719238,
-      "train_time_sec_std": 3.2548187217518487,
+      "train_time_sec_mean": 84.51091775894164,
+      "train_time_sec_std": 18.905088646309082,
       "per_category": {
         "Analysis": {
           "samples": 52,
@@ -115,18 +115,18 @@
         },
         "Backdoor": {
           "samples": 56,
-          "detection_rate_mean": 0.09285714285714285,
-          "detection_rate_std": 0.08556534679079242
+          "detection_rate_mean": 0.07857142857142856,
+          "detection_rate_std": 0.06039833759031344
         },
         "DoS": {
           "samples": 318,
-          "detection_rate_mean": 0.06352201257861635,
-          "detection_rate_std": 0.06346906068700812
+          "detection_rate_mean": 0.059748427672955975,
+          "detection_rate_std": 0.05709084637942247
         },
         "Fuzzers": {
           "samples": 545,
-          "detection_rate_mean": 0.07779816513761469,
-          "detection_rate_std": 0.0939234493735568
+          "detection_rate_mean": 0.07596330275229358,
+          "detection_rate_std": 0.09343468070775264
         },
         "Normal": {
           "samples": 347,
@@ -135,8 +135,8 @@
         },
         "Reconnaissance": {
           "samples": 296,
-          "detection_rate_mean": 0.052702702702702706,
-          "detection_rate_std": 0.06340560125312486
+          "detection_rate_mean": 0.05202702702702704,
+          "detection_rate_std": 0.06322533819075452
         },
         "Shellcode": {
           "samples": 32,
@@ -151,61 +151,61 @@
       }
     },
     "HybridEnsemble": {
-      "roc_auc_mean": 0.718739060483372,
-      "roc_auc_std": 0.09944107817728617,
-      "pr_auc_mean": 0.8867370017648166,
-      "pr_auc_std": 0.0368893825442561,
-      "accuracy_mean": 0.3080557238037553,
-      "accuracy_std": 0.045356051984503785,
-      "precision_mean": 0.9224438609551819,
-      "precision_std": 0.0123234297829678,
-      "recall_mean": 0.13450920245398773,
-      "recall_std": 0.0605752499733218,
-      "f1_binary_mean": 0.2298559175430568,
-      "f1_binary_std": 0.09126524785082037,
-      "f1_macro_mean": 0.29942916351619775,
-      "f1_macro_std": 0.05195060624855554,
-      "fpr_mean": 0.03976945244956772,
-      "fpr_std": 0.012680115273775217,
-      "specificity_mean": 0.9602305475504324,
-      "specificity_std": 0.012680115273775236,
-      "train_time_sec_mean": 233.17725038528442,
-      "train_time_sec_std": 3.52486249140861,
+      "roc_auc_mean": 0.7180504234366436,
+      "roc_auc_std": 0.09865774476553084,
+      "pr_auc_mean": 0.8863125623471886,
+      "pr_auc_std": 0.036400985826675995,
+      "accuracy_mean": 0.31059963658388856,
+      "accuracy_std": 0.04658944782722376,
+      "precision_mean": 0.9228397648723468,
+      "precision_std": 0.012769236286943535,
+      "recall_mean": 0.13788343558282207,
+      "recall_std": 0.06215234143507161,
+      "f1_binary_mean": 0.23475357817525175,
+      "f1_binary_std": 0.09380616531681561,
+      "f1_macro_mean": 0.3022539538765484,
+      "f1_macro_std": 0.053416166130120464,
+      "fpr_mean": 0.040345821325648415,
+      "fpr_std": 0.012758468945924297,
+      "specificity_mean": 0.9596541786743517,
+      "specificity_std": 0.012758468945924317,
+      "train_time_sec_mean": 85.08875374794006,
+      "train_time_sec_std": 19.445348822977117,
       "per_category": {
         "Analysis": {
           "samples": 52,
-          "detection_rate_mean": 0.07692307692307693,
-          "detection_rate_std": 0.029792179586210898
+          "detection_rate_mean": 0.08076923076923077,
+          "detection_rate_std": 0.028263343185959744
         },
         "Backdoor": {
           "samples": 56,
-          "detection_rate_mean": 0.1285714285714286,
-          "detection_rate_std": 0.02369017707396714
+          "detection_rate_mean": 0.13214285714285715,
+          "detection_rate_std": 0.026726124191242442
         },
         "DoS": {
           "samples": 318,
-          "detection_rate_mean": 0.11761006289308176,
-          "detection_rate_std": 0.040496503225170434
+          "detection_rate_mean": 0.11949685534591195,
+          "detection_rate_std": 0.04133755150982386
         },
         "Fuzzers": {
           "samples": 545,
-          "detection_rate_mean": 0.13174311926605506,
-          "detection_rate_std": 0.0500672050662527
+          "detection_rate_mean": 0.13394495412844037,
+          "detection_rate_std": 0.050276568655568905
         },
         "Normal": {
           "samples": 347,
-          "detection_rate_mean": 0.03976945244956772,
-          "detection_rate_std": 0.012680115273775217
+          "detection_rate_mean": 0.040345821325648415,
+          "detection_rate_std": 0.012758468945924297
         },
         "Reconnaissance": {
           "samples": 296,
-          "detection_rate_mean": 0.15945945945945947,
-          "detection_rate_std": 0.11914520853081331
+          "detection_rate_mean": 0.16486486486486487,
+          "detection_rate_std": 0.12276861546728693
         },
         "Shellcode": {
           "samples": 32,
-          "detection_rate_mean": 0.1875,
-          "detection_rate_std": 0.16770509831248423
+          "detection_rate_mean": 0.20625,
+          "detection_rate_std": 0.18178799465311235
         },
         "Worms": {
           "samples": 5,

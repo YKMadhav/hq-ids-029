@@ -1,0 +1,7 @@
+seed 0 UNSW_orig
+REPRO check 0.9965229563250488 0.9965239950754
+Traceback (most recent call last):
+  File "/Users/yippilikhatwangmadhav/Desktop/Backup/hq-ids-029-audit/quantum/run_control.py", line 16, in <module>
+    ref = ab[(ab.dataset == ds) & (ab.seed == seed) & (ab.model == 'full') & (ab['eval'] == 'in_domain')].auc.iloc[0]; print('REPRO check', res['in_domain'][0], ref, flush=True); assert abs(res['in_domain'][0] - ref) < 1e-6; continue
+                                                                                                                                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,4 @@
+{'job': 'param_budget_0', 'rc': 0, 'seconds': 5}
+{'job': 'param_budget_3', 'rc': 0, 'seconds': 4}
+{'job': 'param_budget_tuned', 'rc': 0, 'seconds': 322}
+{'job': 'analyze_param_budget', 'rc': 0, 'seconds': 1}

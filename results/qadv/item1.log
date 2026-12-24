@@ -1,0 +1,17 @@
+            g_C_to_Q_min  g_Q_to_C_min  g_classical_ref  eff_rank_Kq
+qubits bw                                                           
+4      0.5          3.54          2.22             2.51        26.84
+       1.0          4.58          3.10             2.51        42.88
+8      0.5          2.59          2.40             2.19       287.16
+       1.0          3.06          3.39             2.19       387.57
+sqrt(N)= 24.5
+                            auc  bal_acc
+qubits model                            
+4      QuantumKernelSVM  0.8965   0.8560
+       RBF-SVM(g=0.1)    0.8542   0.8245
+       RBF-SVM(g=0.3)    0.8642   0.8389
+       RBF-SVM(g=1.0)    0.8863   0.8579
+8      QuantumKernelSVM  0.9082   0.8598
+       RBF-SVM(g=0.1)    0.9361   0.8829
+       RBF-SVM(g=0.3)    0.9460   0.8856
+       RBF-SVM(g=1.0)    0.9497   0.8872

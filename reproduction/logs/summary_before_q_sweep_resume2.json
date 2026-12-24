@@ -1,0 +1,140 @@
+[
+ {
+  "stage": "o_reproduce",
+  "rc": 0,
+  "seconds": 10278,
+  "mode": "full"
+ },
+ {
+  "stage": "c_pipeline",
+  "rc": 0,
+  "seconds": 360,
+  "mode": "full"
+ },
+ {
+  "stage": "c_tune",
+  "rc": 0,
+  "seconds": 690,
+  "mode": "full"
+ },
+ {
+  "stage": "c_dir_unsup",
+  "rc": 0,
+  "seconds": 13,
+  "mode": "full"
+ },
+ {
+  "stage": "c_dir_thresh",
+  "rc": 0,
+  "seconds": 113,
+  "mode": "full"
+ },
+ {
+  "stage": "c_dir_extra",
+  "rc": 0,
+  "seconds": 499,
+  "mode": "full"
+ },
+ {
+  "stage": "c_dir_artifact",
+  "rc": 0,
+  "seconds": 17,
+  "mode": "full"
+ },
+ {
+  "stage": "c_dir_seeds",
+  "rc": 0,
+  "seconds": 293,
+  "mode": "full"
+ },
+ {
+  "stage": "c_ton",
+  "rc": 0,
+  "seconds": 231,
+  "mode": "full"
+ },
+ {
+  "stage": "c_transfer",
+  "rc": 0,
+  "seconds": 54,
+  "mode": "full"
+ },
+ {
+  "stage": "c_calib",
+  "rc": 0,
+  "seconds": 43,
+  "mode": "full"
+ },
+ {
+  "stage": "c_netflow",
+  "rc": 0,
+  "seconds": 610,
+  "mode": "full"
+ },
+ {
+  "stage": "c_netflow_dir",
+  "rc": 0,
+  "seconds": 208,
+  "mode": "full"
+ },
+ {
+  "stage": "b_e1",
+  "rc": 0,
+  "seconds": 73,
+  "mode": "full"
+ },
+ {
+  "stage": "b_e2",
+  "rc": 0,
+  "seconds": 59,
+  "mode": "full"
+ },
+ {
+  "stage": "b_e3",
+  "rc": 0,
+  "seconds": 81,
+  "mode": "full"
+ },
+ {
+  "stage": "b_v3_e1",
+  "rc": 0,
+  "seconds": 46,
+  "mode": "full"
+ },
+ {
+  "stage": "b_v3_novelty",
+  "rc": 0,
+  "seconds": 2587,
+  "mode": "full"
+ },
+ {
+  "stage": "b_v3_invariant",
+  "rc": 0,
+  "seconds": 233,
+  "mode": "full"
+ },
+ {
+  "stage": "b_v3_gap",
+  "rc": 0,
+  "seconds": 931,
+  "mode": "full"
+ },
+ {
+  "stage": "q_ablation",
+  "rc": 0,
+  "seconds": 683,
+  "mode": "full"
+ },
+ {
+  "stage": "q_control",
+  "rc": 0,
+  "seconds": 3217,
+  "mode": "full"
+ },
+ {
+  "stage": "q_kernel",
+  "rc": 0,
+  "seconds": 3159,
+  "mode": "full"
+ }
+]

@@ -1,0 +1,2 @@
+full-test AUC (all target flows): 0.9029 | AUC on the 400 hardware flows (exact simulator): 0.906 | params 890
+saved to results/hw_inputs_retrained.npz ; exact-simulator AUC on 400 flows = 0.906

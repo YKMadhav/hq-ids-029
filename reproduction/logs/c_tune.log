@@ -1,0 +1,10 @@
+dt done 12 s val_auc 0.9699
+logreg done 14 s val_auc 0.9544
+knn done 123 s val_auc 0.9694
+gnb done 1 s val_auc 0.8682
+rf done 185 s val_auc 0.979
+extratrees done 40 s val_auc 0.9787
+histgb done 28 s val_auc 0.9798
+adaboost done 206 s val_auc 0.9674
+xgb done 15 s val_auc 0.9799
+mlp done 62 s val_auc 0.9746

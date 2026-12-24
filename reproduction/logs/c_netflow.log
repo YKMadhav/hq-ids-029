@@ -1,0 +1,87 @@
+{
+ "UNSW": {
+  "rows_in_sample": 159455,
+  "rows_after_dedup": 38309,
+  "attack_rate_after_dedup": 0.1800360228666893
+ },
+ "TON": {
+  "rows_in_sample": 192696,
+  "rows_after_dedup": 57198,
+  "attack_rate_after_dedup": 0.8213748732473164
+ },
+ "CIC18": {
+  "rows_in_sample": 173024,
+  "rows_after_dedup": 110521,
+  "attack_rate_after_dedup": 0.1374580396485736
+ },
+ "n_features": 39,
+ "single_feature_auc_top6": {
+  "UNSW": {
+   "MIN_TTL": 0.9803140675328915,
+   "MAX_TTL": 0.9782158768428298,
+   "MIN_IP_PKT_LEN": 0.9626428195480677,
+   "DNS_TTL_ANSWER": 0.8321829426019182,
+   "DNS_QUERY_ID": 0.7878231401524545,
+   "DNS_QUERY_TYPE": 0.7385151765880156
+  },
+  "TON": {
+   "DNS_TTL_ANSWER": 0.6337514170715395,
+   "NUM_PKTS_UP_TO_128_BYTES": 0.6113605539470384,
+   "SERVER_TCP_FLAGS": 0.6105249759785253,
+   "TCP_WIN_MAX_IN": 0.5920920622229429,
+   "OUT_PKTS": 0.5911228626954138,
+   "NUM_PKTS_1024_TO_1514_BYTES": 0.579801060021313
+  },
+  "CIC18": {
+   "DURATION_IN": 0.9402632875506427,
+   "FLOW_DURATION_MILLISECONDS": 0.9089319575231634,
+   "DURATION_OUT": 0.8827724612213091,
+   "TCP_WIN_MAX_IN": 0.8732172096709994,
+   "NUM_PKTS_512_TO_1024_BYTES": 0.8284373292390675,
+   "DNS_QUERY_ID": 0.819952152372772
+  }
+ }
+}
+                                           auc  bal_acc  recall    fpr
+exp                              model                                
+fewlabel_1000_calib1%FPR         rf      0.978    0.830   0.669  0.009
+                                 xgb     0.978    0.844   0.696  0.009
+fewlabel_1000_calib5%FPR         rf      0.978    0.948   0.941  0.045
+                                 xgb     0.978    0.938   0.923  0.048
+fewlabel_1000_thr0.5             rf      0.978    0.935   0.941  0.072
+                                 xgb     0.978    0.933   0.938  0.072
+fewlabel_100_calib1%FPR          rf      0.950    0.865   0.774  0.044
+                                 xgb     0.947    0.865   0.783  0.053
+fewlabel_100_calib5%FPR          rf      0.950    0.884   0.830  0.061
+                                 xgb     0.947    0.873   0.809  0.063
+fewlabel_100_thr0.5              rf      0.950    0.822   0.838  0.194
+                                 xgb     0.947    0.829   0.859  0.200
+in_domain                        logreg  0.954    0.897   0.955  0.161
+                                 rf      0.989    0.970   0.971  0.032
+                                 xgb     0.990    0.969   0.970  0.032
+multisource_zscore               logreg  0.524    0.549   0.442  0.344
+                                 rf      0.430    0.508   0.091  0.074
+                                 xgb     0.429    0.382   0.130  0.367
+zeroshot_raw                     logreg  0.532    0.532   0.451  0.387
+                                 rf      0.533    0.455   0.048  0.137
+                                 xgb     0.429    0.451   0.044  0.142
+zeroshot_zscore                  logreg  0.564    0.521   0.470  0.427
+                                 rf      0.446    0.419   0.135  0.298
+                                 xgb     0.401    0.425   0.121  0.272
+zeroshot_zscore_no_testbed_feats logreg  0.478    0.499   0.455  0.457
+                                 rf      0.569    0.558   0.385  0.269
+                                 xgb     0.521    0.504   0.385  0.378
+src                              CIC18               TON             TON+CIC18  UNSW            UNSW+CIC18 UNSW+TON
+dst                              CIC18   TON  UNSW CIC18   TON  UNSW      UNSW CIC18   TON UNSW        TON    CIC18
+exp                                                                                                                
+fewlabel_1000_calib1%FPR           NaN  0.97  0.99  0.97   NaN  0.99       NaN  0.97  0.97  NaN        NaN      NaN
+fewlabel_1000_calib5%FPR           NaN  0.97  0.99  0.97   NaN  0.99       NaN  0.97  0.97  NaN        NaN      NaN
+fewlabel_1000_thr0.5               NaN  0.97  0.99  0.97   NaN  0.99       NaN  0.97  0.97  NaN        NaN      NaN
+fewlabel_100_calib1%FPR            NaN  0.89  0.99  0.95   NaN  0.98       NaN  0.96  0.91  NaN        NaN      NaN
+fewlabel_100_calib5%FPR            NaN  0.89  0.99  0.95   NaN  0.98       NaN  0.96  0.91  NaN        NaN      NaN
+fewlabel_100_thr0.5                NaN  0.89  0.99  0.95   NaN  0.98       NaN  0.96  0.91  NaN        NaN      NaN
+in_domain                         0.98   NaN   NaN   NaN  0.99   NaN       NaN   NaN   NaN  1.0        NaN      NaN
+multisource_zscore                 NaN   NaN   NaN   NaN   NaN   NaN      0.15   NaN   NaN  NaN       0.47     0.66
+zeroshot_raw                       NaN  0.47  0.38  0.26   NaN  0.58       NaN  0.43  0.45  NaN        NaN      NaN
+zeroshot_zscore                    NaN  0.49  0.42  0.27   NaN  0.15       NaN  0.61  0.47  NaN        NaN      NaN
+zeroshot_zscore_no_testbed_feats   NaN  0.60  0.48  0.44   NaN  0.26       NaN  0.76  0.59  NaN        NaN      NaN
