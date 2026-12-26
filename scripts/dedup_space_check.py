@@ -19,6 +19,11 @@ uniq = tr.drop_duplicates(subset=full, keep="first").reset_index(drop=True)
 pool = uniq[~h(uniq, full).isin(set(h(te, full)))].reset_index(drop=True)
 test = te[~h(te, full).isin(set(h(tr, full)))].reset_index(drop=True)
 twins = int(h(test, num).isin(set(h(pool, num))).sum())
+# Same partition built by hashing only the numeric model inputs (the stricter space the models see).
+uniq_n = tr.drop_duplicates(subset=num, keep="first").reset_index(drop=True)
+pool_n = uniq_n[~h(uniq_n, num).isin(set(h(te, num)))].reset_index(drop=True)
+test_n = te[~h(te, num).isin(set(h(tr, num)))].reset_index(drop=True)
 res = dict(full_columns=len(full), numeric_columns=len(num), pool_rows=len(pool), test_rows=len(test),
-           test_rows_with_numeric_twin_in_pool=twins, test_numeric_twin_fraction=twins / len(test))
+           test_rows_with_numeric_twin_in_pool=twins, test_numeric_twin_fraction=twins / len(test),
+           pool_rows_numeric_space=len(pool_n), test_rows_numeric_space=len(test_n))
 json.dump(res, open(OUT, "w"), indent=1); print(res)
