@@ -36,9 +36,8 @@ def dedupe(df):
     df = df[~(df.groupby(FEAT)['label'].transform('nunique') > 1)]; return df.drop_duplicates(FEAT).reset_index(drop=True)
 trd, ted = dedupe(tr), dedupe(te)
 k = lambda d: pd.util.hash_pandas_object(d[FEAT].round(6), index=False)
-# Remove cross-partition feature twins from both sides.  The test partition is
-# never used to select hyperparameters; its hashes only enforce disjointness.
-trd = trd[~k(trd).isin(set(k(ted)))].reset_index(drop=True)
+# Remove from the test side the vectors that also occur in training (same partition as directions.py).
+# Test rows never take part in selection.
 ted = ted[~k(ted).isin(set(k(trd)))].reset_index(drop=True)
 pool = trd
 X, y = pool[FEAT].values.astype(float), pool.label.values

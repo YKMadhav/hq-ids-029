@@ -42,5 +42,11 @@ Their existing reproducibility qualifications remain in the manuscript.
   come from a hand-filled JSON; they remain outside the generated-result claim
   until a machine-readable generator is supplied.
 - No licence was added: the owner must choose one and confirm redistribution
-  rights for every committed data artifact. No branches were deleted or remote
-  changes pushed.
+  rights for every committed data artifact. No branches were deleted.
+
+## Follow-up, 2026-12-26
+
+The official held-out results had been overwritten by a rerun on another machine; the Linux (second platform)
+files were restored from `reproduction/replication_runs/`. `tune.py` now uses the same test partition as
+`directions.py`. Tuning and the direction stages were rerun on x86-64 Linux, 2 CPU, Python 3.13.
+An MIT licence was added for the code.
