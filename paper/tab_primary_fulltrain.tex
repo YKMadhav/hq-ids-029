@@ -1,11 +1,11 @@
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrr}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr}
 \toprule
-Model & Acc.\ (\%) & Bal.\ acc.\ (\%) & AUC & MCC & FPR (\%) \\
+Model & Acc.\ (\%) & Bal.\ acc.\ (\%) & ROC-AUC & PR-AUC & MCC & FPR (\%) \\
 \midrule
-Majority class (train prior) & 48.15\,$\pm$\,0.00 & 50.00\,$\pm$\,0.00 & 0.500 & 0.000 & 0.0\,$\pm$\,0.0 \\
-One-split stump & 74.88\,$\pm$\,0.00 & 73.92\,$\pm$\,0.00 & 0.739 & 0.567 & 52.0\,$\pm$\,0.0 \\
-Random forest & 85.57\,$\pm$\,0.10 & 85.06\,$\pm$\,0.11 & 0.980 & 0.735 & 28.8\,$\pm$\,0.2 \\
-XGBoost & 86.63\,$\pm$\,0.03 & 86.16\,$\pm$\,0.02 & 0.983 & 0.752 & 26.3\,$\pm$\,0.1 \\
-Classical MLP & 84.75\,$\pm$\,0.94 & 84.23\,$\pm$\,0.97 & 0.963 & 0.718 & 29.7\,$\pm$\,1.9 \\
+Majority class (train prior) & 48.15\,$\pm$\,0.00 & 50.00\,$\pm$\,0.00 & 0.500 & 0.519 & 0.000 & 0.0\,$\pm$\,0.0 \\
+One-split stump & 74.88\,$\pm$\,0.00 & 73.92\,$\pm$\,0.00 & 0.739 & 0.674 & 0.567 & 52.0\,$\pm$\,0.0 \\
+Random forest & 85.56\,$\pm$\,0.12 & 85.04\,$\pm$\,0.13 & 0.980 & 0.983 & 0.735 & 28.8\,$\pm$\,0.3 \\
+XGBoost & 86.63\,$\pm$\,0.03 & 86.16\,$\pm$\,0.02 & 0.983 & 0.986 & 0.752 & 26.3\,$\pm$\,0.1 \\
+Classical MLP & 84.70\,$\pm$\,0.50 & 84.18\,$\pm$\,0.51 & 0.965 & 0.967 & 0.718 & 30.0\,$\pm$\,1.1 \\
 \bottomrule
 \end{tabular*}

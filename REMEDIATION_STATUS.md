@@ -16,26 +16,28 @@ record, not a new result report.
   include PR-AUC. Existing CSVs predate this field and must be regenerated.
 - `tests/test_tuning_protocol.py` prevents a return to pooled train/test tuning.
 
-## Publication gate
+## Completed corrected rerun
 
-The committed `classical/tuning/best_params.json`,
-`classical/tuning/tuned_vs_default.csv`, and files whose scripts read those
-parameters are historical. Do not cite the extended-classical tuning, threshold,
-extra-family, artifact, seed, active-labelling, or transfer tables until they
-are regenerated from corrected tuning output.
+The official UNSW training/testing CSVs were supplied locally on 2026-12-26.
+The corrected tuner, its dependent `classical/directions.py` stages, the three
+official held-out evaluations, and `scripts/generate_paper_numbers.py` were
+rerun using the project Python 3.11 environment. The regenerated tuning,
+threshold, extra-family, artifact, seed and unsupervised tables are now the
+current artifacts in this revision. The paper includes PR-AUC in its primary
+tables and explicitly records the main study's exploratory test exposure.
 
-The official UNSW training/testing CSVs are not included in this checkout. When
-they are available, run the corrected tuner, all dependent
-`classical/directions.py` stages, and the paper-number generator; retain the
-resulting data hashes and run manifest.
+`active_labelling.csv`, transfer, calibration and NetFlow-direction outputs do
+not depend on the corrected tuning file and were not rerun in this remediation.
+Their existing reproducibility qualifications remain in the manuscript.
 
 ## Audit disposition
 
 - The existing testbed-feature ablation is
   `scripts/run_grouped_artifact_ablation.py`; it is exploratory sample evidence,
   not an official-split substitute.
-- `active_labelling.csv` and `directions/extra.csv` use the historical tuning
-  parameters and are stale pending the rerun.
+- `directions/extra.csv` was regenerated from the corrected tuning parameters.
+  `active_labelling.csv` is a separate NetFlow-direction experiment and retains
+  its existing provenance and reproducibility caveats.
 - `paper/paper.tex` already discloses that reproducibility-comparison values
   come from a hand-filled JSON; they remain outside the generated-result claim
   until a machine-readable generator is supplied.

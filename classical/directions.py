@@ -24,7 +24,14 @@ def P(n):
     if 'hidden_layer_sizes' in p and isinstance(p['hidden_layer_sizes'], (list, str)): p['hidden_layer_sizes'] = tuple(json.loads(p['hidden_layer_sizes'].replace('(', '[').replace(')', ']').replace(',]', ']')) if isinstance(p['hidden_layer_sizes'], str) else p['hidden_layer_sizes'])
     return p
 rd = lambda p: pd.read_csv(p, encoding='utf-8-sig')
-tr = pd.concat([rd(f) for f in sorted(glob.glob(f'{D}/*UNSW*part*'))], ignore_index=True); te = rd(glob.glob(f'{D}/*testing-set.csv')[0])
+# Accept either staged ``UNSW*_part*`` shards or the official training CSV.
+# The latter is the reproducible path for the corrected official-split tuning.
+train_files = sorted(glob.glob(f'{D}/*training-set.csv')) or sorted(glob.glob(f'{D}/*UNSW*part*'))
+test_files = sorted(glob.glob(f'{D}/*testing-set.csv'))
+if not train_files or not test_files:
+    raise FileNotFoundError("Need official UNSW training and testing CSVs in DATA_DIR")
+tr = pd.concat([rd(f) for f in train_files], ignore_index=True)
+te = rd(test_files[0])
 FEAT = [c for c in tr.columns if c not in ['id', 'proto', 'service', 'state', 'attack_cat', 'label']]
 def dedupe(df):
     df = df[~(df.groupby(FEAT)['label'].transform('nunique') > 1)]; return df.drop_duplicates(FEAT).reset_index(drop=True)

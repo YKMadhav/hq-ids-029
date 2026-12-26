@@ -18,9 +18,9 @@
 > accuracy figure in the legacy sections is superseded.
 >
 > **Tuning remediation.** The former `classical/tune.py` selected parameters
-> after pooling official training and testing rows. The code is corrected, but
-> the committed extended-classical outputs and dependent tables must be rerun
-> before use. See [`REMEDIATION_STATUS.md`](REMEDIATION_STATUS.md).
+> after pooling official training and testing rows. The code and all dependent
+> official-UNSW classical tables were regenerated with training-only tuning on
+> 2026-12-26. See [`REMEDIATION_STATUS.md`](REMEDIATION_STATUS.md).
 >
 > **Headline finding:** after removing duplicated flows and using the official UNSW-NB15 train-to-test split, the
 > trained variational circuit gives no benefit over a bypass or a frozen random circuit, trails a classical MLP and

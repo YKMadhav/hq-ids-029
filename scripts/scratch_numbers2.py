@@ -33,14 +33,17 @@ def add(macro, write, booktabs):
     t = R("classical/tuning/tuned_vs_default.csv")
     pv = t.pivot_table(index="model", columns=["protocol", "setting"], values="acc")
     order = ["logreg", "dt", "knn", "gnb", "adaboost", "rf", "extratrees", "histgb", "xgb", "mlp"]
-    rows = [[NAME[m]] + [pc(pv.loc[m, (p, s)]) for p in ("A_test", "B_official") for s in ("default", "tuned")] for m in order]
-    write("tab_xtune.tex", booktabs(["Model", "Random: default", "tuned", "Official: default", "tuned"], rows, "lrrrr"))
-    for p, tag in (("A_test", "A"), ("B_official", "B")):
+    # A is an internal hold-out drawn exclusively from official training rows;
+    # B is the single final evaluation on the official test partition.
+    internal = "A_train_internal"
+    rows = [[NAME[m]] + [pc(pv.loc[m, (p, s)]) for p in (internal, "B_official") for s in ("default", "tuned")] for m in order]
+    write("tab_xtune.tex", booktabs(["Model", "Train internal: default", "tuned", "Official: default", "tuned"], rows, "lrrrr"))
+    for p, tag in ((internal, "A"), ("B_official", "B")):
         g = 100 * (pv[(p, "tuned")] - pv[(p, "default")])
         macro(f"xTuneMean{tag}", g.mean(), "{:+.2f}"); macro(f"xTuneMax{tag}", g.max(), "{:+.2f}")
     macro("xTuneModels", len(order), "{:d}")
     top = ["xgb", "histgb", "rf", "extratrees"]
-    for p, tag in (("A_test", "A"), ("B_official", "B")):
+    for p, tag in ((internal, "A"), ("B_official", "B")):
         gg = 100 * (pv[(p, "tuned")] - pv[(p, "default")]).loc[top]
         macro(f"xTuneTopMax{tag}", gg.abs().max(), "{:.2f}")
     # ---------------- seeds ----------------

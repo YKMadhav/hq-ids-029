@@ -1,10 +1,10 @@
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrr}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr}
 \toprule
-Model & Acc.\ (\%) & Bal.\ acc.\ (\%) & AUC & MCC & FPR (\%) \\
+Model & Acc.\ (\%) & Bal.\ acc.\ (\%) & ROC-AUC & PR-AUC & MCC & FPR (\%) \\
 \midrule
-Classical MLP & 84.09\,$\pm$\,0.97 & 83.54\,$\pm$\,1.02 & 0.967 & 0.709 & 31.4\,$\pm$\,2.4 \\
-Hybrid QNN (trained VQC) & 84.11\,$\pm$\,1.05 & 83.54\,$\pm$\,1.11 & 0.970 & 0.710 & 31.6\,$\pm$\,2.7 \\
-Hybrid, VQC bypassed & 85.82\,$\pm$\,1.04 & 85.34\,$\pm$\,1.10 & 0.972 & 0.736 & 27.4\,$\pm$\,2.7 \\
-Hybrid, VQC frozen random & 84.09\,$\pm$\,1.69 & 83.53\,$\pm$\,1.80 & 0.966 & 0.710 & 31.6\,$\pm$\,4.7 \\
+Classical MLP & 84.66\,$\pm$\,0.88 & 84.13\,$\pm$\,0.91 & 0.967 & 0.969 & 0.718 & 30.2\,$\pm$\,1.7 \\
+Hybrid QNN (trained VQC) & 84.41\,$\pm$\,0.48 & 83.85\,$\pm$\,0.52 & 0.967 & 0.969 & 0.715 & 31.1\,$\pm$\,1.5 \\
+Hybrid, VQC bypassed & 85.38\,$\pm$\,0.89 & 84.88\,$\pm$\,0.94 & 0.969 & 0.970 & 0.730 & 28.6\,$\pm$\,2.3 \\
+Hybrid, VQC frozen random & 84.40\,$\pm$\,1.60 & 83.87\,$\pm$\,1.68 & 0.965 & 0.967 & 0.713 & 30.5\,$\pm$\,3.8 \\
 \bottomrule
 \end{tabular*}

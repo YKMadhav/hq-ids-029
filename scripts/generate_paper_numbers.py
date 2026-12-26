@@ -85,8 +85,8 @@ def model_table(frame: pd.DataFrame, order: list) -> str:
             continue
         sd = lambda c: g[c].std(ddof=1) if len(g) > 1 else 0.0
         rows.append([LABELS.get(m, m), pm(g.accuracy.mean(), sd("accuracy")), pm(g.balanced_accuracy.mean(), sd("balanced_accuracy")),
-                     f"{g.roc_auc.mean():.3f}", f"{g.mcc.mean():.3f}", pm(g.fpr.mean(), sd("fpr"), 1)])
-    return booktabs(["Model", "Acc.\\ (\\%)", "Bal.\\ acc.\\ (\\%)", "AUC", "MCC", "FPR (\\%)"], rows, "lrrrrr")
+                     f"{g.roc_auc.mean():.3f}", f"{g.pr_auc.mean():.3f}", f"{g.mcc.mean():.3f}", pm(g.fpr.mean(), sd("fpr"), 1)])
+    return booktabs(["Model", "Acc.\\ (\\%)", "Bal.\\ acc.\\ (\\%)", "ROC-AUC", "PR-AUC", "MCC", "FPR (\\%)"], rows, "lrrrrrr")
 
 
 def platform_table(first_neg: int) -> None:
@@ -181,6 +181,7 @@ def main() -> None:
         macro(f"acc{tag}", pct(g.accuracy.mean()))
         macro(f"accSd{tag}", pct(g.accuracy.std(ddof=1)))
         macro(f"auc{tag}", g.roc_auc.mean(), "{:.3f}")
+        macro(f"pr{tag}", g.pr_auc.mean(), "{:.3f}")
         macro(f"fpr{tag}", pct(g.fpr.mean()), "{:.1f}")
     gf = full[full.model == "ClassicalMLP"]
     macro("accMlpFull", pct(gf.accuracy.mean()))
