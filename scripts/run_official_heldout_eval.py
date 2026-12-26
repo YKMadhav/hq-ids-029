@@ -257,7 +257,7 @@ def main() -> int:
         pd.DataFrame(records_boot).to_csv(os.path.join(RESULTS_DIR, f"official_heldout_bootstrap{args.tag}.csv"), index=False)
     os.makedirs(RESULTS_DIR, exist_ok=True)
     frame.to_csv(os.path.join(RESULTS_DIR, f"official_heldout_results{args.tag}.csv"), index=False)
-    cols = ["accuracy", "balanced_accuracy", "roc_auc", "mcc", "fpr"]
+    cols = ["accuracy", "balanced_accuracy", "roc_auc", "pr_auc", "mcc", "fpr"]
     summary = {"partitions": info, "caveat": "random partition of the same captures; not temporal/cross-network; "
                                              "accuracy/FPR are prevalence-dependent", "models": {}}
     for name, group in frame.groupby("model", sort=False):

@@ -29,6 +29,7 @@ from sklearn.metrics import (
     recall_score,
     f1_score,
     roc_auc_score,
+    average_precision_score,
     confusion_matrix,
 )
 
@@ -151,6 +152,7 @@ def compute_metrics(y_true: np.ndarray, y_pred: np.ndarray, y_prob: np.ndarray) 
         "f1_macro": float(f1_score(y_true, y_pred, average="macro", zero_division=0)),
         "f1_weighted": float(f1_score(y_true, y_pred, average="weighted", zero_division=0)),
         "roc_auc": float(roc_auc_score(y_true, scores)),
+        "pr_auc": float(average_precision_score(y_true, scores)),
         # Accuracy depends on class prevalence (a flag-everything detector scores the
         # attack rate); balanced accuracy and MCC do not, so report them alongside it.
         "balanced_accuracy": float(balanced_accuracy_score(y_true, y_pred)),
