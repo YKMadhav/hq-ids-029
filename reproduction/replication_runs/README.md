@@ -12,6 +12,8 @@ The paper's summary figures from these runs are in `reproduction/rerun_compariso
 | o_reproduce_earlier_run_reused_outputs_112files.zip | An earlier rerun of the same pipeline, not cited. Its own verification gives 80 of 88 files identical and its `RUN_MANIFEST.json` is byte-identical to the first run's, which suggests it reused existing outputs instead of regenerating them (the resume trap that `--fresh` later fixed). Kept for completeness, not as evidence of reproduction |
 | qadv_extra_group_a / _pb / _qs.zip | Kaggle rerun of the leftover `qadv` scripts (groups a, pb, qs) |
 | results_bundle_*.zip | Output bundles of full-data runs on a local Mac (timestamps in the file names) |
+| third_platform_mac_audit_vibe.zip | Independent rerun on a Mac by a second auditor (Mistral Vibe), taken from the former branch `audit-vibe` (300 files: logs, verifier output, regenerated results). The auditor's macOS user name in file paths was replaced by `<HOME>`, `<CLONE>` and `<AUDIT_CLONE>`; nothing else was edited. It was run on an earlier commit (3a28b78), before the duplicate fixes. |
+| fourth_platform_arm64_audit_gemini.zip | Independent arm64 macOS rerun of 37 rebuilt-pipeline stages on commit 10e2b8e by a third auditor (Gemini), taken from the former branch `audit-gemini` (77 files: `AUDIT_GEMINI_REPORT.md`, `audit_gemini_logs/`, regenerated results). Verifier: 402 of 467 macros identical, 13 last-digit, 52 different. No path scrubbing was needed. |
 
 Integrity: `SHA256SUMS.txt` (verify with `sha256sum -c SHA256SUMS.txt`).
 Not archived: the raw datasets (tens of GB, gitignored by design; see `datasets/README.md`).
