@@ -4,11 +4,10 @@
 Models have *parameters* (learned from data, e.g. tree splits, weights) and *hyperparameters* (set before training, e.g. tree depth, learning rate, regularisation C). Tuning = searching hyperparameters to maximise a validation score.
 Rules: (1) choose on a validation set, never the test set; (2) give every model the same budget (here 10 random-search trials on a 40k-flow official-training subsample, scored by validation AUC); (3) refit on official training rows and evaluate on the official test once; (4) report default vs tuned, so the gain from tuning is visible. Random search beats grid search when only a few hyperparameters matter.
 
-The current committed tuning CSVs were made by an older script that pooled
-official training and testing rows before the validation split. They are
-historical and must be regenerated with the corrected script before they are
-used in a paper. The corrected script labels its secondary, training-only
-hold-out `A_train_internal` and its final evaluation `B_official`.
+The committed tuning CSVs were regenerated on 2026-12-26 with the corrected script, which selects
+hyperparameters from official-training rows only. The secondary, training-only hold-out is labelled
+`A_train_internal` and the final evaluation `B_official`. An older version pooled official training and
+testing rows before the validation split.
 Files: `classical/tune.py`, `classical/tuning/best_params.json`, `classical/tuning/tuned_vs_default.csv`.
 
 ## Coverage of classical families (honest status)

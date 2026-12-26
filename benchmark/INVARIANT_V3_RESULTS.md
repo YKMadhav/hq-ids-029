@@ -1,3 +1,5 @@
+> **Historical snapshot.** Written from the first run; the result files in this folder were regenerated later, so some figures here differ from them. Current numbers and their limits are in `paper/paper.tex`.
+
 # Direction 1: source-invariant representations (four NetFlow-v3 sources)
 
 Script `run_invariant3.py`; results `results/v3_invariant.csv`, `results/v3_invariant_diag.csv`. Leave-one-source-out: train on 3 sources (12,000 flows), test on the 4th (balanced pool minus 300 benign reference flows), 5 seeds. All tables are generated from the CSVs.

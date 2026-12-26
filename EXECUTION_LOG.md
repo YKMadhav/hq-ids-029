@@ -1,3 +1,5 @@
+> **Historical snapshot.** A running log of the original pipeline, including superseded values. Current numbers and their limits are in `paper/paper.tex`.
+
 # Project HQ-IDS-029: Execution Log & Audit Trail
 
 This document provides a real-time, chronological audit trail of all architectural choices, script executions, file creations, errors encountered, and autonomous decisions made during Project **HQ-IDS-029**.

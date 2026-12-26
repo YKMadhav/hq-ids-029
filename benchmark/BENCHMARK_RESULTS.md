@@ -1,3 +1,5 @@
+> **Historical snapshot.** Written from the first run; the result files in this folder were regenerated later, so some figures here differ from them. Current numbers and their limits are in `paper/paper.tex`.
+
 # Three-source benchmark on the NetFlow-v2 samples (direction 1)
 Scripts: `bcommon.py`, `run_benchmark.py` (stages e1, e2, e3); data tables in `results/`. Data: the user-run sampler outputs for NF-UNSW-NB15-v2, NF-ToN-IoT-v2 and NF-CSE-CIC-IDS2018-v2 (the sample CSVs are not committed: ~50 MB). 39 shared features; IPs, ports, labels excluded from model inputs; `log1p(|x|)` scaling as before.
 

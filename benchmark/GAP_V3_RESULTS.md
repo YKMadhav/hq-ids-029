@@ -1,3 +1,5 @@
+> **Historical snapshot.** Written from the first run; the result files in this folder were regenerated later, so some figures here differ from them. Current numbers and their limits are in `paper/paper.tex`.
+
 # Direction 2: is the Full-hybrid gap over the matched classical layer real? (v3, 50+50 shots, 16 pairs, 10 seeds)
 
 Script `run_gap3.py`; results `results/v3_gap.csv`. Same protocol as `NOVELTY_V3_RESULTS.md` (family removed from training, tested in another source, k=50 attack + 50 benign shots, weight 10, threshold from 300 held-out target benign flows), but 10 seeds, two training lengths and two extra controls. Parameter counts: Full 890, Classical 890, Frozen 878 (random circuit, not trained), MLP 926.

@@ -1,3 +1,5 @@
+> **Historical snapshot.** Written from the first run; the result files in this folder were regenerated later, so some figures here differ from them. Current numbers and their limits are in `paper/paper.tex`.
+
 # Different-source novelty test on four NetFlow-v3 sources
 
 Scripts: `bcommon3.py`, `run_novelty3.py` (stages `e1`, `nov`). Data: v3 samples made by `data_prep/make_v3_samples.py` (not committed, about 85 MB). Results: `results/v3_e1_source_id.csv`, `results/v3_novelty.csv`. Tables below are generated from those CSVs.
