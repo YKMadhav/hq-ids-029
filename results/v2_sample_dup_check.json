@@ -32,19 +32,19 @@
   ]
  },
  "CSE-CIC-IDS2018": {
-  "rows_after_row_dedup": 110520,
+  "rows_after_row_dedup": 110521,
   "feature_columns": 39,
   "rows_sharing_feature_vector": 2095,
-  "fraction_sharing": 0.018955845095910244,
+  "fraction_sharing": 0.018955673582396106,
   "extra_rows_to_remove": 1168,
   "label_conflict_rows": 0,
-  "test_twin_in_train_fraction_mean": 0.004288816503800218,
+  "test_twin_in_train_fraction_mean": 0.004487672472291338,
   "test_twin_in_train_fraction_by_seed": [
-   0.004614549402823019,
-   0.004433586681143685,
-   0.003709735794426348,
-   0.004931234165761853,
-   0.0037549764748461816
+   0.004523863379325944,
+   0.004161954308979868,
+   0.0040262384076000905,
+   0.005157204252431577,
+   0.004569102013119204
   ]
  }
 }
