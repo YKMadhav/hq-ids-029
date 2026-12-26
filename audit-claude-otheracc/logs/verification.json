@@ -1,0 +1,582 @@
+{
+ "files": [
+  {
+   "file": "benchmark/results/e1_pairs.csv",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "benchmark/results/e1_source_id.csv",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "benchmark/results/e2_compat.csv",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "benchmark/results/e3_family.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.146"
+  },
+  {
+   "file": "benchmark/results/e3_loso.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.156"
+  },
+  {
+   "file": "benchmark/results/v3_e1_source_id.csv",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "benchmark/results/v3_gap.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.474"
+  },
+  {
+   "file": "benchmark/results/v3_invariant.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.155"
+  },
+  {
+   "file": "benchmark/results/v3_invariant_diag.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.0016"
+  },
+  {
+   "file": "benchmark/results/v3_novelty.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.494"
+  },
+  {
+   "file": "classical/calib/calibration_all.csv",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "classical/calib/calibration_summary.csv",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "classical/calib/group_splits.csv",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "classical/directions/artifact.csv",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "classical/directions/extra.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 67.6"
+  },
+  {
+   "file": "classical/directions/permutation_importance_top15.json",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "classical/directions/seed_ci.json",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.00138"
+  },
+  {
+   "file": "classical/directions/seeds.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.00385"
+  },
+  {
+   "file": "classical/directions/thresh.csv",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "classical/directions/unsup.csv",
+   "tier": "<=1e-9",
+   "note": "max abs diff 2.22e-16"
+  },
+  {
+   "file": "classical/netflow/netflow_audit.json",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "classical/netflow/netflow_cross_all.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.00801"
+  },
+  {
+   "file": "classical/netflow_dir/active_labelling.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 1"
+  },
+  {
+   "file": "classical/netflow_dir/drift.csv",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "classical/netflow_dir/drift_summary.json",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "classical/netflow_dir/evasion.csv",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "classical/netflow_dir/feature_importance.csv",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "classical/netflow_dir/feature_stability.json",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "classical/results/data_audit.json",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "classical/results/results_all.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.00155"
+  },
+  {
+   "file": "classical/results/results_summary.csv",
+   "tier": "STRUCTURE",
+   "note": "text/label columns differ"
+  },
+  {
+   "file": "classical/ton/ton_audit.json",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "classical/ton/ton_cross_all.csv",
+   "tier": "<=1e-3",
+   "note": "max abs diff 1.41e-06"
+  },
+  {
+   "file": "classical/transfer/transfer_fix_all.csv",
+   "tier": "<=1e-6",
+   "note": "max abs diff 2.72e-08"
+  },
+  {
+   "file": "classical/tuning/best_params.json",
+   "tier": "<=1e-3",
+   "note": "max abs diff 0.000112"
+  },
+  {
+   "file": "classical/tuning/tuned_vs_default.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.00409"
+  },
+  {
+   "file": "quantum/hw_package/results/ideal_200pc.json",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "quantum/hw_package/results/noisy_200pc.json",
+   "tier": "STRUCTURE",
+   "note": "keys differ"
+  },
+  {
+   "file": "quantum/results/ablation_30seeds.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.352"
+  },
+  {
+   "file": "quantum/results/ablation_stats.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 3"
+  },
+  {
+   "file": "quantum/results/control_30seeds.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.0183"
+  },
+  {
+   "file": "quantum/results/control_stats.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 2"
+  },
+  {
+   "file": "quantum/results/fewlabel.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.254"
+  },
+  {
+   "file": "quantum/results/fewlabel_stats.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 2"
+  },
+  {
+   "file": "quantum/results/kernel.csv",
+   "tier": "<=1e-9",
+   "note": "max abs diff 4.7e-12"
+  },
+  {
+   "file": "quantum/results/kernel_stats.csv",
+   "tier": "identical",
+   "note": "byte-identical"
+  },
+  {
+   "file": "quantum/results/noise.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.00249"
+  },
+  {
+   "file": "quantum/results/novel_family.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.199"
+  },
+  {
+   "file": "quantum/results/novel_screened.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.199"
+  },
+  {
+   "file": "quantum/results/novel_screened_stats.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 2"
+  },
+  {
+   "file": "quantum/results/novel_stats.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 1"
+  },
+  {
+   "file": "quantum/results/sweep.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 0.0196"
+  },
+  {
+   "file": "quantum/results/sweep_stats.csv",
+   "tier": ">1e-3",
+   "note": "max abs diff 3"
+  },
+  {
+   "file": "results/PAPER_NUMBERS.json",
+   "tier": "STRUCTURE",
+   "note": "value differs at /accByp"
+  }
+ ],
+ "skipped": [
+  [
+   "quantum/hw_package/results/hardware_200pc.json",
+   "real IBM ibm_kingston output, not regenerable"
+  ],
+  [
+   "quantum/hw_package/results/hardware_5pc.json",
+   "real IBM ibm_kingston output, not regenerable"
+  ]
+ ],
+ "macros": {
+  "counts": {
+   "DIFFERENT": 66,
+   "same": 363,
+   "last-digit": 15
+  },
+  "different": {
+   "accByp": [
+    "85.82",
+    "84.53"
+   ],
+   "accFrz": [
+    "84.09",
+    "85.60"
+   ],
+   "accHqnn": [
+    "84.11",
+    "83.38"
+   ],
+   "accMlp": [
+    "84.09",
+    "84.76"
+   ],
+   "accMlpFull": [
+    "84.75",
+    "85.98"
+   ],
+   "accSHqnn": [
+    "92.75",
+    "92.69"
+   ],
+   "accSMlp": [
+    "92.75",
+    "92.84"
+   ],
+   "accSdByp": [
+    "1.04",
+    "0.94"
+   ],
+   "accSdFrz": [
+    "1.69",
+    "2.47"
+   ],
+   "accSdHqnn": [
+    "1.05",
+    "0.80"
+   ],
+   "accSdMlp": [
+    "0.97",
+    "1.10"
+   ],
+   "aucDiffHqMlp": [
+    "0.003",
+    "0.001"
+   ],
+   "aucMlp": [
+    "0.967",
+    "0.969"
+   ],
+   "bootDiffHqnnMlp": [
+    "0.01",
+    "-1.38"
+   ],
+   "bootDiffMax": [
+    "+1.55",
+    "-0.15"
+   ],
+   "bootDiffMin": [
+    "-2.48",
+    "-3.19"
+   ],
+   "bootNegSeeds": [
+    "2",
+    "5"
+   ],
+   "bootPosSeeds": [
+    "3",
+    "0"
+   ],
+   "bypDiffAcc": [
+    "+1.71",
+    "+1.15"
+   ],
+   "dFullByp": [
+    "-0.16",
+    "-0.47"
+   ],
+   "dFullFrz": [
+    "0.08",
+    "-0.53"
+   ],
+   "fprHqnn": [
+    "31.6",
+    "33.5"
+   ],
+   "fprMlp": [
+    "31.4",
+    "29.8"
+   ],
+   "maeNoisyLo": [
+    "0.061",
+    "0.066"
+   ],
+   "pFullByp": [
+    "0.391",
+    "0.015"
+   ],
+   "pFullFrz": [
+    "0.651",
+    "0.007"
+   ],
+   "pOffByp": [
+    "0.058",
+    "0.077"
+   ],
+   "permDropOne": [
+    "11.1",
+    "10.0"
+   ],
+   "permDropThree": [
+    "7.9",
+    "8.6"
+   ],
+   "permDropTwo": [
+    "8.9",
+    "8.7"
+   ],
+   "permFeatThree": [
+    "ct\\_state\\_ttl",
+    "swin"
+   ],
+   "permFeatTwo": [
+    "swin",
+    "sttl"
+   ],
+   "qAblFbMax": [
+    "0.0040",
+    "0.0043"
+   ],
+   "qAblXfMax": [
+    "+0.0191",
+    "+0.0189"
+   ],
+   "qNoiseMax": [
+    "0.0001",
+    "0.0003"
+   ],
+   "qSwFrMax": [
+    "0.0024",
+    "0.0020"
+   ],
+   "qZsFb": [
+    "+0.0079",
+    "+0.0111"
+   ],
+   "qZsFf": [
+    "+0.0009",
+    "+0.0031"
+   ],
+   "qZsXf": [
+    "-0.0713",
+    "-0.0735"
+   ],
+   "scGapLongClassical": [
+    "0.9395",
+    "0.9391"
+   ],
+   "scGapLongDClassical": [
+    "+0.0044",
+    "+0.0051"
+   ],
+   "scGapLongDFrozen": [
+    "+0.0017",
+    "+0.0012"
+   ],
+   "scGapLongDMlp": [
+    "+0.0004",
+    "+0.0008"
+   ],
+   "scGapLongFrozen": [
+    "0.9422",
+    "0.9429"
+   ],
+   "scGapLongFull": [
+    "0.9438",
+    "0.9441"
+   ],
+   "scGapLongHiClassical": [
+    "+0.0089",
+    "+0.0098"
+   ],
+   "scGapLongHiFrozen": [
+    "+0.0053",
+    "+0.0048"
+   ],
+   "scGapLongHiMlp": [
+    "+0.0040",
+    "+0.0048"
+   ],
+   "scGapLongLoClassical": [
+    "-0.0002",
+    "+0.0003"
+   ],
+   "scGapLongLoFrozen": [
+    "-0.0020",
+    "-0.0023"
+   ],
+   "scGapShortClassical": [
+    "0.9213",
+    "0.9204"
+   ],
+   "scGapShortDClassical": [
+    "+0.0087",
+    "+0.0095"
+   ],
+   "scGapShortDMlp": [
+    "+0.0029",
+    "+0.0026"
+   ],
+   "scGapShortHiClassical": [
+    "+0.0180",
+    "+0.0189"
+   ],
+   "scGapShortHiMlp": [
+    "+0.0077",
+    "+0.0066"
+   ],
+   "scGapShortLoClassical": [
+    "-0.0006",
+    "+0.0001"
+   ],
+   "scGapShortLoFrozen": [
+    "-0.0013",
+    "-0.0011"
+   ],
+   "scGapShortLoMlp": [
+    "-0.0019",
+    "-0.0015"
+   ],
+   "scGapShortMlp": [
+    "0.9272",
+    "0.9274"
+   ],
+   "scHwAucNoisy": [
+    "0.9186",
+    "0.9171"
+   ],
+   "scLosoDann": [
+    "0.445",
+    "0.452"
+   ],
+   "shuffleAuc": [
+    "0.390",
+    "0.455"
+   ],
+   "shuffleAucLo": [
+    "0.17",
+    "0.27"
+   ],
+   "shuffleAucSe": [
+    "0.052",
+    "0.047"
+   ],
+   "threadSumPDiff": [
+    "0.0099",
+    "0.0046"
+   ],
+   "xTuneMeanB": [
+    "+0.67",
+    "+0.70"
+   ]
+  },
+  "extra": []
+ },
+ "tables_differing": [
+  "paper/tab_ablation_official.tex",
+  "paper/tab_multiclass.tex",
+  "paper/tab_phase4.tex",
+  "paper/tab_primary.tex",
+  "paper/tab_primary_fulltrain.tex",
+  "paper/tab_qabl.tex",
+  "paper/tab_qadv_zeroday.tex",
+  "paper/tab_qctrl.tex",
+  "paper/tab_qfew.tex",
+  "paper/tab_qnoise.tex",
+  "paper/tab_qnov.tex",
+  "paper/tab_qsweep.tex",
+  "paper/tab_qzs.tex",
+  "paper/tab_sample30.tex",
+  "paper/tab_scgap.tex",
+  "paper/tab_schw.tex",
+  "paper/tab_scloso.tex",
+  "paper/tab_xactive.tex",
+  "paper/tab_xextra.tex",
+  "paper/tab_xseeds.tex",
+  "paper/tab_xtune.tex",
+  "paper/tab_zeroday.tex"
+ ]
+}
