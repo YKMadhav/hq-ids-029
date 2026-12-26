@@ -1,0 +1,5 @@
+dataset,n_seeds,mean_diff,neg_seeds
+NF_CIC18,60,0.002897,6
+NF_TON,60,0.001981,14
+NF_UNSW,60,0.000492,13
+UNSW_orig,60,0.000312,26

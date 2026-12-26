@@ -11,7 +11,7 @@ TEX = os.path.join(REPO, "paper", "paper.tex")
 
 def _prose_lines():
     for line in open(TEX, encoding="utf-8"):
-        body = line.split("%")[0]
+        body = re.split(r"(?<!\\)%", line)[0]
         if "\\bibitem" in body or "\\documentclass" in body or "allow-literal" in line:
             continue
         yield body

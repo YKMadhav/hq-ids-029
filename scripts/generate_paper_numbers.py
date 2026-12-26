@@ -162,7 +162,7 @@ def main() -> None:
         macro(f"accSd{tag}", pct(abl[abl.model == m].accuracy.std(ddof=1)))
     from scipy import stats as _st
     _w = abl.pivot(index="seed", columns="model", values="accuracy"); _d = _w["QNN_Bypassed"] - _w["HybridQNN"]
-    macro("aucDiffHqMlp", abs(round(abl[abl.model == "HybridQNN"].roc_auc.mean(), 3) - round(abl[abl.model == "ClassicalMLP"].roc_auc.mean(), 3)), "{:.3f}")
+    macro("aucDiffHqMlp", round(abl[abl.model == "HybridQNN"].roc_auc.mean(), 3) - round(abl[abl.model == "ClassicalMLP"].roc_auc.mean(), 3), "{:+.3f}")
     macro("bypDiffAcc", pct(_d.mean()), "{:+.2f}"); macro("bypPosSeeds", int((_d > 0).sum()), "{}")
     macro("pOffByp", _st.ttest_rel(_w["QNN_Bypassed"], _w["HybridQNN"]).pvalue, "{:.3f}")
 
@@ -482,6 +482,15 @@ def main() -> None:
     _add_scratch(macro, write, booktabs)
     from scratch_numbers2 import add as _add_scratch2
     _add_scratch2(macro, write, booktabs)
+    # 60-seed in-domain edge of the full hybrid over the 12-parameter classical layer
+    # (reproduction/seed60_edge.py reads the archived 60-seed run).
+    e60 = pd.read_csv(os.path.join(REPO, "results", "seed60_edge.csv"))
+    macro("sixtyEdgeLo", e60.mean_diff.min(), "{:.4f}"); macro("sixtyEdgeHi", e60.mean_diff.max(), "{:.4f}")
+    macro("sixtySeeds", int(e60.n_seeds.iloc[0]), "{}")
+    _w = e60.loc[e60.neg_seeds.idxmax()]
+    macro("sixtyNegMax", int(_w.neg_seeds), "{}")
+    macro("sixtyNegMaxSet", {"UNSW_orig": "UNSW-NB15", "NF_UNSW": "NF-UNSW", "NF_CIC18": "NF-CIC18", "NF_TON": "NF-ToN-IoT"}[_w.dataset], "{}")
+    macro("sixtyNegMin", int(e60.neg_seeds.min()), "{}")
     rr = json.load(open(os.path.join(REPO, "reproduction", "rerun_comparison.json")))
     for _name, _key in (("rrQMax", "quantum_max_auc_change"), ("rrNfMax", "netflow_max_auc_change"),
                         ("rrMedMax", "median_change_max"), ("rrTuneDiff", "tuning_table_diff_between_two_second_platform_runs"),
@@ -493,10 +502,12 @@ def main() -> None:
                         ("rrFirstGapLo", "first_run_gap_seed_min"), ("rrFirstGapHi", "first_run_gap_seed_max"),
                         ("rrFirstPByp", "first_run_p_full_vs_bypassed"), ("rrFirstPFrz", "first_run_p_full_vs_frozen"),
                         ("rrVerRaw", "verdict_changes_raw"), ("rrVerHolm", "verdict_changes_holm"), ("rrVerN", "verdict_comparisons"),
+                        ("rrFirstLoShort", "first_run_gap_lo_short"), ("rrFirstLoLong", "first_run_gap_lo_long"),
+                        ("rrArmLoShort", "arm_gap_lo_short"), ("rrArmLoLong", "arm_gap_lo_long"), ("rrArmDShort", "arm_gap_d_short"), ("rrArmDLong", "arm_gap_d_long"),
                         ("rrSrN", "seedrep_ablation_comparisons"), ("rrSrKeep", "seedrep_keep_direction"), ("rrSrIn", "seedrep_in_domain"),
                         ("rrSrZsKeep", "seedrep_zeroshot_keep"), ("rrSrZs", "seedrep_zeroshot"), ("rrSrHolmIn", "seedrep_holm_differs_in_domain"),
                         ("rrSrHolmZs", "seedrep_holm_differs_zeroshot"), ("rrSrCtl", "seedrep_control_comparisons"),
-                        ("rrSrCtlChg", "seedrep_control_verdict_changes"), ("rrEdgeLo", "seedrep_edge_lo_auc"), ("rrEdgeHi", "seedrep_edge_hi_auc"),
+                        ("rrSrCtlChg", "seedrep_control_verdict_changes"),
                         ("rrUnrCal", "unrepro_calibration_rows"), ("rrUnrTon", "unrepro_ton_rows"), ("rrUnrTr", "unrepro_transfer_rows"),
                         ("rrSampDiff", "sample_rows_differ"), ("rrOrigN", "orig_files_compared"), ("rrOrigSame", "orig_files_identical"),
                         ("rrOrigTiny", "orig_files_tiny"), ("rrOrigMore", "orig_files_larger"), ("rrOrigStruct", "orig_files_structure"),
