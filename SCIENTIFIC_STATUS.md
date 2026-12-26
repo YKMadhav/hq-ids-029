@@ -1,5 +1,7 @@
 # Scientific status and result provenance
 
+> **Superseded, kept as history.** The warnings below describe an earlier state of the repository. The current results and their limits are in `paper/paper.tex`, `REPRODUCE.md` and `reproduction/`.
+
 **Do not treat the committed CSVs, figures, reports, or manuscripts as
 publication-ready evidence.** They were generated under an earlier protocol and
 are retained only as historical artifacts until the corrected pipeline has been

@@ -26,6 +26,7 @@
  "arm_gap_lo_long": "+0.0013",
  "arm_gap_d_short": "+0.0095",
  "arm_gap_d_long": "+0.0049",
+ "first_run_neg_seeds": "5",
  "seedrep_ablation_comparisons": "40",
   "seedrep_keep_direction": "36",
   "seedrep_in_domain": "16",
