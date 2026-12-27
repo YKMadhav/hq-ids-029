@@ -1,6 +1,6 @@
 {
   "claim_status": "verified_local_benchmark",
-  "dataset": "/home/claude/hq-ids-029/data/synthetic_flows.csv",
+  "dataset": "data/synthetic_flows.csv",
   "split_type": "expanding-window chronological",
   "target_fpr": 0.01,
   "detection_delay": "not_reported_without_episode_identifiers",

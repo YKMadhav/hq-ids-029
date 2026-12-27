@@ -3,7 +3,7 @@
   "direction": 5,
   "mawi_mawilab": "not_downloaded_or_used",
   "label_status": "synthetic data labels are ground-truth simulation labels; no MAWILab detector-consensus labels",
-  "dataset": "/home/claude/hq-ids-029/data/synthetic_flows.csv",
+  "dataset": "data/synthetic_flows.csv",
   "split_type": "5 seeds x 5 chronological stress windows",
   "target_fpr": 0.01,
   "summary": [

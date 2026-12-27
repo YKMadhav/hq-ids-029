@@ -1,7 +1,7 @@
 {
   "claim_status": "exploratory_local_benchmark",
   "direction": 4,
-  "dataset": "/home/claude/hq-ids-029/data/synthetic_flows.csv",
+  "dataset": "data/synthetic_flows.csv",
   "split_type": "5 seeds x 5 chronological adaptation/calibration/test windows",
   "shot_counts": [
     5,

@@ -1,7 +1,7 @@
 {
   "claim_status": "exploratory_local_benchmark",
   "direction": 3,
-  "dataset": "/home/claude/hq-ids-029/data/synthetic_flows.csv",
+  "dataset": "data/synthetic_flows.csv",
   "split_type": "expanding-window chronological",
   "target_fpr": 0.01,
   "models": {

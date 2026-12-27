@@ -76,9 +76,9 @@ BB84 window statistics simulator in `qadv/qkd_sim.py`. It is not raw quantum
 state data, hardware QKD data, or a quantum-advantage experiment.
 
 Five seeded runs with 2,000 train windows and 4,000 test windows measured
-median recall 0.696 (logistic), 0.922 (RBF-SVM), 0.947 (random forest), and
+median recall 0.696 (logistic), 0.922 (RBF-SVM), 0.943 (random forest), and
 0.951 (XGBoost) at calibration-selected 1% FPR. Median false-alert rates per
-million windows were 12,948, 7,553, 16,452, and 14,910 respectively. These are
+million windows were 12,948, 7,553, 16,452, and 13,882 respectively. These are
 classical baselines over simulated telemetry aggregates.
 
 The local `data/real_traces/salrashid123_x25519mlkem768_go.cap` is explicitly
