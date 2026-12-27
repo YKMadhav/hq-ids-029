@@ -1,7 +1,8 @@
 # CTU-13 study checkpoint
 
-**Paused:** 2026-12-27 16:18 +05:30, at the user's request. No downloads or
-model training/scoring are running.
+**Latest status:** resumed 2026-12-27 19:54 +05:30; blocked before downloads
+and model execution because verified TLS to the publisher still fails. No
+downloads or model training/scoring are running.
 
 ## Completed
 
@@ -55,3 +56,29 @@ The next feasible non-synthetic evidence is the licensed, publisher-labeled
 CTU-13 multi-scenario evaluation once the files can be retrieved with verified
 TLS. The existing one-scenario result cannot establish held-out-family or
 cross-scenario performance.
+
+## Resume attempt: 2026-12-27 19:54 +05:30
+
+- DNS resolved `mcfp.felk.cvut.cz` to `147.32.82.194`. A normal verified
+  `curl -Iv https://mcfp.felk.cvut.cz/` again failed with curl error 60:
+  `self-signed certificate in certificate chain`.
+- OpenSSL verification with hostname checking and the configured CA bundle
+  (`/opt/anaconda3/ssl/cacert.pem`) returned verify code 19. The presented
+  leaf certificate names `mcfp.felk.cvut.cz` and has validity
+  2026-12-15 through 2026-12-31, but its issuer is a Fortinet CA,
+  `FG2H0GT926910314`; the next certificate is that same self-signed Fortinet
+  CA. This demonstrates an untrusted Fortinet certificate chain, consistent
+  with TLS inspection or endpoint misconfiguration; the available evidence
+  cannot establish which.
+- `curl --ca-native -Iv` also returned error 60 and reported the same Conda CA
+  bundle; no successful trust path was found. No insecure flag, unverified
+  mirror, or certificate import was used.
+- **Stopped:** no data was requested or downloaded and no models were run. The
+  only CTU-13 raw file remains Scenario 42. The protocol and storage assessment
+  remain unchanged.
+- Safe remedies are for the network administrator to confirm the Fortinet
+  inspection CA and provide it through an approved, trusted configuration, or
+  for the publisher/network operator to restore a publicly verifiable chain.
+  Do not trust/import the presented CA based only on this connection. Resume
+  downloading only after ordinary verified TLS succeeds against the official
+  publisher.
