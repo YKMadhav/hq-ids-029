@@ -27,7 +27,7 @@ UNSW-NB15 official partitions, a CIC-IDS2017 sample, four NetFlow v3 *samples*. 
 | Requirement | Existing | Evidence | Missing |
 |---|---|---|---|
 | Rare, unseen attacks | family holdout, benign-only training | `uc029/` | malware families; time-ordered split |
-| Low false alarms | recall at 1% and 0.1% FPR, precision at two prevalences | `uc029/RESULTS.md` | FPR at 95% recall in the UC-029 run; false alerts per million in the table; confidence intervals |
+| Low false alarms | recall at 1% and 0.1% FPR, precision at two prevalences; paired intervals for quantum vs others in `uc029/results/quantum_vs_others.csv` | `uc029/RESULTS.md` | FPR at 95% recall in the UC-029 run; false alerts per million in the table; intervals shown in RESULTS.md and for the wider-grid run |
 | Evolving traffic | CIC-IDS2017 day-wise drift | FINDINGS, item5 scripts | drift in the UC-029 run |
 | Early detection | none | - | detection delay per scenario |
 | Quantum detectors | 8-qubit fidelity kernel, noiseless | `uc029/run.py` | projected kernels; hardware (not advised yet) |
