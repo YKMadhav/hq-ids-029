@@ -18,6 +18,21 @@ or quantum-kernel result is claimed: the current Python 3.13 environment lacks
 The synthetic file contains timestamps but no attack episode or session
 identifier, so detection delay is not reported. The last commit that changed those files is 0e23a4b. Where `paper/paper.tex` reports the same quantity, the comparison is listed under "Agreement with the paper". Limits and current headline numbers are in `paper/paper.tex`.
 
+## Direction 3: continuous-input tensor-network evaluation
+
+**Status: exploratory local benchmark, 2026-12-27.** `benchmark/tensor_network_benchmark.py`
+evaluates random continuous-angle MPS and TTN feature maps followed by logistic
+heads on the same five chronological windows as direction 1. It compares them
+against an 8-bin benign histogram, RBF one-class SVM, and random-forest controls.
+The tensor maps use continuous standardized/PCA inputs; they do not discretize
+the inputs before feature contraction.
+
+The result is in `benchmark/results/direction3_tensor_network_summary.csv`.
+Across five windows, the median recall was 0.000 for the continuous MPS and TTN
+models, 0.009 for the binned benign histogram, and 1.000 for RBF one-class SVM
+and random forest. These are local exploratory results, not evidence of a
+quantum or quantum-inspired advantage.
+
 # Three-source benchmark on the NetFlow-v2 samples (direction 1)
 Scripts: `bcommon.py`, `run_benchmark.py` (stages e1, e2, e3); data tables in `results/`. Data: the user-run sampler outputs for NF-UNSW-NB15-v2, NF-ToN-IoT-v2 and NF-CSE-CIC-IDS2018-v2 (the sample CSVs are not committed). 39 shared features; IPs, ports, labels excluded from model inputs; `log1p(|x|)` scaling as before.
 
