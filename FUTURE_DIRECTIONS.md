@@ -38,6 +38,14 @@ is in `benchmark/mawi_stress_benchmark.py` and
 `benchmark/results/direction5_mawi_stress_summary.csv`. Synthetic labels are
 simulation ground truth, never MAWILab detector-consensus labels.
 
+## Direction 6 status: quantum-native telemetry/QKD subproject
+
+**Exploratory local simulation, 2026-12-27.** The separate subproject in
+`quantum_native/` evaluates simulated decoy-state BB84 measurement aggregates
+with classical baselines. It does not use raw quantum states or hardware
+telemetry. `data/real_traces/salrashid123_x25519mlkem768_go.cap` is a classical
+PQC TLS capture and is explicitly excluded. No quantum advantage claim is made.
+
 ## Status update 2026-12-12 (c)
 Direction 2 (Full vs matched classical at 50+50 shots, 10 seeds, 8 and 20 epochs, frozen-circuit and MLP controls): `benchmark/GAP_V3_RESULTS.md`. The earlier +0.020 gap fell to +0.006-0.010, and the Full hybrid is not distinguishable from a frozen random circuit or an MLP head.
 

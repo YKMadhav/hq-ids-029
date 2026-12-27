@@ -70,6 +70,23 @@ RBF one-class false-alerts rose from 16,349 to 996,923; matched logistic false
 alerts were non-monotonic and ended at 0 at strength 1.00. These are synthetic
 backbone results, not measurements of MAWI/MAWILab volume or consensus alarms.
 
+## Direction 6: separate quantum-native telemetry/QKD subproject
+
+**Status: exploratory local simulation, 2026-12-27.** The separate
+`quantum_native/` subproject uses only the self-contained 8-feature decoy-state
+BB84 window statistics simulator in `qadv/qkd_sim.py`. It is not raw quantum
+state data, hardware QKD data, or a quantum-advantage experiment.
+
+Five seeded runs with 2,000 train windows and 4,000 test windows measured
+median recall 0.696 (logistic), 0.922 (RBF-SVM), 0.947 (random forest), and
+0.951 (XGBoost) at calibration-selected 1% FPR. Median false-alert rates per
+million windows were 12,948, 7,553, 16,452, and 14,910 respectively. These are
+classical baselines over simulated telemetry aggregates.
+
+The local `data/real_traces/salrashid123_x25519mlkem768_go.cap` is explicitly
+classified as a classical post-quantum TLS trace, not quantum-native QKD. The
+external real-QKD data reference is not locally available and was not used.
+
 # Three-source benchmark on the NetFlow-v2 samples (direction 1)
 Scripts: `bcommon.py`, `run_benchmark.py` (stages e1, e2, e3); data tables in `results/`. Data: the user-run sampler outputs for NF-UNSW-NB15-v2, NF-ToN-IoT-v2 and NF-CSE-CIC-IDS2018-v2 (the sample CSVs are not committed). 39 shared features; IPs, ports, labels excluded from model inputs; `log1p(|x|)` scaling as before.
 
