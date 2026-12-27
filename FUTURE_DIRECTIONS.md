@@ -23,6 +23,13 @@ has no explicit publisher license/redistribution confirmation for CTU-13 and
 `DATA_LICENCES.md` makes clear that MIT does not cover datasets. This is a
 documented licensing blocker, not a claim that CTU-13 is licensed or unlicensed.
 
+## Direction 4 status: few-shot adaptation
+
+**Exploratory verified locally, 2026-12-27.** The synthetic-flow benchmark
+measured 5, 20, and 50 chronological labelled target flows across 5 seeds and
+5 windows. XGBoost and RBF one-class controls retained 1.000 median recall;
+nearest-neighbor and continuous MPS/TTN controls did not improve consistently.
+
 ## Status update 2026-12-12 (c)
 Direction 2 (Full vs matched classical at 50+50 shots, 10 seeds, 8 and 20 epochs, frozen-circuit and MLP controls): `benchmark/GAP_V3_RESULTS.md`. The earlier +0.020 gap fell to +0.006-0.010, and the Full hybrid is not distinguishable from a frozen random circuit or an MLP head.
 

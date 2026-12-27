@@ -33,6 +33,25 @@ models, 0.009 for the binned benign histogram, and 1.000 for RBF one-class SVM
 and random forest. These are local exploratory results, not evidence of a
 quantum or quantum-inspired advantage.
 
+## Direction 4: few-shot adaptation
+
+**Status: exploratory local benchmark, 2026-12-27.** `benchmark/fewshot_benchmark.py`
+uses 5 seeds across five strictly chronological adaptation/calibration/test
+windows. Each shot count (5, 20, and 50) is sampled balanced from a later
+chronological adaptation window; calibration uses only benign validation flows
+at a 1% FPR target. The detailed and interval summaries are in
+`benchmark/results/direction4_fewshot_detailed.csv` and
+`benchmark/results/direction4_fewshot_summary.csv`.
+
+Over 25 runs per shot count, median recall was 1.000 for XGBoost, RBF one-class
+SVM, and the few-shot RBF control at 5/20/50 shots. Nearest neighbor remained
+at 0.000 median recall, while continuous MPS remained 0.000 and continuous TTN
+had 0.000 median recall (75th percentile 0.1055). False-alert medians were
+approximately 13,333-14,706 per million for XGBoost and RBF variants, and
+3,333-8,174 for nearest neighbor depending on shot count. These results do not
+demonstrate that few-shot target labels improve every model; the broad intervals
+and low nearest-neighbor/tensor recall are reported as limitations.
+
 # Three-source benchmark on the NetFlow-v2 samples (direction 1)
 Scripts: `bcommon.py`, `run_benchmark.py` (stages e1, e2, e3); data tables in `results/`. Data: the user-run sampler outputs for NF-UNSW-NB15-v2, NF-ToN-IoT-v2 and NF-CSE-CIC-IDS2018-v2 (the sample CSVs are not committed). 39 shared features; IPs, ports, labels excluded from model inputs; `log1p(|x|)` scaling as before.
 
