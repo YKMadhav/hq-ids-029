@@ -1,0 +1,63 @@
+{
+  "claim_status": "verified_cc_by_2_local_ctu13_scenario42",
+  "direction": 2,
+  "dataset": "/Users/yippilikhatwangmadhav/.copilot/repos/copilot-worktrees/hq-ids-029/ykmadhav-congenial-bassoon/datasets/raw/ctu13/scenario42/capture20110810.binetflow",
+  "binary_task": "Normal=0, Botnet=1, Background excluded",
+  "split_type": "chronological 60/40 with random 80/20 training/calibration",
+  "target_fpr": 0.01,
+  "detection_delay": "not_reported_without_botnet_episode_identifiers",
+  "summary": [
+    {
+      "model": "Logistic-Control",
+      "n_runs": 5,
+      "recall_median": 0.14522894092974484,
+      "recall_q25": 0.14522894092974484,
+      "recall_q75": 0.14604450658277993,
+      "false_positive_rate_median": 0.01160541586073501,
+      "false_positive_rate_q25": 0.009847019518199402,
+      "false_positive_rate_q75": 0.01186917531211535,
+      "false_alerts_per_million_flows_median": 11605.41586073501,
+      "false_alerts_per_million_flows_q25": 9847.019518199402,
+      "false_alerts_per_million_flows_q75": 11869.17531211535
+    },
+    {
+      "model": "RBF-OneClassSVM",
+      "n_runs": 5,
+      "recall_median": 0.08021670744494931,
+      "recall_q25": 0.005883723639753,
+      "recall_q75": 0.08260514971455202,
+      "false_positive_rate_median": 0.01178125549498857,
+      "false_positive_rate_q25": 0.01169333567786179,
+      "false_positive_rate_q75": 0.011957095129242132,
+      "false_alerts_per_million_flows_median": 11781.25549498857,
+      "false_alerts_per_million_flows_q25": 11693.33567786179,
+      "false_alerts_per_million_flows_q75": 11957.09512924213
+    },
+    {
+      "model": "RandomForest-Control",
+      "n_runs": 5,
+      "recall_median": 0.8561691716183153,
+      "recall_q25": 0.8506932308050799,
+      "recall_q75": 0.8579750669928929,
+      "false_positive_rate_median": 0.015122208545806225,
+      "false_positive_rate_q25": 0.01380341128890452,
+      "false_positive_rate_q75": 0.015561807631440126,
+      "false_alerts_per_million_flows_median": 15122.208545806225,
+      "false_alerts_per_million_flows_q25": 13803.41128890452,
+      "false_alerts_per_million_flows_q75": 15561.807631440126
+    },
+    {
+      "model": "XGBoost",
+      "n_runs": 5,
+      "recall_median": 0.7365722940696726,
+      "recall_q25": 0.7343586158685774,
+      "recall_q75": 0.7534078993358966,
+      "false_positive_rate_median": 0.013100052751890277,
+      "false_positive_rate_q25": 0.012396694214876033,
+      "false_positive_rate_q75": 0.013187972569017057,
+      "false_alerts_per_million_flows_median": 13100.052751890276,
+      "false_alerts_per_million_flows_q25": 12396.694214876034,
+      "false_alerts_per_million_flows_q75": 13187.972569017056
+    }
+  ]
+}

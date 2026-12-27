@@ -17,11 +17,10 @@ Source-invariant features (feature dropping, benign-referenced normalisation, gr
 
 ## Direction 2 status: CTU-13 blocked on licensing/provenance
 
-**Blocked, 2026-12-27: do not download or use CTU-13.** The official
-StratosphereIPS/CTU source identifies the dataset provenance, but the repository
-has no explicit publisher license/redistribution confirmation for CTU-13 and
-`DATA_LICENCES.md` makes clear that MIT does not cover datasets. This is a
-documented licensing blocker, not a claim that CTU-13 is licensed or unlicensed.
+**License confirmed, 2026-12-27: Scenario 42 downloaded and benchmarked.**
+The publisher overview explicitly states CTU-13 is released under CC-BY 2.0.
+The raw bidirectional NetFlow file remains outside git; provenance, source URL,
+download date, size, and SHA-256 are recorded in `data/CTU13_PROVENANCE.md`.
 
 ## Direction 4 status: few-shot adaptation
 

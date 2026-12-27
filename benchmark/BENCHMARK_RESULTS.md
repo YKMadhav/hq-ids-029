@@ -87,6 +87,23 @@ The local `data/real_traces/salrashid123_x25519mlkem768_go.cap` is explicitly
 classified as a classical post-quantum TLS trace, not quantum-native QKD. The
 external real-QKD data reference is not locally available and was not used.
 
+## Direction 2: CTU-13 Scenario 42
+
+**Status: verified local licensed benchmark, 2026-12-27.** The CTU-13
+publisher explicitly licenses the dataset under CC-BY 2.0. This benchmark uses
+only one minimal source file, Scenario 42's bidirectional labeled NetFlow,
+downloaded outside git. Provenance and hash are in
+`data/CTU13_PROVENANCE.md`. Unknown Background flows are excluded; the binary
+task is Normal versus Botnet, with five chronological 60/40 seeds and benign
+calibration at a 1% FPR target.
+The five seed result is in
+`benchmark/results/direction2_ctu13_summary.csv`; median recall was 0.856 for
+Random Forest, 0.737 for XGBoost, 0.145 for logistic regression, and 0.080 for
+RBF one-class SVM. Median false-alert rates were 15,122, 13,100, 11,605, and
+11,781 per million Normal flows respectively. Detection delay is not reported
+because the bidirectional flow file provides timestamps but no botnet episode
+identifier.
+
 # Three-source benchmark on the NetFlow-v2 samples (direction 1)
 Scripts: `bcommon.py`, `run_benchmark.py` (stages e1, e2, e3); data tables in `results/`. Data: the user-run sampler outputs for NF-UNSW-NB15-v2, NF-ToN-IoT-v2 and NF-CSE-CIC-IDS2018-v2 (the sample CSVs are not committed). 39 shared features; IPs, ports, labels excluded from model inputs; `log1p(|x|)` scaling as before.
 
