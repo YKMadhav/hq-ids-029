@@ -458,6 +458,92 @@ def main() -> None:
     macro("tmpSeeds", tr_.n.iloc[0], "{:d}"); macro("tmpRbfDiffMin", tr_["diff"].min(), "{:.3f}"); macro("tmpRbfDiffMax", tr_["diff"].max(), "{:.3f}")
     macro("tmpRbfCiTies", int(((tr_.lo <= 0) & (tr_.hi >= 0)).sum()), "{:d}")
 
+    # ---------------- licensed CTU-13 and follow-up operational studies ----------------
+    benchmark = os.path.join(REPO, "benchmark", "results")
+    ctu = pd.read_csv(os.path.join(benchmark, "direction2_ctu13_summary.csv"))
+    ctu_json = json.load(open(os.path.join(benchmark, "direction2_ctu13_summary.json"), encoding="utf-8"))
+    counts = ctu_json["binary_row_counts"]
+    hold = ctu_json["holdout_boundaries"]
+    macro("ctuBinaryRows", counts["n_binary_labeled"], "{:,}")
+    macro("ctuNormalRows", counts["n_normal"], "{:,}")
+    macro("ctuBotnetRows", counts["n_botnet"], "{:,}")
+    macro("ctuTestNormal", hold["n_test_normal"], "{:,}")
+    macro("ctuTestBotnet", hold["n_test_botnet"], "{:,}")
+    macro("ctuTrainEnd", hold["train_end_timestamp"], str)
+    macro("ctuTestStart", hold["test_start_timestamp"], str)
+    macro("ctuTargetFpr", "1\\%", str)
+    rows = []
+    for _, r in ctu.iterrows():
+        rows.append([
+            r["model"].replace("_", "\\_"),
+            f"{r['recall_median_across_seeds']:.3f}",
+            f"{r['recall_iqr_low_across_seeds']:.3f}--{r['recall_iqr_high_across_seeds']:.3f}",
+            f"{r['false_positive_rate_median_across_seeds']:.4f}",
+            f"{r['false_alerts_per_million_flows_median_across_seeds']:,.0f}",
+        ])
+    write("tab_ctu13.tex", booktabs(["Model", "Recall median", "Recall IQR", "FPR median", "False alerts / 1M Normal"], rows, "lrrrr"))
+    ctu_rf = ctu.set_index("model").loc["RandomForest-Control"]
+    ctu_xgb = ctu.set_index("model").loc["XGBoost"]
+    macro("ctuRfRecall", ctu_rf["recall_median_across_seeds"], "{:.3f}")
+    macro("ctuXgbRecall", ctu_xgb["recall_median_across_seeds"], "{:.3f}")
+
+    d1 = pd.read_csv(os.path.join(benchmark, "direction1_operational_summary.csv"))
+    rows = []
+    for _, r in d1.iterrows():
+        rows.append([
+            r["model"].replace("_", "\\_"),
+            f"{r['recall_median']:.3f}",
+            f"{r['false_positive_rate_median']:.4f}",
+            f"{r['false_alerts_per_million_flows_median']:,.0f}",
+        ])
+    write("tab_direction1_operational.tex", booktabs(["Model", "Recall median", "FPR median", "False alerts / 1M flows"], rows, "lrrr"))
+
+    d3 = pd.read_csv(os.path.join(benchmark, "direction3_tensor_network_summary.csv"))
+    rows = []
+    for _, r in d3.iterrows():
+        rows.append([
+            r["model"].replace("_", "\\_"),
+            f"{r['recall_median']:.3f}",
+            f"{r['false_positive_rate_median']:.4f}",
+            f"{r['false_alerts_per_million_flows_median']:,.0f}",
+        ])
+    write("tab_direction3_tensor_network.tex", booktabs(["Model", "Recall median", "FPR median", "False alerts / 1M flows"], rows, "lrrr"))
+
+    d4 = pd.read_csv(os.path.join(benchmark, "direction4_fewshot_summary.csv"))
+    rows = []
+    for _, r in d4.iterrows():
+        rows.append([
+            str(int(r["shots"])),
+            r["model"].replace("_", "\\_"),
+            f"{r['recall_median']:.3f}",
+            f"{r['recall_q25']:.3f}--{r['recall_q75']:.3f}",
+            f"{r['false_alerts_per_million_flows_median']:,.0f}",
+        ])
+    write("tab_direction4_fewshot.tex", booktabs(["Shots", "Model", "Recall median", "Recall IQR", "False alerts / 1M flows"], rows, "lrrrr"))
+
+    d5 = pd.read_csv(os.path.join(benchmark, "direction5_mawi_stress_summary.csv"))
+    rows = []
+    for _, r in d5[d5["drift_strength"].isin([0.0, 0.5, 1.0])].iterrows():
+        rows.append([
+            r["model"].replace("_", "\\_"),
+            f"{r['drift_strength']:.2f}",
+            f"{r['mean_feature_ks_median']:.4f}",
+            f"{r['recall_median']:.3f}",
+            f"{r['false_alerts_per_million_median']:,.0f}",
+        ])
+    write("tab_direction5_mawi_drift.tex", booktabs(["Model", "Drift", "Mean KS", "Recall median", "False alerts / 1M benign"], rows, "lrrrr"))
+
+    d6 = pd.read_csv(os.path.join(REPO, "quantum_native", "results", "direction6_qkd_telemetry_summary.csv"))
+    rows = []
+    for _, r in d6.iterrows():
+        rows.append([
+            r["model"].replace("_", "\\_"),
+            f"{r['recall_median']:.3f}",
+            f"{r['recall_q25']:.3f}--{r['recall_q75']:.3f}",
+            f"{r['false_alerts_per_million_flows_median']:,.0f}",
+        ])
+    write("tab_direction6_qkd.tex", booktabs(["Model", "Recall median", "Recall IQR", "False alerts / 1M windows"], rows, "lrrr"))
+
 
     # ================= quantum-advantage extension tables (qadv) =================
     Q = os.path.join(RES, "qadv")
