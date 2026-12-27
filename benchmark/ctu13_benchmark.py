@@ -71,18 +71,43 @@ def operational_metrics(y_true: np.ndarray, y_score: np.ndarray, threshold: floa
         "tn": tn,
     }
 
+def build_feature_frames(
+    fit_frame: pd.DataFrame,
+    *transform_frames: pd.DataFrame,
+) -> list[np.ndarray]:
+    numeric = ["Dur", "TotPkts", "TotBytes", "SrcBytes", "sTos", "dTos"]
+    proto_categories = sorted(fit_frame["Proto"].astype(str).unique().tolist())
+
+    def build(frame: pd.DataFrame) -> np.ndarray:
+        numeric_values = frame[numeric].replace([np.inf, -np.inf], np.nan).fillna(0.0)
+        proto_values = pd.DataFrame(
+            {
+                f"Proto_{proto}": frame["Proto"].astype(str).eq(proto).astype(int)
+                for proto in proto_categories
+            },
+            index=frame.index,
+        )
+        return pd.concat([numeric_values, proto_values], axis=1).to_numpy()
+
+    return [build(frame) for frame in (fit_frame, *transform_frames)]
+
 
 def run_benchmark(path: Path = DATA_PATH, seeds: tuple[int, ...] = (42, 43, 44, 45, 46)) -> pd.DataFrame:
     frame = load_binary_flows(path)
-    numeric = ["Dur", "TotPkts", "TotBytes", "SrcBytes", "sTos", "dTos"]
-    proto = pd.get_dummies(frame["Proto"].astype(str), prefix="Proto")
-    X = pd.concat([frame[numeric], proto], axis=1).replace([np.inf, -np.inf], np.nan).fillna(0.0)
     y = frame["label"].to_numpy(dtype=int)
-    timestamps = frame["timestamp"]
 
     cut = int(0.60 * len(frame))
     train_idx = np.arange(cut)
     test_idx = np.arange(cut, len(frame))
+    train_end_timestamp = frame.iloc[cut - 1]["timestamp"].isoformat()
+    test_start_timestamp = frame.iloc[cut]["timestamp"].isoformat()
+    test_end_timestamp = frame.iloc[-1]["timestamp"].isoformat()
+    n_normal = int((y == 0).sum())
+    n_botnet = int((y == 1).sum())
+    train_normal = int((y[train_idx] == 0).sum())
+    train_botnet = int((y[train_idx] == 1).sum())
+    test_normal = int((y[test_idx] == 0).sum())
+    test_botnet = int((y[test_idx] == 1).sum())
     rows = []
     for seed in seeds:
         rng = np.random.default_rng(seed)
@@ -90,9 +115,15 @@ def run_benchmark(path: Path = DATA_PATH, seeds: tuple[int, ...] = (42, 43, 44, 
         cal_cut = int(0.80 * len(train_permutation))
         fit_idx = train_permutation[:cal_cut]
         cal_idx = train_permutation[cal_cut:]
-        X_fit, y_fit = X.iloc[fit_idx].to_numpy(), y[fit_idx]
-        X_cal, y_cal = X.iloc[cal_idx].to_numpy(), y[cal_idx]
-        X_test, y_test = X.iloc[test_idx].to_numpy(), y[test_idx]
+        fit_frame = frame.iloc[fit_idx]
+        cal_frame = frame.iloc[cal_idx]
+        test_frame = frame.iloc[test_idx]
+        X_fit, X_cal, X_test = build_feature_frames(
+            fit_frame,
+            cal_frame,
+            test_frame,
+        )
+        y_fit, y_cal, y_test = y[fit_idx], y[cal_idx], y[test_idx]
 
         scaler = StandardScaler().fit(X_fit)
         Z_fit = scaler.transform(X_fit)
@@ -158,7 +189,22 @@ def run_benchmark(path: Path = DATA_PATH, seeds: tuple[int, ...] = (42, 43, 44, 
                 "n_train": len(fit_idx),
                 "n_calibration": len(cal_idx),
                 "n_test": len(test_idx),
-                "claim_status": "verified_cc_by_2_local_ctu13_scenario42",
+                "n_binary_labeled": len(frame),
+                "n_normal": n_normal,
+                "n_botnet": n_botnet,
+                "normal_prevalence": n_normal / len(frame),
+                "botnet_prevalence": n_botnet / len(frame),
+                "n_first60_normal": train_normal,
+                "n_first60_botnet": train_botnet,
+                "n_test_normal": test_normal,
+                "n_test_botnet": test_botnet,
+                "holdout_train_end_timestamp": train_end_timestamp,
+                "holdout_test_start_timestamp": test_start_timestamp,
+                "holdout_test_end_timestamp": test_end_timestamp,
+                "seed_summary_type": "IQR across 5 seeds; fixed test holdout",
+                "claim_status": "reproducible_local_evidence",
+                "label_provenance_caveat": "publisher-supplied Normal/Botnet labels; not independent ground truth or MAWILab detector-consensus labels",
+                "model_fairness_caveat": "RBF OCSVM is normal-only; logistic, RandomForest, and XGBoost are supervised on Normal/Botnet fit rows",
                 "detection_delay_status": "not_reported: no botnet episode identifiers",
                 **metrics,
             })
@@ -170,9 +216,9 @@ def summarize(results: pd.DataFrame) -> pd.DataFrame:
     for model, group in results.groupby("model", sort=True):
         row = {"model": model, "n_runs": len(group)}
         for metric in ["recall", "false_positive_rate", "false_alerts_per_million_flows"]:
-            row[f"{metric}_median"] = float(group[metric].median())
-            row[f"{metric}_q25"] = float(group[metric].quantile(0.25))
-            row[f"{metric}_q75"] = float(group[metric].quantile(0.75))
+            row[f"{metric}_median_across_seeds"] = float(group[metric].median())
+            row[f"{metric}_iqr_low_across_seeds"] = float(group[metric].quantile(0.25))
+            row[f"{metric}_iqr_high_across_seeds"] = float(group[metric].quantile(0.75))
         rows.append(row)
     return pd.DataFrame(rows)
 
@@ -191,13 +237,36 @@ def main() -> None:
     results.to_csv(detailed, index=False)
     summary.to_csv(summary_csv, index=False)
     report_json.write_text(json.dumps({
-        "claim_status": "verified_cc_by_2_local_ctu13_scenario42",
+        "claim_status": "reproducible_local_evidence",
         "direction": 2,
-        "dataset": str(args.data),
+        "dataset": (
+            args.data.relative_to(REPO_ROOT).as_posix()
+            if args.data.is_absolute() and args.data.is_relative_to(REPO_ROOT)
+            else str(args.data)
+        ),
         "binary_task": "Normal=0, Botnet=1, Background excluded",
         "split_type": "chronological 60/40 with random 80/20 training/calibration",
+        "seed_summary_type": "IQR across 5 seeds; fixed test holdout across seeds",
         "target_fpr": 0.01,
         "detection_delay": "not_reported_without_botnet_episode_identifiers",
+        "label_provenance_caveat": "publisher-supplied Normal/Botnet labels; not independent ground truth or detector-consensus labels",
+        "model_fairness_caveat": "RBF OCSVM is normal-only; logistic, RandomForest, and XGBoost are supervised on Normal/Botnet fit rows",
+        "binary_row_counts": {
+            "n_binary_labeled": int(results["n_binary_labeled"].iloc[0]),
+            "n_normal": int(results["n_normal"].iloc[0]),
+            "n_botnet": int(results["n_botnet"].iloc[0]),
+            "normal_prevalence": float(results["n_normal"].iloc[0] / results["n_binary_labeled"].iloc[0]),
+            "botnet_prevalence": float(results["n_botnet"].iloc[0] / results["n_binary_labeled"].iloc[0]),
+        },
+        "holdout_boundaries": {
+            "train_end_timestamp": results["holdout_train_end_timestamp"].iloc[0],
+            "test_start_timestamp": results["holdout_test_start_timestamp"].iloc[0],
+            "test_end_timestamp": results["holdout_test_end_timestamp"].iloc[0],
+            "n_first60_normal": int(results["n_first60_normal"].iloc[0]),
+            "n_first60_botnet": int(results["n_first60_botnet"].iloc[0]),
+            "n_test_normal": int(results["n_test_normal"].iloc[0]),
+            "n_test_botnet": int(results["n_test_botnet"].iloc[0]),
+        },
         "summary": summary.to_dict(orient="records"),
     }, indent=2) + "\n")
     print(summary.to_string(index=False))

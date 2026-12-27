@@ -2,6 +2,7 @@ import numpy as np
 import pandas as pd
 
 from benchmark.ctu13_benchmark import (
+    build_feature_frames,
     load_binary_flows,
     operational_metrics,
     threshold_at_fpr,
@@ -40,3 +41,28 @@ def test_ctu13_threshold_uses_benign_calibration_only():
     scores = np.array([0.1, 0.2, 0.3, 0.9, 1.0])
     threshold = threshold_at_fpr(y, scores, target_fpr=0.01)
     assert threshold >= 0.3
+
+
+def test_ctu13_proto_categories_are_fit_rows_only():
+    fit = pd.DataFrame({
+        "Dur": [1.0, 2.0],
+        "TotPkts": [1, 2],
+        "TotBytes": [10, 20],
+        "SrcBytes": [5, 10],
+        "sTos": [0, 0],
+        "dTos": [0, 0],
+        "Proto": ["tcp", "udp"],
+    })
+    future = pd.DataFrame({
+        "Dur": [3.0],
+        "TotPkts": [3],
+        "TotBytes": [30],
+        "SrcBytes": [15],
+        "sTos": [0],
+        "dTos": [0],
+        "Proto": ["icmp"],
+    })
+    fit_features, future_features = build_feature_frames(fit, future)
+    assert fit_features.shape[1] == 8
+    assert future_features.shape[1] == fit_features.shape[1]
+    assert np.isfinite(future_features).all()

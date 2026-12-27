@@ -89,20 +89,34 @@ external real-QKD data reference is not locally available and was not used.
 
 ## Direction 2: CTU-13 Scenario 42
 
-**Status: verified local licensed benchmark, 2026-12-27.** The CTU-13
+**Status: reproducible local evidence, 2026-12-27.** The CTU-13
 publisher explicitly licenses the dataset under CC-BY 2.0. This benchmark uses
 only one minimal source file, Scenario 42's bidirectional labeled NetFlow,
 downloaded outside git. Provenance and hash are in
 `data/CTU13_PROVENANCE.md`. Unknown Background flows are excluded; the binary
 task is Normal versus Botnet, with five chronological 60/40 seeds and benign
 calibration at a 1% FPR target.
-The five seed result is in
+The five-seed result is in
 `benchmark/results/direction2_ctu13_summary.csv`; median recall was 0.856 for
 Random Forest, 0.737 for XGBoost, 0.145 for logistic regression, and 0.080 for
-RBF one-class SVM. Median false-alert rates were 15,122, 13,100, 11,605, and
-11,781 per million Normal flows respectively. Detection delay is not reported
-because the bidirectional flow file provides timestamps but no botnet episode
-identifier.
+RBF one-class SVM.
+
+The binary labeled population is 71,348 flows: 30,387 Normal and 40,961 Botnet
+(Normal prevalence 42.590%; Botnet prevalence 57.410%). The fixed chronological
+holdout boundary is `2011-08-10T13:36:05.563408` to
+`2011-08-10T13:36:05.564338`, with 28,540 test flows (11,374 Normal and 17,166
+Botnet). The summary columns ending in `_iqr_low_across_seeds` and
+`_iqr_high_across_seeds` are IQR bounds across seeds, not confidence intervals.
+The test holdout is fixed across seeds. Median false-alert rates were 15,122,
+13,100, 11,605, and 11,781 per million Normal flows respectively. Detection delay
+is not reported because the bidirectional flow file provides timestamps but no
+botnet episode identifier.
+
+The RBF one-class SVM is trained only on Normal fit rows. Logistic, Random
+Forest and XGBoost are supervised on Normal/Botnet fit rows, so comparisons are
+not one-class-versus-supervised equivalence claims. CTU-13 Normal/Botnet labels
+come from the publisher; they are not independent ground truth or
+detector-consensus labels.
 
 # Three-source benchmark on the NetFlow-v2 samples (direction 1)
 Scripts: `bcommon.py`, `run_benchmark.py` (stages e1, e2, e3); data tables in `results/`. Data: the user-run sampler outputs for NF-UNSW-NB15-v2, NF-ToN-IoT-v2 and NF-CSE-CIC-IDS2018-v2 (the sample CSVs are not committed). 39 shared features; IPs, ports, labels excluded from model inputs; `log1p(|x|)` scaling as before.
