@@ -1,0 +1,71 @@
+{
+  "claim_status": "reproducible_local_evidence",
+  "protocol": "future_time_within_scenario",
+  "seed": 42,
+  "target_fpr": 0.001,
+  "scenarios": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54
+  ],
+  "summary": [
+    {
+      "model": "Logistic-Control",
+      "recall_median": 0.0519237952932387,
+      "recall_min": 0.0,
+      "recall_max": 0.9990891777759378,
+      "false_positive_rate_median": 0.0034965034965034965,
+      "false_positive_rate_min": 0.0009136592051164915,
+      "false_positive_rate_max": 0.049479166666666664,
+      "false_alerts_per_million_normal_median": 3496.5034965034965,
+      "false_alerts_per_million_normal_min": 913.6592051164915,
+      "false_alerts_per_million_normal_max": 49479.166666666664
+    },
+    {
+      "model": "RBF-OneClassSVM",
+      "recall_median": 0.0,
+      "recall_min": 0.0,
+      "recall_max": 1.0,
+      "false_positive_rate_median": 0.0022851919561243145,
+      "false_positive_rate_min": 0.0,
+      "false_positive_rate_max": 0.2421875,
+      "false_alerts_per_million_normal_median": 2285.1919561243144,
+      "false_alerts_per_million_normal_min": 0.0,
+      "false_alerts_per_million_normal_max": 242187.5
+    },
+    {
+      "model": "RandomForest-Control",
+      "recall_median": 0.9704497907949791,
+      "recall_min": 0.0,
+      "recall_max": 1.0,
+      "false_positive_rate_median": 0.0045682960255824575,
+      "false_positive_rate_min": 0.0,
+      "false_positive_rate_max": 0.09839513004980631,
+      "false_alerts_per_million_normal_median": 4568.296025582457,
+      "false_alerts_per_million_normal_min": 0.0,
+      "false_alerts_per_million_normal_max": 98395.1300498063
+    },
+    {
+      "model": "XGBoost",
+      "recall_median": 0.9343936381709742,
+      "recall_min": 0.0,
+      "recall_max": 1.0,
+      "false_positive_rate_median": 0.0016041065126724415,
+      "false_positive_rate_min": 0.0,
+      "false_positive_rate_max": 0.08473541007274141,
+      "false_alerts_per_million_normal_median": 1604.1065126724413,
+      "false_alerts_per_million_normal_min": 0.0,
+      "false_alerts_per_million_normal_max": 84735.4100727414
+    }
+  ]
+}
