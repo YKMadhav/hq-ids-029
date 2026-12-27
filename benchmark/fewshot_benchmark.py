@@ -83,14 +83,14 @@ def supervised_neighbor_scores(
 ) -> Tuple[np.ndarray, np.ndarray]:
     normal_nn = NearestNeighbors(n_neighbors=1).fit(train_normal)
     if len(train_attack) == 0:
-        _, val_normal = normal_nn.kneighbors(val)
-        _, test_normal = normal_nn.kneighbors(test)
+        val_normal, _ = normal_nn.kneighbors(val)
+        test_normal, _ = normal_nn.kneighbors(test)
         return val_normal[:, 0], test_normal[:, 0]
     attack_nn = NearestNeighbors(n_neighbors=1).fit(train_attack)
-    _, val_normal = normal_nn.kneighbors(val)
-    _, test_normal = normal_nn.kneighbors(test)
-    _, val_attack = attack_nn.kneighbors(val)
-    _, test_attack = attack_nn.kneighbors(test)
+    val_normal, _ = normal_nn.kneighbors(val)
+    test_normal, _ = normal_nn.kneighbors(test)
+    val_attack, _ = attack_nn.kneighbors(val)
+    test_attack, _ = attack_nn.kneighbors(test)
     return val_normal[:, 0] - val_attack[:, 0], test_normal[:, 0] - test_attack[:, 0]
 
 
@@ -158,8 +158,8 @@ def run_benchmark(
                 test_ocsvm_few = -ocsvm_few.decision_function(Z_test).ravel()
                 # A few attack labels add a small RBF-neighbor calibration term.
                 attack_nn = NearestNeighbors(n_neighbors=1).fit(train_attack)
-                _, val_attack_distance = attack_nn.kneighbors(Z_cal)
-                _, test_attack_distance = attack_nn.kneighbors(Z_test)
+                val_attack_distance, _ = attack_nn.kneighbors(Z_cal)
+                test_attack_distance, _ = attack_nn.kneighbors(Z_test)
                 scale = max(float(np.median(
                     NearestNeighbors(n_neighbors=1).fit(train_normal).kneighbors(Z_cal)[0]
                 ) + 1e-12), 1e-12)

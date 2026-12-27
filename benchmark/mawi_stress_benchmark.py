@@ -153,7 +153,7 @@ def run_benchmark(
                 threshold = threshold_at_fpr(y_cal, val_scores, target_fpr=0.01)
                 metrics = operational_metrics(y_test, test_scores, threshold)
                 benign_count = int((y_test == 0).sum())
-                alarms = int(np.sum(test_scores >= threshold))
+                alarms = int(np.sum(test_scores > threshold))
                 rows.append({
                     "seed": seed,
                     "window": int(strength * 4) + 1,

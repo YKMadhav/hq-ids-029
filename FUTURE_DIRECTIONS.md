@@ -17,7 +17,7 @@ Source-invariant features (feature dropping, benign-referenced normalisation, gr
 
 ## Direction 2 status: CTU-13 blocked on licensing/provenance
 
-**License confirmed, 2026-12-27: Scenario 42 downloaded and benchmarked.**
+**License confirmed, 2026-12-27: Scenario 1 (Botnet-42) downloaded and benchmarked.**
 The publisher overview explicitly states CTU-13 is released under CC-BY 2.0.
 The raw bidirectional NetFlow file remains outside git; provenance, source URL,
 download date, size, and SHA-256 are recorded in `data/CTU13_PROVENANCE.md`.
@@ -26,8 +26,8 @@ download date, size, and SHA-256 are recorded in `data/CTU13_PROVENANCE.md`.
 
 **Exploratory verified locally, 2026-12-27.** The synthetic-flow benchmark
 measured 5, 20, and 50 chronological labelled target flows across 5 seeds and
-5 windows. XGBoost and RBF one-class controls retained 1.000 median recall;
-nearest-neighbor and continuous MPS/TTN controls did not improve consistently.
+5 windows. Nearest-neighbour, XGBoost and RBF one-class controls had 1.000
+median recall and continuous MPS/TTN had 0.000. Toy data only; not in the paper.
 
 ## Direction 5 status: MAWI/MAWILab stress
 

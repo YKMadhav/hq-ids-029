@@ -3,7 +3,7 @@
   "direction": 5,
   "mawi_mawilab": "not_downloaded_or_used",
   "label_status": "synthetic data labels are ground-truth simulation labels; no MAWILab detector-consensus labels",
-  "dataset": "/Users/yippilikhatwangmadhav/.copilot/repos/copilot-worktrees/hq-ids-029/ykmadhav-congenial-bassoon/data/synthetic_flows.csv",
+  "dataset": "/home/claude/hq-ids-029/data/synthetic_flows.csv",
   "split_type": "5 seeds x 5 chronological stress windows",
   "target_fpr": 0.01,
   "summary": [
@@ -27,7 +27,7 @@
       "false_alerts_per_million_median": 3546.099290780142,
       "false_positive_rate_median": 0.0035460992907801418,
       "recall_median": 1.0,
-      "mean_feature_ks_median": 0.5149999999999999
+      "mean_feature_ks_median": 0.515
     },
     {
       "model": "MatchedLogistic-Control",
@@ -49,7 +49,7 @@
       "false_alerts_per_million_median": 3333.3333333333335,
       "false_positive_rate_median": 0.0033333333333333335,
       "recall_median": 0.0,
-      "mean_feature_ks_median": 0.6102
+      "mean_feature_ks_median": 0.6102000000000001
     },
     {
       "model": "MatchedLogistic-Control",
@@ -82,7 +82,7 @@
       "false_alerts_per_million_median": 46099.29078014184,
       "false_positive_rate_median": 0.04609929078014184,
       "recall_median": 1.0,
-      "mean_feature_ks_median": 0.5149999999999999
+      "mean_feature_ks_median": 0.515
     },
     {
       "model": "RBF-OneClassSVM",
@@ -104,7 +104,7 @@
       "false_alerts_per_million_median": 930000.0,
       "false_positive_rate_median": 0.93,
       "recall_median": 1.0,
-      "mean_feature_ks_median": 0.6102
+      "mean_feature_ks_median": 0.6102000000000001
     },
     {
       "model": "RBF-OneClassSVM",
@@ -121,10 +121,10 @@
       "model": "XGBoost",
       "drift_strength": 0.0,
       "n_runs": 5,
-      "alarm_count_median": 141.0,
-      "alarms_per_million_median": 282000.0,
-      "false_alerts_per_million_median": 21798.365122615804,
-      "false_positive_rate_median": 0.021798365122615803,
+      "alarm_count_median": 137.0,
+      "alarms_per_million_median": 274000.0,
+      "false_alerts_per_million_median": 10899.182561307902,
+      "false_positive_rate_median": 0.010899182561307902,
       "recall_median": 1.0,
       "mean_feature_ks_median": 0.1985
     },
@@ -132,21 +132,21 @@
       "model": "XGBoost",
       "drift_strength": 0.25,
       "n_runs": 5,
-      "alarm_count_median": 354.0,
-      "alarms_per_million_median": 708000.0,
-      "false_alerts_per_million_median": 482269.5035460993,
-      "false_positive_rate_median": 0.48226950354609927,
+      "alarm_count_median": 309.0,
+      "alarms_per_million_median": 618000.0,
+      "false_alerts_per_million_median": 322695.0354609929,
+      "false_positive_rate_median": 0.32269503546099293,
       "recall_median": 1.0,
-      "mean_feature_ks_median": 0.5149999999999999
+      "mean_feature_ks_median": 0.515
     },
     {
       "model": "XGBoost",
       "drift_strength": 0.5,
       "n_runs": 5,
-      "alarm_count_median": 381.0,
-      "alarms_per_million_median": 762000.0,
-      "false_alerts_per_million_median": 750000.0,
-      "false_positive_rate_median": 0.75,
+      "alarm_count_median": 374.0,
+      "alarms_per_million_median": 748000.0,
+      "false_alerts_per_million_median": 735294.1176470588,
+      "false_positive_rate_median": 0.7352941176470589,
       "recall_median": 1.0,
       "mean_feature_ks_median": 0.51885
     },
@@ -154,12 +154,12 @@
       "model": "XGBoost",
       "drift_strength": 0.75,
       "n_runs": 5,
-      "alarm_count_median": 491.0,
-      "alarms_per_million_median": 982000.0,
-      "false_alerts_per_million_median": 970000.0,
-      "false_positive_rate_median": 0.97,
+      "alarm_count_median": 494.0,
+      "alarms_per_million_median": 988000.0,
+      "false_alerts_per_million_median": 980000.0,
+      "false_positive_rate_median": 0.98,
       "recall_median": 1.0,
-      "mean_feature_ks_median": 0.6102
+      "mean_feature_ks_median": 0.6102000000000001
     },
     {
       "model": "XGBoost",

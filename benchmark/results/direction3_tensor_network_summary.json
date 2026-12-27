@@ -1,7 +1,7 @@
 {
   "claim_status": "exploratory_local_benchmark",
   "direction": 3,
-  "dataset": "/Users/yippilikhatwangmadhav/.copilot/repos/copilot-worktrees/hq-ids-029/ykmadhav-congenial-bassoon/data/synthetic_flows.csv",
+  "dataset": "/home/claude/hq-ids-029/data/synthetic_flows.csv",
   "split_type": "expanding-window chronological",
   "target_fpr": 0.01,
   "models": {
@@ -81,15 +81,15 @@
       "recall_median": 1.0,
       "recall_min": 1.0,
       "recall_max": 1.0,
-      "false_positive_rate_median": 0.025380710659898477,
-      "false_positive_rate_min": 0.0021008403361344537,
-      "false_positive_rate_max": 1.0,
-      "false_alerts_per_million_flows_median": 25380.710659898476,
-      "false_alerts_per_million_flows_min": 2100.840336134454,
-      "false_alerts_per_million_flows_max": 1000000.0,
-      "f1_median": 0.9795918367346939,
-      "f1_min": 0.42022116903633494,
-      "f1_max": 0.9921875
+      "false_positive_rate_median": 0.0,
+      "false_positive_rate_min": 0.0,
+      "false_positive_rate_max": 0.01015228426395939,
+      "false_alerts_per_million_flows_median": 0.0,
+      "false_alerts_per_million_flows_min": 0.0,
+      "false_alerts_per_million_flows_max": 10152.284263959391,
+      "f1_median": 1.0,
+      "f1_min": 0.9967105263157895,
+      "f1_max": 1.0
     }
   ]
 }

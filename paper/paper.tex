@@ -12,7 +12,7 @@
 \usepackage{hyperref}
 \input{generated_numbers}
 % shrink a table to the column width only when it is wider (never enlarge)
-\usepackage{graphicx}\newcommand{\fit}[1]{\resizebox{\linewidth}{!}{#1}}
+\usepackage{adjustbox}\newcommand{\fit}[1]{\adjustbox{max width=\linewidth}{#1}}
 
 \title{Does a Variational Quantum Layer Help Network Intrusion Detection? A Leakage-Audited, Cross-Dataset Negative Result}
 \ifieee
@@ -251,51 +251,26 @@ A single-dataset protocol cannot say whether a detector works on a new network. 
 
 \section{Licensed CTU-13 and Follow-up Operational Studies}\label{sec:followups}
 \textbf{Scope and evidence status.} This section reports post-hoc, local follow-up experiments.
-They are chronological or source-held-out where timestamps permit, and are not used to
-retroactively strengthen the pre-registered main conclusion. Raw MAWI/MAWILab and CTU-13
-files are outside the repository where redistribution policy requires it; committed CSV/JSON
-artifacts are the source for every number below.
+The CTU-13 study is chronological on a single scenario, and the telemetry study is
+simulated; neither is used to strengthen the main conclusion. The raw CTU-13 file is not
+in the repository; committed CSV/JSON artifacts are the source for every number below.
 
-\subsection{CTU-13 Scenario 42}
+\subsection{CTU-13 Scenario 1 (capture Botnet-42)}
 CTU-13~\cite{garcia2014ctu,stratospherectu13} is used only under the
-Stratosphere publisher's Creative Commons Attribution licence. Scenario 42
+Stratosphere publisher's Creative Commons Attribution licence. Scenario 1
 contains \ctuBinaryRows{} labelled Normal/Botnet flows after excluding publisher
 Background traffic: \ctuNormalRows{} Normal and \ctuBotnetRows{} Botnet. The
 fixed chronological boundary runs from \ctuTrainEnd{} to \ctuTestStart{}; the test
 holdout is fixed across five seeds and contains \ctuTestNormal{} Normal and
 \ctuTestBotnet{} Botnet flows. Proto categories are fitted only on fit-period rows.
-Calibration is chosen on a later calibration subset of the earlier period at a
-\ctuTargetFpr{} target. Table~\ref{tab:ctu13} gives IQR across seeds, not a
+The threshold is calibrated at a \ctuTargetFpr{} target on a random 20\% of the
+earlier period, not on a later block, so calibration is not time-ordered. Table~\ref{tab:ctu13} gives IQR across seeds, not a
 confidence interval. The RBF one-class SVM is Normal-only; logistic, Random Forest
 and XGBoost are supervised on both labels. The labels are publisher-supplied
 Normal/Botnet annotations, not independent ground truth or MAWILab-style
 detector-consensus labels.
 
-\begin{table}[t]\centering\caption{CTU-13 Scenario 42 at the 1\% target; IQR across five seeds, fixed test holdout.}\label{tab:ctu13}\small\fit{\input{tab_ctu13}}\end{table}
-
-\subsection{Chronological benchmark and continuous tensor networks}
-The synthetic flow file has timestamps, so we ran expanding chronological windows
-and calibrated at 1\% false-positive rate. Table~\ref{tab:d1ops} shows the five-window
-range for nearest-neighbor, RBF one-class SVM, logistic/RF controls and XGBoost.
-Table~\ref{tab:d3tensor} compares random continuous-input MPS/TTN feature maps
-against an 8-bin benign histogram, RBF one-class SVM and Random Forest. These
-tensor-network controls are quantum-inspired, not quantum-hardware experiments,
-and no quantum advantage is claimed.
-
-\begin{table}[t]\centering\caption{Direction 1: five chronological windows at 1\% target FPR.}\label{tab:d1ops}\small\fit{\input{tab_direction1_operational}}\end{table}
-\begin{table}[t]\centering\caption{Direction 3: continuous MPS/TTN exploratory comparison.}\label{tab:d3tensor}\small\fit{\input{tab_direction3_tensor_network}}\end{table}
-
-\subsection{Few-shot adaptation and drift stress}
-Balanced 5-, 20- and 50-labelled-flow target samples were drawn from later
-chronological adaptation windows, calibrated only on benign flows, and tested on
-fixed later windows (Table~\ref{tab:d4few}). The MAWI/MAWILab stress test is
-synthetic-only: no MAWI or MAWILab trace was downloaded or used, and the labels
-are synthetic ground truth rather than detector-consensus alarms
-(Table~\ref{tab:d5drift}). Alarm counts and false-alert rates rise sharply under
-the simulated drift, so this is not an estimate of real backbone alarm volume.
-
-\begin{table}[t]\centering\caption{Direction 4: few-shot IQR across 5 seeds and 5 windows.}\label{tab:d4few}\small\fit{\input{tab_direction4_fewshot}}\end{table}
-\begin{table}[t]\centering\caption{Direction 5: pure-local synthetic drift and alarm-volume stress.}\label{tab:d5drift}\small\fit{\input{tab_direction5_mawi_drift}}\end{table}
+\begin{table}[t]\centering\caption{CTU-13 Scenario 1 at the 1\% target; IQR across five seeds, fixed test holdout.}\label{tab:ctu13}\small\fit{\input{tab_ctu13}}\end{table}
 
 \subsection{Quantum-native telemetry/QKD separation}
 A separate subproject uses the self-contained simulated decoy-state BB84

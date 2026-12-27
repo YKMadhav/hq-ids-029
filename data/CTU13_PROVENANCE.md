@@ -1,4 +1,4 @@
-# CTU-13 Scenario 42 provenance and licence
+# CTU-13 Scenario 1 (Botnet-42) provenance and licence
 
 - Dataset: CTU-13, Malware Capture Botnet-42 (Scenario 1, Neris)
 - Publisher: Stratosphere IPS / Malware Capture Facility Project

@@ -90,7 +90,7 @@ def operational_metrics(
 ) -> Dict[str, float]:
     y_true = np.asarray(y_true)
     y_score = np.asarray(y_score)
-    y_pred = (y_score >= threshold).astype(int)
+    y_pred = (y_score > threshold).astype(int)
     tn, fp, fn, tp = confusion_matrix(y_true, y_pred, labels=[0, 1]).ravel()
     benign_count = int(tn + fp)
     recall = recall_score(y_true, y_pred, zero_division=0)
@@ -112,8 +112,8 @@ def operational_metrics(
 def nearest_neighbor_scores(train_normal: np.ndarray, val: np.ndarray, test: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
     nn = NearestNeighbors(n_neighbors=1, n_jobs=-1)
     nn.fit(train_normal)
-    _, val_d = nn.kneighbors(val)
-    _, test_d = nn.kneighbors(test)
+    val_d, _ = nn.kneighbors(val)
+    test_d, _ = nn.kneighbors(test)
     return val_d[:, 0], test_d[:, 0]
 
 
