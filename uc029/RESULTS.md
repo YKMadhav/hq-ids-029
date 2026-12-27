@@ -70,3 +70,16 @@ Recall % by dataset:
 - NetFlow sets use a random within-source split, not a time split. Kernel simulation is exact and noiseless. Throughput is single-thread on one cloud CPU machine.
 - Precision is computed from recall and achieved FPR at the stated prevalence, not from resampled traffic.
 - Malware, hardware and analyst workload are not covered.
+
+## Sensitivity: wider grids, and TTL fields removed (added after the first results; 3 seeds)
+
+Recall on unseen families %, mean over 5 datasets. 8 settings per kernel detector, 5 per neighbour detector.
+
+| detector | all fields, FPR 0.1% | all fields, FPR 1% | no TTL, FPR 0.1% | no TTL, FPR 1% |
+|---|---|---|---|---|
+| kNN (all inputs) | 8.9 | 47.1 | 7.4 | 45.9 |
+| OCSVM Laplacian | 7.5 | 40.2 | 9.3 | 40.7 |
+| OCSVM RBF | 7.4 | 38.2 | 10.9 | 40.1 |
+| kNN (8 inputs) | 7.2 | 37.9 | 10.8 | 39.5 |
+| No-entanglement kernel | 5.5 | 35.9 | 7.3 | 37.5 |
+| Quantum kernel | 6.4 | 32.2 | 7.7 | 32.4 |
