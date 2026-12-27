@@ -52,6 +52,24 @@ approximately 13,333-14,706 per million for XGBoost and RBF variants, and
 demonstrate that few-shot target labels improve every model; the broad intervals
 and low nearest-neighbor/tensor recall are reported as limitations.
 
+## Direction 5: MAWI/MAWILab-style alarm-volume and drift stress
+
+**Status: pure-local synthetic stress, 2026-12-27.** No MAWI or MAWILab data
+was present locally, and nothing was downloaded or used. `benchmark/mawi_stress_benchmark.py`
+runs five chronological synthetic windows across five seeds with drift strengths
+0.00 to 1.00. It reports alarm count, alarms per million flows, false-alerts per
+million benign flows, false-positive rate, recall, and mean feature KS drift.
+The synthetic labels are simulation ground truth, not MAWILab detector-consensus
+labels.
+
+The five-window result is in
+`benchmark/results/direction5_mawi_stress_summary.csv`. The stress demonstrated
+strong drift sensitivity: mean feature KS rose from 0.1985 to 0.6553 across the
+strength range. XGBoost false-alerts per million rose from 21,798 to 1,000,000;
+RBF one-class false-alerts rose from 16,349 to 996,923; matched logistic false
+alerts were non-monotonic and ended at 0 at strength 1.00. These are synthetic
+backbone results, not measurements of MAWI/MAWILab volume or consensus alarms.
+
 # Three-source benchmark on the NetFlow-v2 samples (direction 1)
 Scripts: `bcommon.py`, `run_benchmark.py` (stages e1, e2, e3); data tables in `results/`. Data: the user-run sampler outputs for NF-UNSW-NB15-v2, NF-ToN-IoT-v2 and NF-CSE-CIC-IDS2018-v2 (the sample CSVs are not committed). 39 shared features; IPs, ports, labels excluded from model inputs; `log1p(|x|)` scaling as before.
 

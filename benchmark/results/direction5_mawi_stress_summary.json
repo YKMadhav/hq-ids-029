@@ -1,0 +1,176 @@
+{
+  "claim_status": "pure_local_synthetic_backbone_not_mawi_or_mawilab",
+  "direction": 5,
+  "mawi_mawilab": "not_downloaded_or_used",
+  "label_status": "synthetic data labels are ground-truth simulation labels; no MAWILab detector-consensus labels",
+  "dataset": "/Users/yippilikhatwangmadhav/.copilot/repos/copilot-worktrees/hq-ids-029/ykmadhav-congenial-bassoon/data/synthetic_flows.csv",
+  "split_type": "5 seeds x 5 chronological stress windows",
+  "target_fpr": 0.01,
+  "summary": [
+    {
+      "model": "MatchedLogistic-Control",
+      "drift_strength": 0.0,
+      "n_runs": 5,
+      "alarm_count_median": 133.0,
+      "alarms_per_million_median": 266000.0,
+      "false_alerts_per_million_median": 0.0,
+      "false_positive_rate_median": 0.0,
+      "recall_median": 1.0,
+      "mean_feature_ks_median": 0.1985
+    },
+    {
+      "model": "MatchedLogistic-Control",
+      "drift_strength": 0.25,
+      "n_runs": 5,
+      "alarm_count_median": 219.0,
+      "alarms_per_million_median": 438000.0,
+      "false_alerts_per_million_median": 3546.099290780142,
+      "false_positive_rate_median": 0.0035460992907801418,
+      "recall_median": 1.0,
+      "mean_feature_ks_median": 0.5149999999999999
+    },
+    {
+      "model": "MatchedLogistic-Control",
+      "drift_strength": 0.5,
+      "n_runs": 5,
+      "alarm_count_median": 24.0,
+      "alarms_per_million_median": 48000.0,
+      "false_alerts_per_million_median": 0.0,
+      "false_positive_rate_median": 0.0,
+      "recall_median": 1.0,
+      "mean_feature_ks_median": 0.51885
+    },
+    {
+      "model": "MatchedLogistic-Control",
+      "drift_strength": 0.75,
+      "n_runs": 5,
+      "alarm_count_median": 1.0,
+      "alarms_per_million_median": 2000.0,
+      "false_alerts_per_million_median": 3333.3333333333335,
+      "false_positive_rate_median": 0.0033333333333333335,
+      "recall_median": 0.0,
+      "mean_feature_ks_median": 0.6102
+    },
+    {
+      "model": "MatchedLogistic-Control",
+      "drift_strength": 1.0,
+      "n_runs": 5,
+      "alarm_count_median": 0.0,
+      "alarms_per_million_median": 0.0,
+      "false_alerts_per_million_median": 0.0,
+      "false_positive_rate_median": 0.0,
+      "recall_median": 0.0,
+      "mean_feature_ks_median": 0.6553
+    },
+    {
+      "model": "RBF-OneClassSVM",
+      "drift_strength": 0.0,
+      "n_runs": 5,
+      "alarm_count_median": 139.0,
+      "alarms_per_million_median": 278000.0,
+      "false_alerts_per_million_median": 16348.773841961853,
+      "false_positive_rate_median": 0.01634877384196185,
+      "recall_median": 1.0,
+      "mean_feature_ks_median": 0.1985
+    },
+    {
+      "model": "RBF-OneClassSVM",
+      "drift_strength": 0.25,
+      "n_runs": 5,
+      "alarm_count_median": 231.0,
+      "alarms_per_million_median": 462000.0,
+      "false_alerts_per_million_median": 46099.29078014184,
+      "false_positive_rate_median": 0.04609929078014184,
+      "recall_median": 1.0,
+      "mean_feature_ks_median": 0.5149999999999999
+    },
+    {
+      "model": "RBF-OneClassSVM",
+      "drift_strength": 0.5,
+      "n_runs": 5,
+      "alarm_count_median": 160.0,
+      "alarms_per_million_median": 320000.0,
+      "false_alerts_per_million_median": 285714.28571428574,
+      "false_positive_rate_median": 0.2857142857142857,
+      "recall_median": 1.0,
+      "mean_feature_ks_median": 0.51885
+    },
+    {
+      "model": "RBF-OneClassSVM",
+      "drift_strength": 0.75,
+      "n_runs": 5,
+      "alarm_count_median": 479.0,
+      "alarms_per_million_median": 958000.0,
+      "false_alerts_per_million_median": 930000.0,
+      "false_positive_rate_median": 0.93,
+      "recall_median": 1.0,
+      "mean_feature_ks_median": 0.6102
+    },
+    {
+      "model": "RBF-OneClassSVM",
+      "drift_strength": 1.0,
+      "n_runs": 5,
+      "alarm_count_median": 499.0,
+      "alarms_per_million_median": 998000.0,
+      "false_alerts_per_million_median": 996923.0769230769,
+      "false_positive_rate_median": 0.9969230769230769,
+      "recall_median": 1.0,
+      "mean_feature_ks_median": 0.6553
+    },
+    {
+      "model": "XGBoost",
+      "drift_strength": 0.0,
+      "n_runs": 5,
+      "alarm_count_median": 141.0,
+      "alarms_per_million_median": 282000.0,
+      "false_alerts_per_million_median": 21798.365122615804,
+      "false_positive_rate_median": 0.021798365122615803,
+      "recall_median": 1.0,
+      "mean_feature_ks_median": 0.1985
+    },
+    {
+      "model": "XGBoost",
+      "drift_strength": 0.25,
+      "n_runs": 5,
+      "alarm_count_median": 354.0,
+      "alarms_per_million_median": 708000.0,
+      "false_alerts_per_million_median": 482269.5035460993,
+      "false_positive_rate_median": 0.48226950354609927,
+      "recall_median": 1.0,
+      "mean_feature_ks_median": 0.5149999999999999
+    },
+    {
+      "model": "XGBoost",
+      "drift_strength": 0.5,
+      "n_runs": 5,
+      "alarm_count_median": 381.0,
+      "alarms_per_million_median": 762000.0,
+      "false_alerts_per_million_median": 750000.0,
+      "false_positive_rate_median": 0.75,
+      "recall_median": 1.0,
+      "mean_feature_ks_median": 0.51885
+    },
+    {
+      "model": "XGBoost",
+      "drift_strength": 0.75,
+      "n_runs": 5,
+      "alarm_count_median": 491.0,
+      "alarms_per_million_median": 982000.0,
+      "false_alerts_per_million_median": 970000.0,
+      "false_positive_rate_median": 0.97,
+      "recall_median": 1.0,
+      "mean_feature_ks_median": 0.6102
+    },
+    {
+      "model": "XGBoost",
+      "drift_strength": 1.0,
+      "n_runs": 5,
+      "alarm_count_median": 500.0,
+      "alarms_per_million_median": 1000000.0,
+      "false_alerts_per_million_median": 1000000.0,
+      "false_positive_rate_median": 1.0,
+      "recall_median": 1.0,
+      "mean_feature_ks_median": 0.6553
+    }
+  ]
+}
