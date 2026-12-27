@@ -1,8 +1,9 @@
 # CTU-13 study checkpoint
 
-**Latest status:** resumed 2026-12-27 19:54 +05:30; blocked before downloads
-and model execution because verified TLS to the publisher still fails. No
-downloads or model training/scoring are running.
+**Latest status:** resumed 2026-12-27; blocked before downloads and model
+execution because verified TLS fails to both the publisher host and its
+officially linked Mega backup. No downloads or model training/scoring are
+running.
 
 ## Completed
 
@@ -82,3 +83,28 @@ cross-scenario performance.
   Do not trust/import the presented CA based only on this connection. Resume
   downloading only after ordinary verified TLS succeeds against the official
   publisher.
+
+## Official backup check: 2026-12-27 19:56 +05:30
+
+- The official Stratosphere IPS page
+  (`https://www.stratosphereips.org/datasets-overview`) was accessible and
+  explicitly lists
+  `https://mega.nz/#F!vdRmBA6D!yMZXx74nnu8GjhdwSF54Sw` as the CTU-13 backup
+  when its main repository is unavailable. The page also identifies the
+  dataset as CC-BY 2.0.
+- A normal verified `curl -IvL` request to the exact Mega URL failed before
+  accessing a folder listing with error 60: `self-signed certificate in
+  certificate chain`. OpenSSL hostname verification likewise returned code
+  19. Mega's leaf certificate names `mega.nz`, valid 2026-12-07 through
+  2026-12-31, but is issued by the same self-signed Fortinet CA,
+  `FG2H0GT926910314`.
+- **Stopped:** Mega listing could not be inspected and no file was requested
+  or downloaded. No alternate mirror, TLS bypass, or CA import was used. The
+  publisher lists about 2.235 GB of remaining detailed `.binetflow` files;
+  the local volume had about 14 GiB free, but this does not resolve the TLS
+  trust blocker.
+- Resume only after the network administrator confirms an approved Fortinet
+  trust configuration or the service/network operator restores a publicly
+  verifiable certificate chain. Verify ordinary TLS for both the official
+  publisher and the publisher-linked Mega backup before inspecting or
+  downloading files.
