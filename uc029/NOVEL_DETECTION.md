@@ -151,3 +151,151 @@ episode identifiers were available, so delay is unscorable.
 Self-supervised contrastive adaptation remains unimplemented; a single bounded
 capture run does not support a few-benign-shot adaptation protocol. No claim
 of unseen-attack detection or quantum advantage is made.
+
+## Strict operating points, replication, and throughput
+
+`strict_fpr_summary.csv` summarizes every protocol, detector, threshold method,
+target (0.01%, 0.1%, 1%), and seed separately. It reports scenario medians and
+min/max ranges for realized FPR and scorable recall, and counts recall rows
+that are unscorable because there are no attack test rows. FPR is expressed
+per flow for transition detectors and per edge-window for `benign_group_edge`;
+these units must not be pooled. Fixed-FPR and split-conformal rows use the same
+scenario split and calibration/test rows, so they are paired, not independent
+replicates. Medians/ranges across scenario-method rows are descriptive, not
+confidence intervals or pooled claims.
+
+The resumable multi-seed runner is:
+
+```sh
+python -m uc029.run_novel_detection_batch \
+  --seeds 42 43 --scenarios 42 43 --protocols future_time \
+  --max-jobs 2 --timeout-seconds 300
+```
+
+Completed result chunks are identified by protocol, scenario, seed, detector,
+threshold method, and target FPR. Each new chunk is atomically merged; a
+completed chunk is skipped on resume, partial existing chunks are rejected,
+and a timeout cannot publish half a result chunk. `runtime_pilot.csv` records
+end-to-end wall seconds, flow-detector test observations and edge-window test
+observations separately, their total per detector set, units/second, and the
+Python/platform/CPU/library context. This is an end-to-end batch throughput
+measure (data loading, fitting, and scoring), not a streaming or production
+packet-processing benchmark. The denominator counts each detector's scored
+test observations once, not each threshold/method metric row.
+
+The initial seed-42 CTU-13 results at each target are shown below for the
+source-residual flow detector and grouped-edge detector. Each cell is
+median (min–max) over 13 scenario splits; recall is median over the 12
+scorable attack scenarios (the other scenario has no attack test rows).
+Fixed-FPR thresholds are shown to avoid counting the paired conformal
+thresholds as separate replications. Flow and edge-window FPRs are different
+units and are not combined.
+
+| protocol | target FPR | source-residual FPR, flows | source-residual recall | grouped-edge FPR, edge-windows | grouped-edge recall |
+|---|---:|---:|---:|---:|---:|
+| future-time | 0.01% | 0.0212% (0–5.7377%) | 0% | 0.3852% (0–25.1440%) | 0% |
+| future-time | 0.1% | 0.1910% (0–5.7377%) | 0.182% | 0.8853% (0–27.4152%) | 0% |
+| future-time | 1% | 3.0982% (1.1570–17.5395%) | 54.426% | 2.7108% (0.3454–30.5502%) | 0.159% |
+| leave-capture | 0.01% | 0.0043% (0–2.4590%) | 0% | 0.2801% (0–7.1429%) | 0.233% |
+| leave-capture | 0.1% | 0.1318% (0.0242–2.4590%) | 0.957% | 0.3501% (0–7.1429%) | 0.295% |
+| leave-capture | 1% | 2.1352% (0.9908–6.0674%) | 81.623% | 3.9916% (0–13.8836%) | 10.723% |
+| leave-family | 0.01% | 0.0212% (0–2.4590%) | 0% | 0.2801% (0–7.1429%) | 0.233% |
+| leave-family | 0.1% | 0.1685% (0–2.4590%) | 0.533% | 0.3501% (0–8.2214%) | 0.295% |
+| leave-family | 1% | 1.7794% (1.0078–4.9959%) | 82.372% | 3.9916% (0–15.6750%) | 1.799% |
+
+At the strictest target, even median grouped-edge FPR exceeds the nominal
+0.01% target in every protocol, while flow-detector ranges include substantial
+capture-specific spikes. The complete `strict_fpr_summary.csv` includes all
+four detectors and both threshold methods, with recall eligibility counts.
+
+### Bounded seed/capture pilot
+
+The initial resumable pilot used seeds 42 and 43, future-time only, scenarios
+42 and 43, with a 300-second per-chunk timeout. Seed 42 was already complete;
+the runner skipped it and ran the two missing seed-43 chunks. The aggregate
+`per_scenario.csv` now has 984 rows: 936 for the complete seed-42 matrix and
+48 for seed 43 on those two captures only. This is a plumbing/cost/variance
+pilot, not the proposed 30-seed evaluation. Scenarios 42 and 43 are separate
+captures but both labeled Neris, so this pilot does not test between-family
+replication.
+
+The recorded end-to-end chunk times were 14.82 seconds (scenario 42, 44,102
+detector test observations: 39,828 flow observations across three flow
+detectors and 4,274 edge-windows) and 10.37 seconds (scenario 43, 18,783
+observations: 16,959 flow observations and 1,824 edge-windows). Corresponding
+end-to-end rates were about 2,976 and 1,812 detector test observations/sec.
+The runs were on macOS 27.2 arm64, eight logical CPUs, Python 3.13.9,
+NumPy 2.3.5, pandas 2.3.3, and scikit-learn 1.7.2. These are single-process
+batch rates including load, transform, fit, and scoring; they are not
+production throughput or quantum/classical comparisons.
+
+For the two matched captures, paired seed-42/43 differences at target 0.01%
+and 0.1% were zero in the saved test FPR/recall point estimates. At 1%, the
+source-residual model's absolute seed difference had median 0.0967 percentage
+points in FPR (maximum 0.1933 pp) and median 25.42 pp in recall (maximum
+50.85 pp) across two captures and the two paired threshold methods. This large
+but very small-sample variation reinforces that the earlier source-adjusted
+recall lead is a research lead, not a stable operational result. The paired
+methods are not independent replicates, and two captures cannot estimate
+population variance.
+
+## Data readiness for timeline and malware claims
+
+The local raw-data inventory has CTU-13 only. The `datasets/raw` directories
+for CICIDS2017, CSE-CIC-IDS2018, UNSW-NB15, TON_IoT, and the repository NetFlow
+samples contain only `.gitkeep`; existing aligned CSVs are small historical
+derivatives and do not supply validated event timelines. No additional data
+were downloaded or staged.
+
+| Candidate | Verified public description | Suitability and blockers before use |
+|---|---|---|
+| [CIC IoT Dataset 2023](https://www.unb.ca/cic/datasets/iotdataset-2023.html) | CIC describes 33 attacks in seven categories against 105 IoT devices, with PCAPs, feature CSVs, and supplementary collection/reproduction material. The linked research article is [CICIoT2023](https://doi.org/10.3390/s23135941). | Best next candidate for a more recent, independent controlled-lab traffic source and attack-family evaluation. The landing page does not itself establish per-episode onset/stop annotations or state a dataset license; verify these in the actual collection metadata and obtain/record applicable terms before acquisition or use. A controlled testbed does not substitute for enterprise SOC validation. |
+| [CSE-CIC-IDS2018](https://www.unb.ca/cic/datasets/ids-2018.html) | CIC describes seven attack scenarios and provides traffic and machine logs; its published scenario descriptions give attack durations at day-level granularity. | Could support coarse chronological partitions and one botnet/infiltration case, but is older, controlled, and day-level duration is not proof of precise episode onset labels. License terms were not established from the fetched dataset page. |
+| [IoT-23](https://zenodo.org/records/4743746) | The Zenodo record describes 20 malware captures and three benign-device captures from 2018–2019; its API metadata explicitly identifies CC BY 4.0. The project describes analyst-assigned Zeek connection labels and provides capture/malware metadata. | Strong candidate for malware-family and capture holdout after label-rule review, but it is not current-era traffic and the reviewed sources do not establish exact attack onset intervals. Preserve CC BY 4.0 attribution and verify per-capture timelines/label rules before use. |
+
+These are leads, not approved inputs. The data-selection gate is: retain source
+URL/version/checksum and explicit license; identify benign intervals and
+attack-family/campaign labels; independently verify episode start/end times
+against scenario logs or operator ground truth; and ensure train/calibration/
+test partitions are capture- or campaign-disjoint and chronological where
+appropriate. When onset cannot be established, report family/capture
+classification or flow recall only; do not call it time-to-detection.
+
+## Matched quantum/classical follow-up protocol
+
+The existing `uc029/PROTOCOL.md` describes a prior five-seed benchmark on
+UNSW/NetFlow data with random within-source splits. It is not evidence for
+malware, attack-timeline, capture-held-out, or quantum-advantage claims in this
+follow-up. Reuse its quantum ZZ-kernel and classical implementations only
+after defining and freezing a shared evaluation adapter; do not rerun or
+compare the old aggregate tables as if their splits matched the CTU-13 study.
+
+For a valid comparison, choose the same capture/campaign-disjoint outer splits,
+chronological benign fit/calibration/test windows, attack rows, feature
+preprocessing fitted on the benign fit portion, and 8-dimensional PCA inputs
+for the quantum kernel and every primary classical kernel/neighbour baseline.
+Freeze those split manifests and inputs before tuning. Give each method the
+same six pre-registered parameter configurations, same seeds and calibration
+examples, and equal caps on CPU/GPU/simulator time and memory; report both
+configuration count and consumed compute. Use the same threshold procedures
+and target FPRs, with operating-point selection restricted to calibration
+benign data. Score the untouched held-out campaigns and publish paired
+per-split deltas, strict-FPR uncertainty, fit time, scoring throughput, and
+simulation versus real-hardware status. Keep all-feature classical baselines
+as explicitly secondary, non-feature-matched controls. The earlier
+noise-free exact quantum simulation cannot establish a real quantum speed or
+accuracy advantage.
+
+## Required SOC/network-operator validation
+
+No SOC or network-operator partner has reviewed these alerts. Before making an
+operational-usefulness claim, recruit an authorized partner and run a blinded,
+pre-registered review of sampled alert and non-alert windows with the detector
+version, context, and analyst disposition recorded. Ask operators to define
+acceptable false alerts per day and per monitored asset, what unit should be
+deduplicated into an alert, minimum context needed to triage, acceptable
+investigation time, and which outcomes count as actionable. Measure analyst
+agreement, actionable-alert yield/precision, missed-incident reasons, median
+triage time, duplicate/suppressed alert volume, and workload at each strict
+operating point. Do not contact partners or infer those thresholds in this
+experiment; operator input is a prerequisite, not a result.

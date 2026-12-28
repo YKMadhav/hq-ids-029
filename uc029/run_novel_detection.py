@@ -34,7 +34,7 @@ from uc029.novel_detection import (
 
 RESULTS_DIR = Path(__file__).resolve().parent / "novel_detection" / "results"
 RESULT_KEY = [
-    "protocol", "scenario", "detector", "threshold_method", "target_fpr"
+    "protocol", "scenario", "seed", "detector", "threshold_method", "target_fpr"
 ]
 PLACEHOLDER_STATUSES = {"not_run_bounded_resume", "unscorable_missing_local_capture"}
 FAMILY_FOR_SCENARIO = {
@@ -85,17 +85,20 @@ def merge_chunk_atomically(output: Path, chunk: pd.DataFrame) -> pd.DataFrame:
 
     if output.exists():
         existing = pd.read_csv(output)
+        if "seed" not in existing:
+            existing["seed"] = 42
         if not set(RESULT_KEY + ["status"]).issubset(existing.columns):
             raise ValueError(f"existing results have an incompatible schema: {output}")
     else:
         existing = pd.DataFrame(columns=chunk.columns)
 
-    chunk_scenarios = chunk[["protocol", "scenario"]].drop_duplicates()
+    chunk_scenarios = chunk[["protocol", "scenario", "seed"]].drop_duplicates()
     remove_placeholder = pd.Series(False, index=existing.index)
     for row in chunk_scenarios.itertuples(index=False):
         matching = (
             existing["protocol"].eq(row.protocol)
             & existing["scenario"].eq(row.scenario)
+            & existing["seed"].eq(row.seed)
             & existing["status"].astype(str).isin(PLACEHOLDER_STATUSES)
         )
         remove_placeholder |= matching
@@ -120,7 +123,7 @@ def merge_chunk_atomically(output: Path, chunk: pd.DataFrame) -> pd.DataFrame:
     )
     merged = merged.reindex(columns=all_columns)
     merged = merged.sort_values(
-        ["protocol", "scenario", "detector", "target_fpr", "threshold_method"],
+        ["protocol", "scenario", "seed", "detector", "target_fpr", "threshold_method"],
         kind="stable",
         na_position="last",
     ).reset_index(drop=True)
@@ -142,7 +145,7 @@ def _capture_provenance(scenario: int) -> dict[str, object]:
 
 
 def _unscorable_rows(
-    scenario: int, detector: str, protocol: str, reason: str
+    scenario: int, detector: str, protocol: str, reason: str, seed: int = 42
 ) -> list[dict[str, object]]:
     protocol_name = {
         "future_time": "future_time_within_capture",
@@ -155,6 +158,7 @@ def _unscorable_rows(
     return [{
         "protocol": protocol_name,
         "scenario": scenario,
+        "seed": seed,
         "family": FAMILY_FOR_SCENARIO.get(scenario),
         "detector": detector,
         "threshold_method": method,
@@ -195,7 +199,8 @@ def _score_rows(
     y_test = np.asarray(labels[1], dtype=np.uint8)
     if not np.any(y_cal == 0):
         return _unscorable_rows(
-            scenario, detector, protocol, "unscorable_no_normal_calibration_rows"
+            scenario, detector, protocol, "unscorable_no_normal_calibration_rows",
+            seed=seed,
         )
     for target_fpr in TARGET_FPRS:
         thresholds = {
@@ -261,7 +266,8 @@ def evaluate_scenario(scenario: int, seed: int = 42) -> list[dict[str, object]]:
             "family_residual_transition_1nn",
         ):
             rows.extend(_unscorable_rows(
-                scenario, detector, "future_time", "unscorable_no_benign_training_support"
+                scenario, detector, "future_time", "unscorable_no_benign_training_support",
+                seed=seed,
             ))
     else:
         cal_scores, test_scores = nearest_benign_distance(
@@ -321,6 +327,7 @@ def evaluate_scenario(scenario: int, seed: int = 42) -> list[dict[str, object]]:
         rows.extend(_unscorable_rows(
             scenario, "benign_group_edge", "future_time",
             "unscorable_no_benign_group_training_support",
+            seed=seed,
         ))
     else:
         cal_scores = group_edge_scores(benign_group_fit, calibration_groups)
@@ -510,6 +517,7 @@ def run(
                         rows.append({
                             "protocol": protocol_name,
                             "scenario": scenario,
+                            "seed": seed,
                             "family": FAMILY_FOR_SCENARIO.get(scenario),
                             "detector": detector,
                             "threshold_method": None,

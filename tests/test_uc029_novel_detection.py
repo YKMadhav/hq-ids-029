@@ -25,6 +25,8 @@ from uc029.run_novel_detection import (
     holdout_training_scenarios,
     merge_chunk_atomically,
 )
+from uc029.run_novel_detection_batch import chunk_state, expected_chunk_keys
+from uc029.summarize_novel_detection import summarize_results
 
 
 def test_novel_detection_split_is_chronological_and_keeps_timestamp_groups():
@@ -180,6 +182,7 @@ def test_atomic_chunk_merge_replaces_only_matching_placeholders_and_preserves_sc
         {
             "protocol": "future_time_within_capture",
             "scenario": 42,
+            "seed": 42,
             "detector": "detector-a",
             "threshold_method": None,
             "target_fpr": 0.01,
@@ -190,6 +193,7 @@ def test_atomic_chunk_merge_replaces_only_matching_placeholders_and_preserves_sc
         {
             "protocol": "leave_capture_then_future_time",
             "scenario": 42,
+            "seed": 42,
             "detector": "detector-a",
             "threshold_method": None,
             "target_fpr": 0.01,
@@ -200,6 +204,7 @@ def test_atomic_chunk_merge_replaces_only_matching_placeholders_and_preserves_sc
         {
             "protocol": "future_time_within_capture",
             "scenario": 43,
+            "seed": 42,
             "detector": "detector-b",
             "threshold_method": "fixed_fpr_order_statistic",
             "target_fpr": 0.01,
@@ -213,6 +218,7 @@ def test_atomic_chunk_merge_replaces_only_matching_placeholders_and_preserves_sc
         {
             "protocol": "future_time_within_capture",
             "scenario": 42,
+            "seed": 42,
             "detector": "detector-a",
             "threshold_method": method,
             "target_fpr": 0.01,
@@ -254,6 +260,7 @@ def test_atomic_chunk_merge_refuses_to_replace_a_completed_score(tmp_path):
     completed = pd.DataFrame([{
         "protocol": "future_time_within_capture",
         "scenario": 42,
+        "seed": 42,
         "detector": "detector-a",
         "threshold_method": "fixed_fpr_order_statistic",
         "target_fpr": 0.01,
@@ -265,6 +272,102 @@ def test_atomic_chunk_merge_refuses_to_replace_a_completed_score(tmp_path):
     with pytest.raises(ValueError, match="previously scored"):
         merge_chunk_atomically(output, completed.copy())
     assert output.read_bytes() == before
+
+
+def test_atomic_merge_preserves_same_scenario_rows_from_other_seeds(tmp_path):
+    output = tmp_path / "per_scenario.csv"
+    completed = pd.DataFrame([{
+        "protocol": "future_time_within_capture",
+        "scenario": 42,
+        "seed": 42,
+        "detector": "detector-a",
+        "threshold_method": "fixed_fpr_order_statistic",
+        "target_fpr": 0.01,
+        "status": "scored",
+        "false_positive_rate": 0.02,
+    }])
+    completed.to_csv(output, index=False)
+    second_seed = completed.assign(seed=43, false_positive_rate=0.03)
+
+    merged = merge_chunk_atomically(output, second_seed)
+
+    assert set(merged["seed"]) == {42, 43}
+    assert merged.set_index("seed")["false_positive_rate"].to_dict() == {
+        42: pytest.approx(0.02),
+        43: pytest.approx(0.03),
+    }
+
+
+def test_multiseed_resume_recognizes_complete_and_partial_chunks(tmp_path):
+    output = tmp_path / "per_scenario.csv"
+    keys = expected_chunk_keys("future_time", 42, 42)
+    complete = pd.DataFrame([
+        {
+            "protocol": protocol,
+            "scenario": scenario,
+            "seed": seed,
+            "detector": detector,
+            "threshold_method": method,
+            "target_fpr": target_fpr,
+            "status": "scored",
+        }
+        for protocol, scenario, seed, detector, method, target_fpr in keys
+    ])
+    complete.to_csv(output, index=False)
+    assert chunk_state(output, "future_time", 42, 42) == "complete"
+    assert chunk_state(output, "future_time", 42, 43) == "pending"
+
+    complete.iloc[:1].to_csv(output, index=False)
+    assert chunk_state(output, "future_time", 42, 42) == "partial"
+
+    pd.DataFrame([{
+        "protocol": "future_time_within_capture",
+        "scenario": 42,
+        "seed": 43,
+        "detector": "benign_transition_1nn",
+        "threshold_method": None,
+        "target_fpr": 0.0001,
+        "status": "not_run_bounded_resume",
+    }]).to_csv(output, index=False)
+    assert chunk_state(output, "future_time", 42, 43) == "pending"
+
+
+def test_strict_fpr_summary_separates_flow_and_edge_units_and_unscorable_recall():
+    base = {
+        "protocol": "future_time_within_capture",
+        "seed": 42,
+        "threshold_method": "fixed_fpr_order_statistic",
+        "target_fpr": 0.0001,
+        "status": "scored",
+        "fpr_status": "scored",
+    }
+    results = pd.DataFrame([
+        {
+            **base, "scenario": 42, "detector": "benign_transition_1nn",
+            "false_positive_rate": 0.001, "recall": 0.2,
+            "recall_status": "scored",
+        },
+        {
+            **base, "scenario": 43, "detector": "benign_transition_1nn",
+            "false_positive_rate": 0.003, "recall": None,
+            "recall_status": "unscorable_no_attack_test_rows",
+        },
+        {
+            **base, "scenario": 42, "detector": "benign_group_edge",
+            "false_positive_rate": 0.004, "recall": 0.1,
+            "recall_status": "scored",
+        },
+    ])
+
+    summary = summarize_results(results).set_index("detector")
+
+    flow = summary.loc["benign_transition_1nn"]
+    assert flow["fpr_unit"] == "flows"
+    assert flow["median_realized_fpr_pct"] == pytest.approx(0.2)
+    assert flow["n_recall_scorable_scenarios"] == 1
+    assert flow["n_recall_unscorable_scenarios"] == 1
+    assert flow["median_recall_pct"] == pytest.approx(20.0)
+    assert summary.loc["benign_group_edge", "fpr_unit"] == "edge-windows"
 
 
 def test_block_bootstrap_reports_unavailable_for_single_block():
