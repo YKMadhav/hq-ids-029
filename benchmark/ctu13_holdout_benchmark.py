@@ -706,6 +706,20 @@ def _package_available(package: str) -> bool:
     return True
 
 
+def _finite_or_none(value: object) -> float | None:
+    number = float(value)
+    return number if np.isfinite(number) else None
+
+
+def _json_safe_records(frame: pd.DataFrame) -> list[dict[str, object]]:
+    records = frame.to_dict(orient="records")
+    for record in records:
+        for key, value in record.items():
+            if isinstance(value, (float, np.floating)) and not np.isfinite(value):
+                record[key] = None
+    return records
+
+
 def summarize_results(results: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, dict[str, object]]:
     protocol = str(results["protocol"].iloc[0])
     expected_scenarios = set(range(42, 55))
@@ -722,15 +736,15 @@ def summarize_results(results: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame
             "scenarios_passing_fpr_gate": passed,
             "gate_required_scenarios": PASS_SCENARIOS,
             "passes_11_of_13_gate": passed >= PASS_SCENARIOS,
-            "macro_recall": float(scored["recall"].mean()) if len(scored) else None,
-            "median_recall": float(scored["recall"].median()) if len(scored) else None,
-            "macro_fpr": float(scored["false_positive_rate"].mean()) if len(scored) else None,
-            "median_fpr": float(scored["false_positive_rate"].median()) if len(scored) else None,
+            "macro_recall": _finite_or_none(scored["recall"].mean()) if len(scored) else None,
+            "median_recall": _finite_or_none(scored["recall"].median()) if len(scored) else None,
+            "macro_fpr": _finite_or_none(scored["false_positive_rate"].mean()) if len(scored) else None,
+            "median_fpr": _finite_or_none(scored["false_positive_rate"].median()) if len(scored) else None,
             "median_false_alerts_per_million_normal": (
-                float(scored["false_alerts_per_million_normal"].median()) if len(scored) else None
+                _finite_or_none(scored["false_alerts_per_million_normal"].median()) if len(scored) else None
             ),
             "median_false_alerts_per_million_test_flows": (
-                float(scored["false_alerts_per_million_test_flows"].median()) if len(scored) else None
+                _finite_or_none(scored["false_alerts_per_million_test_flows"].median()) if len(scored) else None
             ),
             "seed": int(results["seed"].iloc[0]),
             "target_fpr": TARGET_FPR,
@@ -748,10 +762,10 @@ def summarize_results(results: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame
             "scenarios_expected": len(group),
             "scenarios_scored": len(scored),
             "scenarios_passing_fpr_gate": int((scored["false_positive_rate"] <= PASS_FPR).sum()),
-            "macro_recall": float(scored["recall"].mean()) if len(scored) else None,
-            "macro_fpr": float(scored["false_positive_rate"].mean()) if len(scored) else None,
+            "macro_recall": _finite_or_none(scored["recall"].mean()) if len(scored) else None,
+            "macro_fpr": _finite_or_none(scored["false_positive_rate"].mean()) if len(scored) else None,
             "macro_false_alerts_per_million_normal": (
-                float(scored["false_alerts_per_million_normal"].mean()) if len(scored) else None
+                _finite_or_none(scored["false_alerts_per_million_normal"].mean()) if len(scored) else None
             ),
         })
     family_summary = pd.DataFrame(family_rows)
@@ -801,8 +815,8 @@ def summarize_results(results: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame
             },
         },
         "intervals": "exact two-sided 95% Clopper-Pearson binomial intervals per scenario",
-        "models": summary.to_dict(orient="records"),
-        "family_summary": family_summary.to_dict(orient="records"),
+        "models": _json_safe_records(summary),
+        "family_summary": _json_safe_records(family_summary),
         "unscorable_rows": results.loc[results["status"] != "scored", ["scenario", "model"]].to_dict(orient="records"),
         "claim_limit": (
             "These same-network CTU-13 evaluations do not establish cross-network generalization. "

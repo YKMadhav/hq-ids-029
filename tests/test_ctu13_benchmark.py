@@ -265,6 +265,30 @@ def test_ctu13_per_model_pass_gate_requires_11_scenarios_with_fpr_at_most_002():
     assert not model_results.loc["Logistic-Control", "passes_11_of_13_gate"]
 
 
+def test_ctu13_unavailable_family_recall_serializes_as_json_null():
+    import json
+
+    rows = [{
+        "protocol": "leave_one_family_out",
+        "scenario": 48,
+        "held_family": "Sogou",
+        "model": "RBF-OneClassSVM",
+        "status": "scored",
+        "false_positive_rate": 0.001,
+        "recall": np.nan,
+        "false_alerts_per_million_normal": 1000.0,
+        "false_alerts_per_million_test_flows": 900.0,
+        "seed": 42,
+        "source_archive_sha256": "archive",
+        "input_manifest_sha256": "manifest",
+    }]
+    _, family_summary, report = summarize_results(pd.DataFrame(rows))
+    sogou = family_summary.iloc[0]
+    assert sogou["macro_recall"] is None
+    assert report["family_summary"][0]["macro_recall"] is None
+    json.dumps(report, allow_nan=False)
+
+
 def test_ctu13_multi_features_keep_fit_protocol_shape():
     fit = pd.DataFrame({
         "Dur": [1.0, 2.0],
