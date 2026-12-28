@@ -85,15 +85,10 @@ def load_binary_flows(scenario: int) -> pd.DataFrame:
 
 
 def split_chronological(frame: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
-    n = len(frame)
-    fit_end = int(0.60 * n)
-    cal_end = int(0.80 * n)
-    fit = frame.iloc[:fit_end].copy()
-    cal = frame.iloc[fit_end:cal_end].copy()
-    test = frame.iloc[cal_end:].copy()
-    if fit.empty or cal.empty or test.empty:
-        raise ValueError("CTU-13 chronological split is empty")
-    return fit, cal, test
+    """Timestamp-group split shared with the held-out protocols."""
+    from benchmark.ctu13_holdout_benchmark import split_chronological as grouped_split
+
+    return grouped_split(frame)
 
 
 def build_features(fit: pd.DataFrame, *frames: pd.DataFrame) -> list[np.ndarray]:
@@ -126,7 +121,7 @@ def metrics(y_true: np.ndarray, scores: np.ndarray, threshold: float) -> dict[st
     tp = int(((y_true == 1) & pred).sum())
     normal = tn + fp
     attacks = tp + fn
-    recall = tp / attacks if attacks else 0.0
+    recall = tp / attacks if attacks else float("nan")
     fpr = fp / normal if normal else 0.0
     return {
         "recall": float(recall),

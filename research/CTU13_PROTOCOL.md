@@ -178,3 +178,5 @@ passes the specified gate in either held-out evaluation. These same-network
 results do not establish cross-network generalization, deployment readiness,
 or quantum advantage. The archive transfer itself was not independently
 observed; preserve that source limitation when reusing the artifacts.
+
+**Amendment, 28 Dec 2026 (after results):** the future-time recall of scenario 48 is now unavailable instead of 0 (summaries recomputed, no refit). The future-time code now uses the timestamp-group split; its saved results predate that change until `benchmark/rerun_ctu13_future_time.sh` is run.

@@ -28,7 +28,7 @@
 
 \begin{abstract}
 Hybrid quantum--classical classifiers are frequently reported to match or beat classical baselines on network intrusion detection, usually on a single random split of a public dataset. We audit and re-evaluate a four-qubit hybrid model (a classical encoder, a variational circuit, a linear head; simulated, \paramsHqnn{} trainable parameters of which \paramsVqc{} are in the circuit) on UNSW-NB15. Before any model comparison we find that the common protocol is contaminated: \sampleDupRows{} of \sampleRows{} sampled flows are exact duplicates, so \sampleTwinPct\% of test flows have an identical twin in training, and \offTestTwinPct\% of the official test set has an exact twin in the official training set. With duplicates removed and the official train$\to$test partition as the primary protocol (\offTestFinal{} unseen test flows, five seeds), the trained hybrid reaches \platHqLo{}--\platHqHi\% accuracy across \platRuns{} runs on three kinds of machine, against \platMlpLo{}--\platMlpHi\% for a classical MLP and \accXgb\% for XGBoost (Table~\ref{tab:platforms}); the hybrid-minus-MLP gap ranges from \platGapLo{} to \platGapHi{} points depending on the platform, so its size and significance are not a property of the models alone, and the ranking quality (AUC) of the two differs by at most \platAucMax{}. Replacing the trained circuit by identity or by a frozen random circuit does not reduce accuracy. A single-split decision stump already reaches \accStump\%, every trained model produces \fprXgb--\fprStump\% false alarms at the default threshold, and a five-field header proxy is capped at the accuracy of an exact-match lookup table. We find no evidence that the variational layer contributes to detection, and we release code that regenerates every number in this paper from the released result files (the Reproducibility section states which parts we also reran independently and which we could not).
- We then extend the audit to four NetFlow datasets: duplicates and label conflicts leave only \scKeepLo\% to \scKeepHi\% of the flows, the source dataset can be read from benign flows alone at \scSrcAll\%, removing an attack family from training changes little (\scNovRem{} vs.\ \scNovKept{} AUC), so the failure of detectors on a new network is consistent with source shift, and a few labelled target flows restore AUC to \scShotFifty{}. Against matched classical controls the hybrid shows at most a small in-domain AUC edge (\sixtyEdgeLo{} to \sixtyEdgeHi{} in mean over \sixtySeeds{} seeds, and negative on up to \sixtyNegMax{} of them) that we do not read as a quantum contribution, and the trained circuit run on IBM hardware scores AUC \scHwAucHw{} against \scHwAucExact{} in exact simulation.
+ We then extend the audit to four NetFlow datasets: duplicates and label conflicts leave only \scKeepLo\% to \scKeepHi\% of the flows, the source dataset can be read from benign flows alone at \scSrcAll\%, removing an attack family from training changes little (\scNovRem{} vs.\ \scNovKept{} AUC), so the failure of detectors on a new network is consistent with source shift, and a few labelled target flows restore AUC to \scShotFifty{}. Against matched classical controls the hybrid shows at most a small in-domain AUC edge (\sixtyEdgeLo{} to \sixtyEdgeHi{} in mean over \sixtySeeds{} seeds, and negative on up to \sixtyNegMax{} of them) that we do not read as a quantum contribution, and the trained circuit run on IBM hardware scores AUC \scHwAucHw{} against \scHwAucExact{} in exact simulation. On the 13 CTU-13 botnet captures, all from one network, no classical model held its false-alarm rate at or below \ctuOpsFprGate{} in the required \ctuOpsGateScenarios{} captures when a botnet family or a whole capture was held out.
 \end{abstract}
 
 \section{Introduction}
@@ -294,6 +294,16 @@ No model meets the alert-burden gate in either held-out protocol. Random Forest
 and XGBoost have higher recall medians, but their test false-alert rates exceed
 the gate in most scenarios. Scenario 48 has no Botnet test positives, so its
 recall is unavailable while its false-positive rate is still measured. These
+The two held-out protocols were run under compute limits added after the
+future-time results existed: supervised models are fitted on at most 500{,}000
+sampled rows (the Random Forest draws at most 100{,}000 per tree), and the 1-NN and
+one-class SVM models on at most 5{,}000 Normal rows. The future-time run has no such
+limits and no 1-NN model.
+%CTU-SPLIT-NOTE
+The future-time results shown were produced with a row-fraction split that can
+divide flows with equal completion times; the held-out protocols keep them together.
+%END-CTU-SPLIT-NOTE
+The
 per-scenario binomial intervals describe row-level test uncertainty, not
 uncertainty over future networks or botnet families; the 13 captures are from
 one network, and the primary result uses one seed. CTU-13 labels are

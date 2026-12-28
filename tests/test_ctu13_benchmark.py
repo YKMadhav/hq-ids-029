@@ -1,3 +1,4 @@
+import pytest
 import numpy as np
 import pandas as pd
 
@@ -221,6 +222,9 @@ def test_ctu13_normal_only_models_receive_source_group_codes():
 
 
 def test_ctu13_holdout_source_is_explicitly_archive_extracted():
+    raw = INPUT_MANIFEST.parents[1] / "datasets" / "raw" / "ctu13" / "extracted" / "capture20110810.binetflow"
+    if not raw.exists():
+        pytest.skip("raw CTU-13 capture is not stored in git")
     assert archive_scenario_path(42).as_posix().endswith(
         "/datasets/raw/ctu13/extracted/capture20110810.binetflow"
     )

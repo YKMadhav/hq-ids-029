@@ -47,10 +47,10 @@ detection-delay measure.
 
 | Evaluation | Model | Median recall | Median FPR | False alerts per million Normal flows | Scenarios within FPR gate |
 |---|---|---:|---:|---:|---:|
-| Future time | Logistic regression | 0.052 | 0.350% | 3,497 | 3/13 |
+| Future time | Logistic regression | 0.083 | 0.350% | 3,497 | 3/13 |
 | Future time | RBF one-class SVM | 0.000 | 0.229% | 2,285 | 6/13 |
-| Future time | Random Forest | 0.970 | 0.457% | 4,568 | 4/13 |
-| Future time | XGBoost | 0.934 | 0.160% | 1,604 | 7/13 |
+| Future time | Random Forest | 0.973 | 0.457% | 4,568 | 4/13 |
+| Future time | XGBoost | 0.941 | 0.160% | 1,604 | 7/13 |
 | Leave family out | 1-NN (Normal-only distance) | 0.000 | 0.260% | 2,600 | 6/13 |
 | Leave family out | Logistic regression | 0.077 | 0.137% | 1,370 | 8/13 |
 | Leave family out | Random Forest | 0.882 | 0.287% | 2,874 | 4/13 |
@@ -87,3 +87,10 @@ future-time artifacts are preserved at
 execution reproduced every non-timing score, count, threshold, and interval
 field in the LOFO and LOSO detail files exactly; measured fit/scoring time and
 derived throughput vary by run.
+
+## Correction, 28 Dec 2026
+
+Future-time recall for scenario 48 (no Botnet test rows) was counted as 0; it is now
+unavailable, and the future-time recall summaries were recomputed from the saved
+per-scenario rows without refitting. The future-time models have not yet been rerun
+with the timestamp-group split.
