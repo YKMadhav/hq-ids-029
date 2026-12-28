@@ -97,3 +97,20 @@ def test_ctu13_operational_table_matches_committed_protocol_summaries():
             )
             expected += f" & {100 * fpr:.2f}\\% & {alerts:,.0f} & {int(gate_counts[model])}/13 \\\\"
             assert expected in table
+
+
+def test_ctu13_future_time_random_forest_report_matches_operational_table():
+    report = open(
+        os.path.join(REPO, "research", "CTU13_OPERATIONAL_RESULTS.md"),
+        encoding="utf-8",
+    ).read()
+    table = open(
+        os.path.join(REPO, "paper", "tab_ctu13_operational.tex"),
+        encoding="utf-8",
+    ).read()
+    assert "| Future time | Random Forest | 0.968 | 0.29% | 2,874 | 3/13 |" in report
+    assert "Future time | Random Forest | 0.973 | 0.457% | 4,568 | 4/13" not in report
+    assert (
+        "Within-scenario future time & Random Forest & 0.968 & 0.29\\% & 2,874 & 3/13"
+        in table
+    )

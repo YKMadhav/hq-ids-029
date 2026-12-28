@@ -49,7 +49,7 @@ detection-delay measure.
 |---|---|---:|---:|---:|---:|
 | Future time | Logistic regression | 0.083 | 0.350% | 3,497 | 3/13 |
 | Future time | RBF one-class SVM | 0.000 | 0.229% | 2,285 | 6/13 |
-| Future time | Random Forest | 0.973 | 0.457% | 4,568 | 4/13 |
+| Future time | Random Forest | 0.968 | 0.29% | 2,874 | 3/13 |
 | Future time | XGBoost | 0.941 | 0.160% | 1,604 | 7/13 |
 | Leave family out | 1-NN (Normal-only distance) | 0.000 | 0.260% | 2,600 | 6/13 |
 | Leave family out | Logistic regression | 0.077 | 0.137% | 1,370 | 8/13 |
@@ -94,3 +94,18 @@ Future-time recall for scenario 48 (no Botnet test rows) was counted as 0; it is
 unavailable, and the future-time models were rerun from the 13 capture files using
 the timestamp-group split. The rerun updated the future-time detailed/summary
 artifacts and the generated CTU-13 table; no LOFO or LOSO artifact was altered.
+
+## UC-029 algorithm follow-up preflight, 28 Dec 2026
+
+The current worktree does not contain the raw inputs needed to execute the
+requested source-conditional, risk-controlled, or quantum comparisons:
+`datasets/raw/ctu13/extracted/`, the staged
+`datasets/raw/ctu13/CTU-13-Dataset.tar.bz2`, and the retained direct-download
+capture `datasets/raw/ctu13/scenario42/capture20110810.binetflow` are all
+absent. The committed aggregate reports cannot substitute for per-flow records,
+source/capture identifiers, or benign-only calibration and test partitions.
+Accordingly, no new A–D scores or claims are reported, and no benchmark result
+artifacts were regenerated. Restore the inputs with the provenance and licence
+records above before running those arms. Detection delay remains unavailable:
+the existing flow aggregates do not provide defensible episode identifiers
+and onset timestamps.
