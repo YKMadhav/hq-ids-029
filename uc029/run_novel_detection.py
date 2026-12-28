@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 from pathlib import Path
 
 import numpy as np
@@ -39,6 +40,19 @@ FAMILY_FOR_SCENARIO = {
 
 def _time_blocks(timestamps: pd.Series, width: str = "10min") -> np.ndarray:
     return pd.to_datetime(timestamps).dt.floor(width).to_numpy()
+
+
+def _capture_provenance(scenario: int) -> dict[str, object]:
+    path = scenario_path(scenario)
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(8 * 1024 * 1024), b""):
+            digest.update(chunk)
+    return {
+        "source_capture": path.name,
+        "source_capture_bytes": path.stat().st_size,
+        "source_capture_sha256": digest.hexdigest(),
+    }
 
 
 def _unscorable_rows(
@@ -236,6 +250,9 @@ def evaluate_scenario(scenario: int, seed: int = 42) -> list[dict[str, object]]:
             seed=seed,
             delay_status=delay_status,
         ))
+    provenance = _capture_provenance(scenario)
+    for row in rows:
+        row.update(provenance)
     return rows
 
 

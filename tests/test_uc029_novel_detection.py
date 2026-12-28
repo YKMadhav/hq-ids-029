@@ -1,3 +1,5 @@
+import hashlib
+
 import numpy as np
 import pandas as pd
 import pytest
@@ -112,9 +114,12 @@ def test_episode_delay_is_explicitly_unavailable_without_episode_ids():
     }
 
 
-def test_synthetic_scenario_runs_all_detector_thresholds_with_intervals(monkeypatch):
+def test_synthetic_scenario_runs_all_detector_thresholds_with_intervals(monkeypatch, tmp_path):
     frame = synthetic_capture()
     monkeypatch.setattr("uc029.run_novel_detection.load_binary_flows", lambda _: frame)
+    capture = tmp_path / "capture20110810.binetflow"
+    capture.write_bytes(b"fixture capture fingerprint")
+    monkeypatch.setattr("uc029.run_novel_detection.scenario_path", lambda _: capture)
     rows = evaluate_scenario(42, seed=9)
     assert len(rows) == 24
     assert {row["detector"] for row in rows} == {
@@ -127,6 +132,10 @@ def test_synthetic_scenario_runs_all_detector_thresholds_with_intervals(monkeypa
     assert all(row["status"] == "scored" for row in rows)
     assert all(row["bootstrap_blocks"] > 1 for row in rows)
     assert all(row["median_detection_delay_seconds"] is None for row in rows)
+    assert all(row["source_capture"] == capture.name for row in rows)
+    assert all(row["source_capture_bytes"] == capture.stat().st_size for row in rows)
+    expected_hash = hashlib.sha256(b"fixture capture fingerprint").hexdigest()
+    assert all(row["source_capture_sha256"] == expected_hash for row in rows)
 
 
 def synthetic_capture():
