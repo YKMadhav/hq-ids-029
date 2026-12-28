@@ -219,134 +219,15 @@ def run_future_time(seed: int = 42) -> pd.DataFrame:
 
 
 def run_leave_one_family(seed: int = 42) -> pd.DataFrame:
-    rows = []
-    all_frames = {scenario: load_binary_flows(scenario) for scenario in range(42, 55)}
-    for family, held_scenarios in FAMILY_SCENARIOS.items():
-        train_scenarios = set(range(42, 55)) - held_scenarios
-        fit_parts = [all_frames[s].iloc[:int(0.60 * len(all_frames[s]))].copy()
-                     for s in sorted(train_scenarios)]
-        fit = pd.concat(fit_parts, ignore_index=True)
-        y_fit = fit["label"].to_numpy(dtype=int)
+    from benchmark.ctu13_holdout_benchmark import evaluate_holdout_protocol
 
-        for held in sorted(held_scenarios):
-            held_fit, cal, test = split_chronological(all_frames[held])
-            del held_fit
-            X_fit, X_cal, X_test = build_features(fit, cal, test)
-            y_cal = cal["label"].to_numpy(dtype=int)
-            y_test = test["label"].to_numpy(dtype=int)
-
-            scaler = StandardScaler().fit(X_fit)
-            Z_fit, Z_cal, Z_test = scaler.transform(X_fit), scaler.transform(X_cal), scaler.transform(X_test)
-            normal_fit = Z_fit[y_fit == 0]
-            if len(normal_fit) == 0:
-                continue
-
-            models = {}
-            ocsvm = OneClassSVM(kernel="rbf", nu=0.01, gamma="scale").fit(normal_fit)
-            models["RBF-OneClassSVM"] = (
-                -ocsvm.decision_function(Z_cal).ravel(),
-                -ocsvm.decision_function(Z_test).ravel(),
-            )
-            logistic = LogisticRegression(max_iter=1000, class_weight="balanced", random_state=seed)
-            logistic.fit(Z_fit, y_fit)
-            models["Logistic-Control"] = (
-                logistic.predict_proba(Z_cal)[:, 1],
-                logistic.predict_proba(Z_test)[:, 1],
-            )
-            rf = RandomForestClassifier(n_estimators=100, class_weight="balanced", n_jobs=2, random_state=seed)
-            rf.fit(Z_fit, y_fit)
-            models["RandomForest-Control"] = (
-                rf.predict_proba(Z_cal)[:, 1],
-                rf.predict_proba(Z_test)[:, 1],
-            )
-
-            for model, (cal_scores, test_scores) in models.items():
-                threshold = threshold_at_target_fpr(y_cal, cal_scores)
-                result = metrics(y_test, test_scores, threshold)
-                rows.append({
-                    "protocol": "leave_one_family_out",
-                    "held_family": family,
-                    "held_scenario": held,
-                    "seed": seed,
-                    "model": model,
-                    "target_fpr": 0.001,
-                    "threshold": threshold,
-                    "n_fit": len(fit),
-                    "n_calibration": len(cal),
-                    "n_test": len(test),
-                    "n_test_normal": int((y_test == 0).sum()),
-                    "n_test_botnet": int((y_test == 1).sum()),
-                    "test_start": test["completion_timestamp"].min().isoformat(),
-                    "test_end": test["completion_timestamp"].max().isoformat(),
-                    "claim_status": "reproducible_local_evidence",
-                    "label_provenance_caveat": "publisher-supplied family/Normal/Botnet labels; no independent verification",
-                    "detection_delay_status": "not_reported_without_episode_identifiers",
-                    **result,
-                })
-    return pd.DataFrame(rows)
+    return evaluate_holdout_protocol("leave_family", seed=seed)
 
 
 def run_leave_one_scenario(seed: int = 42) -> pd.DataFrame:
-    rows = []
-    all_frames = {scenario: load_binary_flows(scenario) for scenario in range(42, 55)}
-    for held in range(42, 55):
-        fit_parts = [all_frames[s].iloc[:int(0.60 * len(all_frames[s]))].copy()
-                     for s in range(42, 55) if s != held]
-        fit = pd.concat(fit_parts, ignore_index=True)
-        y_fit = fit["label"].to_numpy(dtype=int)
-        _, cal, test = split_chronological(all_frames[held])
-        X_fit, X_cal, X_test = build_features(fit, cal, test)
-        y_cal = cal["label"].to_numpy(dtype=int)
-        y_test = test["label"].to_numpy(dtype=int)
+    from benchmark.ctu13_holdout_benchmark import evaluate_holdout_protocol
 
-        scaler = StandardScaler().fit(X_fit)
-        Z_fit, Z_cal, Z_test = scaler.transform(X_fit), scaler.transform(X_cal), scaler.transform(X_test)
-        normal_fit = Z_fit[y_fit == 0]
-        if len(normal_fit) == 0:
-            continue
-
-        models = {}
-        ocsvm = OneClassSVM(kernel="rbf", nu=0.01, gamma="scale").fit(normal_fit)
-        models["RBF-OneClassSVM"] = (
-            -ocsvm.decision_function(Z_cal).ravel(),
-            -ocsvm.decision_function(Z_test).ravel(),
-        )
-        logistic = LogisticRegression(max_iter=1000, class_weight="balanced", random_state=seed)
-        logistic.fit(Z_fit, y_fit)
-        models["Logistic-Control"] = (
-            logistic.predict_proba(Z_cal)[:, 1],
-            logistic.predict_proba(Z_test)[:, 1],
-        )
-        rf = RandomForestClassifier(n_estimators=100, class_weight="balanced", n_jobs=2, random_state=seed)
-        rf.fit(Z_fit, y_fit)
-        models["RandomForest-Control"] = (
-            rf.predict_proba(Z_cal)[:, 1],
-            rf.predict_proba(Z_test)[:, 1],
-        )
-
-        for model, (cal_scores, test_scores) in models.items():
-            threshold = threshold_at_target_fpr(y_cal, cal_scores)
-            result = metrics(y_test, test_scores, threshold)
-            rows.append({
-                "protocol": "leave_one_scenario_out",
-                "held_scenario": held,
-                "seed": seed,
-                "model": model,
-                "target_fpr": 0.001,
-                "threshold": threshold,
-                "n_fit": len(fit),
-                "n_calibration": len(cal),
-                "n_test": len(test),
-                "n_test_normal": int((y_test == 0).sum()),
-                "n_test_botnet": int((y_test == 1).sum()),
-                "test_start": test["completion_timestamp"].min().isoformat(),
-                "test_end": test["completion_timestamp"].max().isoformat(),
-                "claim_status": "reproducible_local_evidence",
-                "label_provenance_caveat": "publisher-supplied Normal/Botnet labels; not independent ground truth",
-                "detection_delay_status": "not_reported_without_episode_identifiers",
-                **result,
-            })
-    return pd.DataFrame(rows)
+    return evaluate_holdout_protocol("leave_scenario", seed=seed)
 
 
 def main() -> None:
@@ -369,6 +250,12 @@ def main() -> None:
         protocol_runs.append(("leave_scenario", run_leave_one_scenario(args.seed)))
 
     for name, results in protocol_runs:
+        if name in ("leave_family", "leave_scenario"):
+            from benchmark.ctu13_holdout_benchmark import write_results
+
+            for output_path in write_results(results, args.output_dir):
+                print(output_path)
+            continue
         detailed = args.output_dir / f"ctu13_13_scenarios_{name}_detailed.csv"
         summary = args.output_dir / f"ctu13_13_scenarios_{name}_summary.csv"
         report = args.output_dir / f"ctu13_13_scenarios_{name}_summary.json"

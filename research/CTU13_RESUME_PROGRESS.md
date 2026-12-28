@@ -1,42 +1,57 @@
 # CTU-13 multi-scenario resume progress
 
-Paused checkpoint updated: 2026-12-27.
+Updated: 2026-12-28. Current work is on `ctu13-protocol-doc`, based at
+`14f0b777eb2b8beb2888836ae69d1ee77d9e71ff`; new results are not yet generated.
 
-## Completed
+## Data source and reconciliation
 
-- User pasted `CTU-13-Dataset.tar.bz2` (1,997,547,391 bytes) into
-  `datasets/raw/ctu13/`.
-- Archive SHA-256:
+- The user-staged `datasets/raw/ctu13/CTU-13-Dataset.tar.bz2` is
+  1,997,547,391 bytes, SHA-256
   `1f8daeca146131a368b432b2d8625de5e4429bce833f3e4cf4bea8312344ab7f`.
-- Extracted 13 detailed `.binetflow` files, 2,728,325,603 bytes total,
-  into `datasets/raw/ctu13/extracted/`; the PCAP and Biargus members were
-  not extracted.
-- Mapped captures 43-54 to scenario directories by the CTU-13 scenario
-  numbering already recorded in `CTU13_PROTOCOL.md`.
-- Scenario 42's existing staged file was retained because its SHA-256
-  `be09f7f6a06beef0134152dc88bff85f0027db4affe07b3fbe956bbb49be5430`
-  differs from the archive copy. The mismatch is documented; do not silently
-  assume the copies are versions of the same flow file.
-- Added `benchmark/ctu13_multi_scenario_benchmark.py` for chronological
-  60/20/20 future-time, leave-one-family-out, and leave-one-scenario-out
-  protocols.
-- Focused CTU-13 tests pass: 7 passed.
-- Completed one primary seed (`42`) across all 13 captures for the
-  future-time within-scenario protocol at target benign FPR 0.001.
-- Added aggregate CSV/JSON/summary outputs under `benchmark/results/`.
+- Its 13 detailed bidirectional flow files, 2,728,325,603 bytes total, are
+  extracted under `datasets/raw/ctu13/extracted/`; PCAP and Biargus members
+  were not extracted. Raw data is ignored by Git.
+- `data/ctu13_archive_manifest.json` records per-capture path, size, SHA-256,
+  archive hash, attribution, license, and the unobserved archive-transfer
+  timestamp. The official Stratosphere page explicitly lists the exact Mega
+  URL as its CTU-13 backup; the archive itself was user-staged and its transfer
+  transaction/checksum from the publisher were not independently observed.
+- Scenario 42's archive copy (`d5fafadc...e0c106`) and the direct-download copy
+  (`be09f7f6...be5430`) have the same size and line count but different byte
+  order. Sorting both complete files bytewise yielded the same SHA-256
+  `eeba5664ddebfb8243f9d507018d981f902bf04d40293be777428297e6715d12`,
+  verifying identical row contents and duplicate multiplicities. The old
+  direct-download file and existing future-time artifacts remain untouched.
+  New family/scenario hold-out runs explicitly use the archive extraction for
+  all 13 captures, avoiding mixed source versions.
 
-## Not completed
+## Protocol, code, and preflight
 
-- The leave-one-family-out process exceeded 30 minutes of active computation
-  without output and was stopped. It produced no family-hold-out result.
-- Leave-one-scenario-out was not run.
-- Cross-network/source generalization was not run.
-- Detection delay and full analyst-workload estimates remain unavailable.
+- `research/CTU13_PROTOCOL.md` records the 0.1% Normal-only calibration,
+  frozen thresholds, and achieved-FPR gate: at most 0.2% in at least 11/13
+  scenarios per model. It now also specifies tie-preserving chronological
+  boundaries, shared deterministic supervised sampling, bounded Normal-only
+  nearest-neighbor/OCSVM fitting, and reproduction commands.
+- `benchmark/ctu13_holdout_benchmark.py` implements the separate family-held-
+  out and scenario-held-out evaluations. Fold models are fit once per family
+  or scenario fold, preprocessing vocabulary/scaling comes from fit rows only,
+  input archive/file hashes are verified, and original future-time outputs are
+  not regenerated.
+- Data-only preflight found nonempty binary-labeled 60/20/20 periods in all
+  captures. Scenario 48 has no Botnet rows in its final test period; its FPR
+  remains scorable, but its recall must be reported unavailable.
+- Before the current run, `pytest -q tests/test_ctu13_benchmark.py
+  tests/test_paper_numbers.py` passed (22 tests). No model has been trained in
+  this resumed turn yet.
 
-## Claim boundary
+## Next work
 
-The future-time run establishes future-time performance within each capture
-only. It does not establish unseen-family detection, scenario transfer,
-cross-network generalization, or operational readiness. Low false-positive
-performance must be checked against the protocol's 0.2% achieved-FPR gate
-and target-recall requirements before any claim.
+1. Run leave-one-family-out and leave-one-scenario-out at seed 42, in that
+   order, saving new outputs without overwriting
+   `ctu13_13_scenarios_future_time_*`.
+2. Validate complete scenario/model matrices, the 11/13 gate, interval/metric
+   output, and deterministic behavior. Commit/push each coherent milestone.
+3. Only after completed outputs exist, update the report/manuscript and
+   generated tables. Do not claim cross-network generalization, detection
+   delay, analyst workload, or quantum advantage from this same-network
+   labeled-flow study.

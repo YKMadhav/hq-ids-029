@@ -74,9 +74,13 @@ Run and report these settings separately; none substitutes for another.
    detection. All CTU-13 captures are from the same network; this is not
    cross-network/source generalization.
 
-Within each scenario, partitions are disjoint and chronological. The 60/20/20
-boundaries are computed over eligible binary-labeled flows after sorting by
-flow-completion time. Publish exact timestamps and counts at every boundary.
+Within each scenario, partitions are disjoint and chronological. The target
+60/20/20 boundaries are computed over eligible binary-labeled flows after
+sorting by flow-completion time. Equal completion timestamps must remain in the
+same partition; choose the nearest timestamp-group boundary to each target
+fraction, breaking distance ties toward the earlier boundary. Report realized
+counts/fractions and exact timestamps at every boundary; timestamp ties can
+make the realized fractions differ from 60/20/20.
 If a scenario lacks enough benign calibration or test rows to calculate the
 threshold or false-positive rate, report it as unscorable; it does not count
 toward the pass gate.
@@ -87,8 +91,8 @@ Use the same permitted input fields and fit partitions for:
 
 * Supervised controls: logistic regression, Random Forest, and XGBoost, trained
   on fit-period `Normal`/`Botnet` labels from the allowed training scenarios.
-* Normal-only anomaly baselines: one-nearest-neighbor distance and RBF
-  one-class SVM, fitted only on fit-period `Normal` flows.
+* Normal-only anomaly baselines: Euclidean distance to the nearest Normal
+  fit flow and RBF one-class SVM, fitted only on fit-period `Normal` flows.
 * Quantum-inspired controls: the repository's continuous-input MPS and TTN
   feature maps with a logistic head, when compute permits. These are not
   quantum-native models.
@@ -103,6 +107,31 @@ chronological validation; neither calibration nor test labels may select
 features or hyperparameters. Use seed 42 for the primary pass-gate result.
 Additional fixed seeds may be reported as sensitivity analyses, but seeds are
 not independent scenarios.
+
+**Compute-bounded implementation for the family/scenario hold-out extension:**
+the full allowed fit windows remain the sampling pools, but the three
+supervised models use the same deterministic, proportional stratified sample
+of at most 500,000 fit rows, grouped by source scenario and Normal/Botnet label.
+The two normal-only distance/kernel models use at most 5,000 fit-period Normal
+rows, proportionally sampled by source scenario. The Random Forest uses 100
+trees with at most 100,000 bootstrap rows per tree. This fixed seed-42 sampling
+is a declared compute bound, not full-pool fitting; report both each full
+fit-pool count and the actual model training count. It applies only to the new
+hold-out extension: the already-generated future-time artifacts and their
+fitting are preserved unchanged.
+
+Run the hold-out protocols after the 13 archive-extracted `.binetflow` files
+are present at `datasets/raw/ctu13/extracted/`:
+
+```sh
+python -m benchmark.ctu13_holdout_benchmark --protocol leave_family --seed 42
+python -m benchmark.ctu13_holdout_benchmark --protocol leave_scenario --seed 42
+pytest -q tests/test_ctu13_benchmark.py
+```
+
+Each run writes detailed scenario rows, a model pass-gate summary, a
+family-grouped summary, and a JSON report under `benchmark/results/`. It does
+not overwrite the historical future-time files.
 
 ## Threshold, metrics, uncertainty, and pass gate
 
@@ -134,8 +163,12 @@ family-held-out protocol was run), or cross-network generalization.
 
 ## Reproducibility and evidence limits
 
-Keep raw data out of Git under the repository's existing data policy. Commit
-the manifest, code, tests, and derived aggregate results only after validating
-provenance and the split/threshold invariants. The currently staged local data
-contains Scenario 42 only, so this protocol is not yet executable across all
-13 scenarios. No result or pass-gate status is claimed here.
+Keep raw data out of Git under the repository's existing data policy. The
+user-staged archive currently contains all 13 detailed flow files; archive
+size/hash and extracted per-capture hashes are recorded in
+`data/ctu13_archive_manifest.json`. The archive's transfer transaction was not
+observed, and its Scenario 42 content was reconciled to the earlier direct
+download by an exact row-multiset comparison; see `data/CTU13_PROVENANCE.md`.
+Commit derived aggregate results only after validating provenance and the
+split/threshold invariants. No family- or scenario-held-out result or gate
+status is claimed by this protocol alone.

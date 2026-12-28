@@ -22,10 +22,30 @@ repository's source code or text.
 - Archive: `datasets/raw/ctu13/CTU-13-Dataset.tar.bz2`
 - Archive size: 1,997,547,391 bytes
 - Archive SHA-256: `1f8daeca146131a368b432b2d8625de5e4429bce833f3e4cf4bea8312344ab7f`
+- The official Stratosphere datasets overview lists
+  `https://mega.nz/#F!vdRmBA6D!yMZXx74nnu8GjhdwSF54Sw` as a CTU-13 backup.
+  The archive was staged locally by the user; its download transaction was not
+  observed by this run and no publisher-provided archive checksum was found.
 - Extraction: detailed bidirectional `.binetflow` files only; PCAP and
   Biargus files were not extracted.
 - Extracted `.binetflow` bytes: 2,728,325,603 bytes across 13 captures.
-- The archive copy of Scenario 42 differs byte-for-byte from the previously
-  staged Scenario 42 file; the benchmark uses the previously staged file
-  with verified SHA-256 `be09f7f6a06beef0134152dc88bff85f0027db4affe07b3fbe956bbb49be5430`.
-  The archive copy is retained outside Git for provenance comparison.
+- Scenario 42's archive member is
+  `CTU-13-Dataset/1/capture20110810.binetflow`. Its extracted size is
+  386,629,271 bytes and SHA-256 is
+  `d5fafadc606100b3dc4080dbf851a40d78c522c222576a0bcc375cbf13e0c106`.
+  The separately retained direct-download copy has the same byte size and
+  SHA-256
+  `be09f7f6a06beef0134152dc88bff85f0027db4affe07b3fbe956bbb49be5430`.
+  Both have 2,824,637 newline-terminated lines (including the header).
+- An external bytewise sort of each complete file produced the identical
+  SHA-256 `eeba5664ddebfb8243f9d507018d981f902bf04d40293be777428297e6715d12`.
+  This verifies that the two copies have exactly the same rows and duplicate
+  multiplicities, with only row ordering different. The direct-download copy
+  remains untouched, and the archive copy is used for the new family- and
+  scenario-held-out analyses so all 13 captures come from one archive
+  extraction. The already-generated future-time results are preserved and
+  were not regenerated or replaced.
+- The archive is not claimed to have an independently verified download
+  transaction or publisher checksum. The Scenario 42 row-multiset match
+  corroborates its content for that capture only; it does not independently
+  authenticate the other archive members.
