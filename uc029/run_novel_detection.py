@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import os
 from pathlib import Path
+import tempfile
 
 import numpy as np
 import pandas as pd
@@ -31,6 +33,10 @@ from uc029.novel_detection import (
 )
 
 RESULTS_DIR = Path(__file__).resolve().parent / "novel_detection" / "results"
+RESULT_KEY = [
+    "protocol", "scenario", "detector", "threshold_method", "target_fpr"
+]
+PLACEHOLDER_STATUSES = {"not_run_bounded_resume", "unscorable_missing_local_capture"}
 FAMILY_FOR_SCENARIO = {
     scenario: family
     for family, scenarios in FAMILY_SCENARIOS.items()
@@ -40,6 +46,86 @@ FAMILY_FOR_SCENARIO = {
 
 def _time_blocks(timestamps: pd.Series, width: str = "10min") -> np.ndarray:
     return pd.to_datetime(timestamps).dt.floor(width).to_numpy()
+
+
+def _write_csv_atomically(frame: pd.DataFrame, output: Path, *, replace: bool) -> None:
+    output.parent.mkdir(parents=True, exist_ok=True)
+    fd, temporary_name = tempfile.mkstemp(
+        prefix=f".{output.name}.", suffix=".tmp", dir=output.parent
+    )
+    temporary = Path(temporary_name)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="") as stream:
+            frame.to_csv(stream, index=False)
+            stream.flush()
+            os.fsync(stream.fileno())
+        if replace:
+            os.replace(temporary, output)
+        else:
+            os.link(temporary, output)
+            temporary.unlink()
+        directory_fd = os.open(output.parent, os.O_RDONLY)
+        try:
+            os.fsync(directory_fd)
+        finally:
+            os.close(directory_fd)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
+def merge_chunk_atomically(output: Path, chunk: pd.DataFrame) -> pd.DataFrame:
+    """Replace only not-run placeholders for the same protocol/scenario chunk."""
+    missing_columns = set(RESULT_KEY + ["status"]).difference(chunk.columns)
+    if missing_columns:
+        raise ValueError(f"chunk is missing result columns: {sorted(missing_columns)}")
+    if chunk.empty:
+        raise ValueError("refusing to merge an empty result chunk")
+    if chunk.duplicated(RESULT_KEY).any():
+        raise ValueError("result chunk contains duplicate protocol/model/threshold keys")
+
+    if output.exists():
+        existing = pd.read_csv(output)
+        if not set(RESULT_KEY + ["status"]).issubset(existing.columns):
+            raise ValueError(f"existing results have an incompatible schema: {output}")
+    else:
+        existing = pd.DataFrame(columns=chunk.columns)
+
+    chunk_scenarios = chunk[["protocol", "scenario"]].drop_duplicates()
+    remove_placeholder = pd.Series(False, index=existing.index)
+    for row in chunk_scenarios.itertuples(index=False):
+        matching = (
+            existing["protocol"].eq(row.protocol)
+            & existing["scenario"].eq(row.scenario)
+            & existing["status"].astype(str).isin(PLACEHOLDER_STATUSES)
+        )
+        remove_placeholder |= matching
+
+    retained = existing.loc[~remove_placeholder].copy()
+    scored_keys = retained.loc[retained["status"].eq("scored"), RESULT_KEY]
+    key_overlap = chunk.merge(scored_keys.drop_duplicates(), on=RESULT_KEY, how="inner")
+    if not key_overlap.empty:
+        raise ValueError("refusing to replace previously scored result rows")
+
+    all_columns = list(dict.fromkeys([*retained.columns, *chunk.columns]))
+    retained_columns = [
+        column for column in retained.columns if not retained[column].isna().all()
+    ]
+    chunk_columns = [
+        column for column in chunk.columns if not chunk[column].isna().all()
+    ]
+    merged = pd.concat(
+        [retained[retained_columns], chunk[chunk_columns]],
+        ignore_index=True,
+        sort=False,
+    )
+    merged = merged.reindex(columns=all_columns)
+    merged = merged.sort_values(
+        ["protocol", "scenario", "detector", "target_fpr", "threshold_method"],
+        kind="stable",
+        na_position="last",
+    ).reset_index(drop=True)
+    _write_csv_atomically(merged, output, replace=output.exists())
+    return merged
 
 
 def _capture_provenance(scenario: int) -> dict[str, object]:
@@ -459,15 +545,23 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--output-dir", type=Path, default=RESULTS_DIR)
     parser.add_argument("--force", action="store_true", help="replace this run's output CSV")
+    parser.add_argument(
+        "--merge",
+        action="store_true",
+        help="atomically merge this chunk into existing results, replacing only not-run placeholders",
+    )
     args = parser.parse_args()
     if any(scenario not in SCENARIOS for scenario in args.scenarios):
         parser.error("scenarios must be CTU-13 scenarios 42 through 54")
     output = args.output_dir / "per_scenario.csv"
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    if output.exists() and not args.force:
+    if output.exists() and not args.force and not args.merge:
         raise FileExistsError(f"refusing to overwrite existing results: {output}; use --force")
     results = run(args.scenarios, seed=args.seed, protocols=tuple(args.protocols))
-    results.to_csv(output, index=False)
+    if args.merge:
+        merge_chunk_atomically(output, results)
+    else:
+        _write_csv_atomically(results, output, replace=args.force)
     print(f"Wrote {len(results)} per-scenario records to {output}")
 
 

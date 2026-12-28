@@ -1,4 +1,5 @@
 import hashlib
+import warnings
 
 import numpy as np
 import pandas as pd
@@ -22,6 +23,7 @@ from uc029.run_novel_detection import (
     evaluate_scenario,
     evaluate_group_holdout,
     holdout_training_scenarios,
+    merge_chunk_atomically,
 )
 
 
@@ -170,6 +172,99 @@ def test_leave_family_evaluator_scores_only_supported_tracks(monkeypatch):
         "benign_group_edge",
     }
     assert all(row["status"] == "scored" for row in rows)
+
+
+def test_atomic_chunk_merge_replaces_only_matching_placeholders_and_preserves_scores(tmp_path):
+    output = tmp_path / "per_scenario.csv"
+    existing = pd.DataFrame([
+        {
+            "protocol": "future_time_within_capture",
+            "scenario": 42,
+            "detector": "detector-a",
+            "threshold_method": None,
+            "target_fpr": 0.01,
+            "status": "not_run_bounded_resume",
+            "false_positive_rate": None,
+            "episode_count": None,
+        },
+        {
+            "protocol": "leave_capture_then_future_time",
+            "scenario": 42,
+            "detector": "detector-a",
+            "threshold_method": None,
+            "target_fpr": 0.01,
+            "status": "not_run_bounded_resume",
+            "false_positive_rate": None,
+            "episode_count": None,
+        },
+        {
+            "protocol": "future_time_within_capture",
+            "scenario": 43,
+            "detector": "detector-b",
+            "threshold_method": "fixed_fpr_order_statistic",
+            "target_fpr": 0.01,
+            "status": "scored",
+            "false_positive_rate": 0.02,
+            "episode_count": None,
+        },
+    ])
+    existing.to_csv(output, index=False)
+    chunk = pd.DataFrame([
+        {
+            "protocol": "future_time_within_capture",
+            "scenario": 42,
+            "detector": "detector-a",
+            "threshold_method": method,
+            "target_fpr": 0.01,
+            "status": "scored",
+            "false_positive_rate": value,
+            "episode_count": None,
+        }
+        for method, value in (
+            ("fixed_fpr_order_statistic", 0.03),
+            ("split_conformal", 0.02),
+        )
+    ])
+
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always", FutureWarning)
+        merged = merge_chunk_atomically(output, chunk)
+
+    assert len(merged) == 4
+    assert not (
+        merged.protocol.eq("future_time_within_capture")
+        & merged.scenario.eq(42)
+        & merged.status.eq("not_run_bounded_resume")
+    ).any()
+    assert (
+        merged.protocol.eq("leave_capture_then_future_time")
+        & merged.scenario.eq(42)
+        & merged.status.eq("not_run_bounded_resume")
+    ).sum() == 1
+    retained = merged.loc[merged.scenario.eq(43)].iloc[0]
+    assert retained["status"] == "scored"
+    assert retained["false_positive_rate"] == pytest.approx(0.02)
+    assert not caught
+    assert not list(tmp_path.glob("*.tmp"))
+    assert not list(tmp_path.glob(".*.tmp"))
+
+
+def test_atomic_chunk_merge_refuses_to_replace_a_completed_score(tmp_path):
+    output = tmp_path / "per_scenario.csv"
+    completed = pd.DataFrame([{
+        "protocol": "future_time_within_capture",
+        "scenario": 42,
+        "detector": "detector-a",
+        "threshold_method": "fixed_fpr_order_statistic",
+        "target_fpr": 0.01,
+        "status": "scored",
+        "false_positive_rate": 0.02,
+    }])
+    completed.to_csv(output, index=False)
+    before = output.read_bytes()
+    with pytest.raises(ValueError, match="previously scored"):
+        merge_chunk_atomically(output, completed.copy())
+    assert output.read_bytes() == before
 
 
 def test_block_bootstrap_reports_unavailable_for_single_block():
