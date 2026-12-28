@@ -17,7 +17,7 @@
 
 \title{Does a Variational Quantum Layer Help Network Intrusion Detection? A Leakage-Audited, Cross-Dataset Negative Result}
 \ifieee
-\author{\IEEEauthorblockN{Khatwang Madhav Yippili}\IEEEauthorblockA{Department of Mathematical Sciences and Computing, Sri Sathya Sai Institute of Higher Learning, Prasanthi Nilayam, Andhra Pradesh, India}}
+\author{\IEEEauthorblockN{Khatwang Madhav Yippili}\IEEEauthorblockA{Department of Mathematical Sciences and Computing\\Sri Sathya Sai Institute of Higher Learning\\Prasanthi Nilayam, Andhra Pradesh, India}}
 \else
 \author{Khatwang Madhav Yippili\\Department of Mathematical Sciences and Computing, Sri Sathya Sai Institute of Higher Learning, Prasanthi Nilayam, Andhra Pradesh, India}
 \fi
@@ -381,6 +381,7 @@ After removing duplicate-induced leakage and adding trivial baselines, a trained
 \textbf{Independent rerun.} We reran all rebuilt stages (classical, NetFlow benchmark, quantum) on a second platform: x86-64 Linux, four CPU cores, the exact input files used here, the pinned packages, and no code change. At the time of that rerun, these stages produced \rrNumRerun{} of the paper's then \rrNumTotal{} generated numbers (numbers added since are not counted); the original forensic pipeline was rerun separately (below), and the \rrNumHw{} numbers from the real-hardware job were not rerun. Table~\ref{tab:repro} gives the outcome. The changes are small: at most \rrQMax{} AUC for the quantum stages and \rrNfMax{} AUC for the NetFlow benchmark; within each result file the median change is at most \rrMedMax{}, although single rows (for example a true-positive rate at one seed) can move by much more. Two runs of the same stage on the second platform were identical (the tuning table differs by \rrTuneDiff{}), so the differences from the first-run files are not run-to-run randomness.
 
 \begin{table}[t]\centering\caption{Rerun on an independent platform: paper numbers from the rebuilt stages, by outcome.}\label{tab:repro}\small
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{lrrrrr}
 \toprule
 Stage group & Numbers & Same & Last digit & Different & Largest change \\
@@ -391,7 +392,7 @@ Quantum, rebuilt pipeline & 23 & 11 & 3 & 9 & \rrQMax{} AUC \\
 \midrule
 Total & 126 & 75 & 10 & 41 & \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \textbf{Original pipeline.} We also reran the original pipeline (\texttt{reproduce.sh}) on the same second platform with Python 3.11, the pinned packages, the same seeds and the same data hashes. All fifteen steps ran, except the aligned UNSW/CIC steps, which the repository withholds because the field semantics of the two data sets are not equivalent, and the quantum-advantage scripts (items 2, 5 and 6, key distribution, quantum-state, parameter-budget and QUBO) that have their own commands; those were not rerun. Of \rrOrigN{} result files compared with the first run, \rrOrigSame{} are identical, \rrOrigTiny{} differ by at most $10^{-3}$, and \rrOrigMore{} differ by more (\rrOrigStruct{} of them in structure, including the run manifest). The primary comparison moves. In the first run the hybrid scored \rrFirstHqnn\% against \rrFirstMlp\% for the MLP (gap \rrFirstGap{} points, below the MLP on all five seeds, from \rrFirstGapLo{} to \rrFirstGapHi{}); in the rerun it scores \accHqnn\% against \accMlp\% (gap \bootDiffHqnnMlp{}, from \bootDiffMin{} to \bootDiffMax{}, below the MLP on \bootNegSeeds{} and above it on \bootPosSeeds{} of \bootSeeds{} seeds). The paired $p$-values of the trained circuit against the bypassed and frozen controls on the 30 re-splits were \rrFirstPByp{} and \rrFirstPFrz{} in the first run and \pFullByp{} and \pFullFrz{} in the rerun. Seeds and data are fixed in both runs. The first run's environment is recorded (\texttt{results/RUN\_MANIFEST.json} in the repository history: 2-CPU x86-64 Linux, Python 3.11), and a later independent rerun on the same type of machine reproduces its headline numbers, while the second platform and a Mac give different ones (Table~\ref{tab:platforms}). We therefore attribute the change to the platform and library builds, report all runs side by side, and draw only conclusions that hold in all of them: there is no evidence that training the circuit helps, and the size of the gap to the MLP is not stable.
