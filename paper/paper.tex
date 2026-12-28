@@ -12,7 +12,8 @@
 \usepackage{hyperref}
 \input{generated_numbers}
 % shrink a table to the column width only when it is wider (never enlarge)
-\usepackage{adjustbox}\newcommand{\fit}[1]{\adjustbox{max width=\linewidth}{#1}}
+\newsavebox{\fitbox}
+\newcommand{\fit}[1]{\sbox{\fitbox}{#1}\ifdim\wd\fitbox>\linewidth\resizebox{\linewidth}{!}{\usebox{\fitbox}}\else\usebox{\fitbox}\fi}
 
 \title{Does a Variational Quantum Layer Help Network Intrusion Detection? A Leakage-Audited, Cross-Dataset Negative Result}
 \ifieee
@@ -251,9 +252,11 @@ A single-dataset protocol cannot say whether a detector works on a new network. 
 
 \section{Licensed CTU-13 and Follow-up Operational Studies}\label{sec:followups}
 \textbf{Scope and evidence status.} This section reports post-hoc, local follow-up experiments.
-The CTU-13 study is chronological on a single scenario, and the telemetry study is
-simulated; neither is used to strengthen the main conclusion. The raw CTU-13 file is not
-in the repository; committed CSV/JSON artifacts are the source for every number below.
+The earlier CTU-13 benchmark is a single capture; the newer operational evaluation
+separately tests future-time, held-out-family, and held-out-scenario settings across
+the 13 publisher captures. The telemetry study is simulated; these follow-ups do not
+strengthen the main conclusion. Raw CTU-13 files remain outside the repository;
+committed CSV/JSON artifacts are the source for every reported result.
 
 \subsection{CTU-13 Scenario 1 (capture Botnet-42)}
 CTU-13~\cite{garcia2014ctu,stratospherectu13} is used only under the
@@ -271,6 +274,34 @@ Normal/Botnet annotations, not independent ground truth or MAWILab-style
 detector-consensus labels.
 
 \begin{table}[t]\centering\caption{CTU-13 Scenario 1 at the 1\% target; IQR across five seeds, fixed test holdout.}\label{tab:ctu13}\small\fit{\input{tab_ctu13}}\end{table}
+
+\subsection{Multi-scenario operational evaluation}
+The reproducible-local-evidence study uses the 13 detailed captures and features
+available when each flow closes. We sort by flow-completion time and use each
+scenario's first 60\% for fit, next 20\% for benign calibration, and final 20\%
+for test. Separate protocols evaluate future time within each scenario, leave-one-
+botnet-family-out, and leave-one-scenario-out. The two held-out protocols fit on
+other allowed scenarios and retain a prior Normal-only calibration interval in
+each target scenario; this is a declared benign-calibration allowance, not target
+attack supervision. Scenario-level thresholds target \ctuOpsTargetFpr{} and are
+frozen for the test interval. The prespecified alert-burden gate requires achieved
+FPR no greater than \ctuOpsFprGate{} in \ctuOpsGateScenarios{} scenarios.
+
+Nearest-Normal distance and RBF one-class SVM use Normal-only fitting; logistic
+regression, Random Forest, and XGBoost use supervised Normal/Botnet fit labels.
+The table reports medians across scenario-level rows for the fixed primary seed.
+No model meets the alert-burden gate in either held-out protocol. Random Forest
+and XGBoost have higher recall medians, but their test false-alert rates exceed
+the gate in most scenarios. Scenario 48 has no Botnet test positives, so its
+recall is unavailable while its false-positive rate is still measured. These
+per-scenario binomial intervals describe row-level test uncertainty, not
+uncertainty over future networks or botnet families; the 13 captures are from
+one network, and the primary result uses one seed. CTU-13 labels are
+publisher-supplied annotations, not independent ground truth. No episode
+identifiers support detection-delay estimates, and no quantum model was
+included in this classical benchmark.
+
+\begin{table*}[t]\centering\caption{CTU-13 operational results at the frozen \ctuOpsTargetFpr{} calibration target. Median recall, FPR, and false alerts are across scenario-level test rows; FPR gate is the number of scenarios at or below \ctuOpsFprGate{} (required: \ctuOpsGateScenarios{}).}\label{tab:ctu13operational}\small\fit{\input{tab_ctu13_operational}}\end{table*}
 
 \subsection{Quantum-native telemetry/QKD separation}
 A separate subproject uses the self-contained simulated decoy-state BB84

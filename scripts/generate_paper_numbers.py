@@ -1,5 +1,6 @@
 """
-Generate every number and table used in the manuscript from results/*.csv|json and data/.
+Generate every number and table used in the manuscript from committed result
+artifacts under results/, benchmark/results/, quantum/, and data/.
 
 Nothing in paper/paper.tex may be typed by hand: results enter only through
 ``paper/generated_numbers.tex`` (LaTeX macros) and ``paper/tab_*.tex`` written here, and
@@ -68,6 +69,58 @@ def booktabs(header: list, rows: list, align: str) -> str:
     lines += [" & ".join(r) + " \\\\" for r in rows]
     lines += ["\\bottomrule", "\\end{tabular}"]
     return "\n".join(lines) + "\n"
+
+
+def ctu13_operational_table(benchmark: str) -> None:
+    settings = [
+        ("Within-scenario future time", "future_time", "recall_median", "false_positive_rate_median",
+         "false_alerts_per_million_normal_median"),
+        ("Held-out family", "leave_family", "median_recall", "median_fpr",
+         "median_false_alerts_per_million_normal"),
+        ("Held-out scenario", "leave_scenario", "median_recall", "median_fpr",
+         "median_false_alerts_per_million_normal"),
+    ]
+    model_names = {
+        "1-NN-Normal-Distance": "1-NN (Normal-only distance)",
+        "Logistic-Control": "Logistic regression",
+        "RandomForest-Control": "Random Forest",
+        "RBF-OneClassSVM": "RBF one-class SVM",
+        "XGBoost": "XGBoost",
+    }
+    for_protocol_rows = []
+    for setting, protocol, recall_col, fpr_col, alerts_col in settings:
+        stem = os.path.join(benchmark, f"ctu13_13_scenarios_{protocol}")
+        summary = pd.read_csv(f"{stem}_summary.csv").set_index("model")
+        detailed = pd.read_csv(f"{stem}_detailed.csv")
+        scored = detailed["status"].eq("scored") if "status" in detailed else pd.Series(True, index=detailed.index)
+        gate_counts = (
+            detailed.assign(
+                fpr_pass=scored & detailed["false_positive_rate"].le(0.002)
+            )
+            .groupby("model")["fpr_pass"]
+            .sum()
+        )
+        for model, model_name in model_names.items():
+            if model not in summary.index:
+                continue
+            result = summary.loc[model]
+            recall, fpr, alerts = result[recall_col], result[fpr_col], result[alerts_col]
+            for_protocol_rows.append([
+                setting,
+                model_name,
+                f"{recall:.3f}" if pd.notna(recall) else "--",
+                f"{100 * fpr:.2f}\\%",
+                f"{alerts:,.0f}",
+                f"{int(gate_counts.get(model, 0))}/13",
+            ])
+    write(
+        "tab_ctu13_operational.tex",
+        booktabs(
+            ["Setting", "Model", "Median recall", "Median FPR", "False alerts / 1M Normal", "FPR gate"],
+            for_protocol_rows,
+            "llrrrc",
+        ),
+    )
 
 
 LABELS = {
@@ -472,6 +525,9 @@ def main() -> None:
     macro("ctuTrainEnd", hold["train_end_timestamp"], str)
     macro("ctuTestStart", hold["test_start_timestamp"], str)
     macro("ctuTargetFpr", "1\\%", str)
+    macro("ctuOpsTargetFpr", "0.1\\%", str)
+    macro("ctuOpsFprGate", "0.2\\%", str)
+    macro("ctuOpsGateScenarios", "11/13", str)
     rows = []
     for _, r in ctu.iterrows():
         rows.append([
@@ -486,6 +542,7 @@ def main() -> None:
     ctu_xgb = ctu.set_index("model").loc["XGBoost"]
     macro("ctuRfRecall", ctu_rf["recall_median_across_seeds"], "{:.3f}")
     macro("ctuXgbRecall", ctu_xgb["recall_median_across_seeds"], "{:.3f}")
+    ctu13_operational_table(benchmark)
 
     d6 = pd.read_csv(os.path.join(REPO, "quantum_native", "results", "direction6_qkd_telemetry_summary.csv"))
     rows = []

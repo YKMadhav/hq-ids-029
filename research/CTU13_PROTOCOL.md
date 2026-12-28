@@ -1,6 +1,9 @@
 # CTU-13 operational evaluation protocol
 
-**Status:** protocol only; no models have been trained or scored for this study.
+**Status:** the primary seed-42 future-time, leave-one-family-out, and
+leave-one-scenario-out evaluations are complete. Results are recorded in
+`research/CTU13_OPERATIONAL_RESULTS.md` and the committed per-scenario CSV/JSON
+artifacts under `benchmark/results/`.
 The approved data source is the CTU-13 publisher's detailed bidirectional
 NetFlow labeling. The publisher states CC-BY 2.0; raw captures must stay outside
 Git. Record each downloaded file's canonical publisher URL, retrieval date,
@@ -169,6 +172,9 @@ size/hash and extracted per-capture hashes are recorded in
 `data/ctu13_archive_manifest.json`. The archive's transfer transaction was not
 observed, and its Scenario 42 content was reconciled to the earlier direct
 download by an exact row-multiset comparison; see `data/CTU13_PROVENANCE.md`.
-Commit derived aggregate results only after validating provenance and the
-split/threshold invariants. No family- or scenario-held-out result or gate
-status is claimed by this protocol alone.
+The seed-42 outputs verify the split/threshold invariants and include per-
+scenario counts, timestamps, intervals, and the achieved-FPR gate. No model
+passes the specified gate in either held-out evaluation. These same-network
+results do not establish cross-network generalization, deployment readiness,
+or quantum advantage. The archive transfer itself was not independently
+observed; preserve that source limitation when reusing the artifacts.

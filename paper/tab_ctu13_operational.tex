@@ -1,0 +1,20 @@
+\begin{tabular}{llrrrc}
+\toprule
+Setting & Model & Median recall & Median FPR & False alerts / 1M Normal & FPR gate \\
+\midrule
+Within-scenario future time & Logistic regression & 0.052 & 0.35\% & 3,497 & 3/13 \\
+Within-scenario future time & Random Forest & 0.970 & 0.46\% & 4,568 & 4/13 \\
+Within-scenario future time & RBF one-class SVM & 0.000 & 0.23\% & 2,285 & 6/13 \\
+Within-scenario future time & XGBoost & 0.934 & 0.16\% & 1,604 & 7/13 \\
+Held-out family & 1-NN (Normal-only distance) & 0.000 & 0.26\% & 2,600 & 6/13 \\
+Held-out family & Logistic regression & 0.077 & 0.14\% & 1,370 & 8/13 \\
+Held-out family & Random Forest & 0.882 & 0.29\% & 2,874 & 4/13 \\
+Held-out family & RBF one-class SVM & 0.000 & 0.18\% & 1,827 & 7/13 \\
+Held-out family & XGBoost & 0.837 & 0.35\% & 3,497 & 2/13 \\
+Held-out scenario & 1-NN (Normal-only distance) & 0.000 & 0.21\% & 2,080 & 6/13 \\
+Held-out scenario & Logistic regression & 0.203 & 0.16\% & 1,600 & 7/13 \\
+Held-out scenario & Random Forest & 0.883 & 0.34\% & 3,432 & 3/13 \\
+Held-out scenario & RBF one-class SVM & 0.000 & 0.27\% & 2,745 & 6/13 \\
+Held-out scenario & XGBoost & 0.837 & 0.29\% & 2,874 & 5/13 \\
+\bottomrule
+\end{tabular}

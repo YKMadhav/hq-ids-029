@@ -1,9 +1,19 @@
 # CTU-13 study checkpoint
 
-**Latest status:** resumed 2026-12-27; blocked before downloads and model
-execution because verified TLS fails to both the publisher host and its
-officially linked Mega backup. No downloads or model training/scoring are
-running.
+**Latest status (2026-12-28):** the TLS-blocked pause described below was later
+superseded by a user-staged archive. All three primary seed-42 CTU-13
+evaluations (future-time, leave-one-family-out, and leave-one-scenario-out)
+are complete; raw data remains outside Git. Neither held-out protocol met the
+11-of-13 FPR gate for any evaluated model. The current detailed checkpoint,
+provenance, and results are in [`CTU13_RESUME_PROGRESS.md`](CTU13_RESUME_PROGRESS.md),
+[`CTU13_OPERATIONAL_RESULTS.md`](CTU13_OPERATIONAL_RESULTS.md), and
+[`CTU13_PROTOCOL.md`](CTU13_PROTOCOL.md). Result commits are pushed through
+`fc72254`.
+
+## Historical checkpoint (before the 2026-12-28 resume)
+
+The TLS and one-scenario-only status below records the earlier blocked resume
+attempt. It is retained as provenance history, not current execution guidance.
 
 ## Completed
 

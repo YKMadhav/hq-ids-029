@@ -51,3 +51,49 @@ def test_no_typed_integer_counts_in_prose():
     """Counts such as '14 of 186' are results too; they must come from macros."""
     offenders = [l.strip() for l in _prose_lines() if re.search(r"(?<![\\\w{])\d[\d,{}]* of (?:the )?\d", l)]
     assert not offenders, offenders[:3]
+
+
+def test_ctu13_operational_table_matches_committed_protocol_summaries():
+    import pandas as pd
+
+    table = open(os.path.join(REPO, "paper", "tab_ctu13_operational.tex"), encoding="utf-8").read()
+    benchmark = os.path.join(REPO, "benchmark", "results")
+    settings = [
+        ("Within-scenario future time", "future_time", "recall_median", "false_positive_rate_median",
+         "false_alerts_per_million_normal_median"),
+        ("Held-out family", "leave_family", "median_recall", "median_fpr",
+         "median_false_alerts_per_million_normal"),
+        ("Held-out scenario", "leave_scenario", "median_recall", "median_fpr",
+         "median_false_alerts_per_million_normal"),
+    ]
+    model_names = {
+        "1-NN-Normal-Distance": "1-NN (Normal-only distance)",
+        "Logistic-Control": "Logistic regression",
+        "RandomForest-Control": "Random Forest",
+        "RBF-OneClassSVM": "RBF one-class SVM",
+        "XGBoost": "XGBoost",
+    }
+    for setting, protocol, recall_col, fpr_col, alerts_col in settings:
+        summary_path = os.path.join(benchmark, f"ctu13_13_scenarios_{protocol}_summary.csv")
+        detail_path = os.path.join(benchmark, f"ctu13_13_scenarios_{protocol}_detailed.csv")
+        summary = pd.read_csv(summary_path).set_index("model")
+        detailed = pd.read_csv(detail_path)
+        gate_counts = (
+            detailed.assign(
+                passed=detailed["false_positive_rate"].le(0.002)
+                & (detailed["status"].eq("scored") if "status" in detailed else True)
+            )
+            .groupby("model")["passed"]
+            .sum()
+        )
+        for model, label in model_names.items():
+            if model not in summary.index:
+                continue
+            result = summary.loc[model]
+            recall, fpr, alerts = result[recall_col], result[fpr_col], result[alerts_col]
+            expected = (
+                f"{setting} & {label} & "
+                f"{recall:.3f}" if pd.notna(recall) else f"{setting} & {label} & --"
+            )
+            expected += f" & {100 * fpr:.2f}\\% & {alerts:,.0f} & {int(gate_counts[model])}/13 \\\\"
+            assert expected in table

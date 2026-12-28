@@ -75,13 +75,22 @@ protocol implementation and fixes are committed through `9afd7b3`.
   same model order. Scenario 48 again has no Botnet test positives, so recall
   is unavailable there, while its FPR is scorable.
 - Artifacts: `benchmark/results/ctu13_13_scenarios_leave_scenario_{detailed,summary,family_summary}.csv`
-  and `_summary.json`. They are not yet committed.
+  and `_summary.json`; committed in `fc72254`.
 
-## Next work
+## Manuscript integration and final status
 
-1. Commit and push the validated LOSO artifacts and checkpoint.
-2. Update the reproducibility report, generated manuscript table, and paper
-   from the committed future-time/LOFO/LOSO result files. Run targeted tests
-   and both available LaTeX build modes.
-3. Do not claim cross-network generalization, detection delay, analyst
-   workload, or quantum advantage from this same-network labeled-flow study.
+- `research/CTU13_OPERATIONAL_RESULTS.md` summarizes the protocol, gate,
+  results, exact reproduction commands, and archive provenance limitation.
+- `research/CTU13_PROTOCOL.md`, `paper/paper.tex`, and the generated
+  CTU-13 operational table/macros now distinguish future-time, unseen-family,
+  and held-scenario settings. The manuscript explicitly notes no held-out gate
+  pass, single-network evidence, unavailable Scenario 48 recall, no defensible
+  episode-based detection delay, and no quantum-advantage claim.
+- `python scripts/generate_paper_numbers.py` and the focused tests pass
+  (25 tests). IEEE and fallback LaTeX builds both complete without undefined
+  references (18 and 20 pages respectively). The 18-page IEEE length was
+  present before this integration and exceeds the usual conference limit; it
+  remains separate publication cleanup.
+- Raw CTU-13 data is outside Git. Future-time files were preserved unchanged.
+- Do not infer cross-network generalization, analyst workload, or quantum
+  advantage from this same-network labeled-flow study.
