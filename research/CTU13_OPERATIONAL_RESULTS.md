@@ -95,17 +95,11 @@ unavailable, and the future-time models were rerun from the 13 capture files usi
 the timestamp-group split. The rerun updated the future-time detailed/summary
 artifacts and the generated CTU-13 table; no LOFO or LOSO artifact was altered.
 
-## UC-029 algorithm follow-up preflight, 28 Dec 2026
+## UC-029 algorithm follow-up
 
-The current worktree does not contain the raw inputs needed to execute the
-requested source-conditional, risk-controlled, or quantum comparisons:
-`datasets/raw/ctu13/extracted/`, the staged
-`datasets/raw/ctu13/CTU-13-Dataset.tar.bz2`, and the retained direct-download
-capture `datasets/raw/ctu13/scenario42/capture20110810.binetflow` are all
-absent. The committed aggregate reports cannot substitute for per-flow records,
-source/capture identifiers, or benign-only calibration and test partitions.
-Accordingly, no new A–D scores or claims are reported, and no benchmark result
-artifacts were regenerated. Restore the inputs with the provenance and licence
-records above before running those arms. Detection delay remains unavailable:
-the existing flow aggregates do not provide defensible episode identifiers
-and onset timestamps.
+At initial preflight, the CTU-13 raw files were absent from this worktree. They
+were subsequently linked under the ignored `datasets/raw/ctu13/` path; the
+archive and all 13 extracted capture hashes matched the committed input
+manifest. The bounded follow-up, its source/data limitations, and new aggregate
+outputs are documented in [`UC029_ALGORITHM_FOLLOWUP.md`](UC029_ALGORITHM_FOLLOWUP.md).
+No existing benchmark result artifact was regenerated or replaced.

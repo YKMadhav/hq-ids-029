@@ -1,0 +1,118 @@
+arm,protocol,source_id,capture,target_fpr,benign_target_shots,calibration_normals,status,reason,minimum_calibration_normals,threshold,test_normals,test_attacks,false_positives,true_positives,realized_fpr,recall,false_alerts_per_million_normal,shift_failure,exchangeability_assumed
+A-source-only,leave_capture_out,ctu13_mcfp_single_network,42,0.0001,0.0,6951,unresolvable_calibration,6951 calibration normals cannot resolve target FPR 0.0001; need at least 9999,9999.0,,,,,,,,,,
+A-source-only,leave_capture_out,ctu13_mcfp_single_network,42,0.001,0.0,6951,scored,,,1301.7570771693509,4467.0,9803.0,0.0,5.0,0.0,0.0005100479445067837,0.0,,
+A-source-only,leave_capture_out,ctu13_mcfp_single_network,42,0.01,0.0,6951,scored,,,47.29522256458102,4467.0,9803.0,53.0,9.0,0.011864786209984329,0.0009180863001122105,11864.78620998433,,
+A-target-benign-conditioned,leave_capture_out,ctu13_mcfp_single_network,42,0.0001,20.0,6951,unresolvable_calibration,6951 calibration normals cannot resolve target FPR 0.0001; need at least 9999,9999.0,,,,,,,,,,
+A-target-benign-conditioned,leave_capture_out,ctu13_mcfp_single_network,42,0.001,20.0,6951,scored,,,560.4930958435908,4467.0,9803.0,1.0,0.0,0.00022386389075442132,0.0,223.8638907544213,,
+A-target-benign-conditioned,leave_capture_out,ctu13_mcfp_single_network,42,0.01,20.0,6951,scored,,,82.45406558485638,4467.0,9803.0,61.0,23.0,0.0136556973360197,0.0023462205447312046,13655.6973360197,,
+B-random-forest-conformal,leave_capture_out,ctu13_mcfp_single_network,42,0.0001,,6951,unresolvable_calibration,,9999.0,,,,,,,,,,
+B-random-forest-conformal,leave_capture_out,ctu13_mcfp_single_network,42,0.001,,6951,scored,,,,4467.0,9803.0,0.0,0.0,0.0,0.0,,False,True
+B-random-forest-conformal,leave_capture_out,ctu13_mcfp_single_network,42,0.01,,6951,scored,,,,4467.0,9803.0,49.0,3107.0,0.010969330646966645,0.31694379271651535,,True,True
+A-source-only,leave_capture_out,ctu13_mcfp_single_network,43,0.0001,0.0,2075,unresolvable_calibration,2075 calibration normals cannot resolve target FPR 0.0001; need at least 9999,9999.0,,,,,,,,,,
+A-source-only,leave_capture_out,ctu13_mcfp_single_network,43,0.001,0.0,2075,scored,,,155.3033726719567,2189.0,3824.0,0.0,3.0,0.0,0.0007845188284518828,0.0,,
+A-source-only,leave_capture_out,ctu13_mcfp_single_network,43,0.01,0.0,2075,scored,,,-5.579338808426409,2189.0,3824.0,29.0,14.0,0.013248058474189127,0.0036610878661087866,13248.058474189127,,
+A-target-benign-conditioned,leave_capture_out,ctu13_mcfp_single_network,43,0.0001,20.0,2075,unresolvable_calibration,2075 calibration normals cannot resolve target FPR 0.0001; need at least 9999,9999.0,,,,,,,,,,
+A-target-benign-conditioned,leave_capture_out,ctu13_mcfp_single_network,43,0.001,20.0,2075,scored,,,300.1204446370613,2189.0,3824.0,0.0,3.0,0.0,0.0007845188284518828,0.0,,
+A-target-benign-conditioned,leave_capture_out,ctu13_mcfp_single_network,43,0.01,20.0,2075,scored,,,0.22760328496647464,2189.0,3824.0,29.0,14.0,0.013248058474189127,0.0036610878661087866,13248.058474189127,,
+B-random-forest-conformal,leave_capture_out,ctu13_mcfp_single_network,43,0.0001,,2075,unresolvable_calibration,,9999.0,,,,,,,,,,
+B-random-forest-conformal,leave_capture_out,ctu13_mcfp_single_network,43,0.001,,2075,scored,,,,2189.0,3824.0,9.0,3005.0,0.004111466423024212,0.7858263598326359,,True,True
+B-random-forest-conformal,leave_capture_out,ctu13_mcfp_single_network,43,0.01,,2075,scored,,,,2189.0,3824.0,26.0,3597.0,0.01187756966651439,0.9406380753138075,,True,True
+A-source-only,leave_capture_out,ctu13_mcfp_single_network,44,0.0001,0.0,17716,scored,,,198.51044572758724,18009.0,10733.0,9.0,0.0,0.0004997501249375312,0.0,499.7501249375312,,
+A-source-only,leave_capture_out,ctu13_mcfp_single_network,44,0.001,0.0,17716,scored,,,51.412599757497134,18009.0,10733.0,50.0,0.0,0.0027763895829862844,0.0,2776.3895829862845,,
+A-source-only,leave_capture_out,ctu13_mcfp_single_network,44,0.01,0.0,17716,scored,,,-10.131079859427928,18009.0,10733.0,917.0,13.0,0.05091898495196846,0.0012112177396813566,50918.98495196846,,
+A-target-benign-conditioned,leave_capture_out,ctu13_mcfp_single_network,44,0.0001,20.0,17716,scored,,,405.92945572034546,18009.0,10733.0,9.0,0.0,0.0004997501249375312,0.0,499.7501249375312,,
+A-target-benign-conditioned,leave_capture_out,ctu13_mcfp_single_network,44,0.001,20.0,17716,scored,,,110.93682483859669,18009.0,10733.0,50.0,0.0,0.0027763895829862844,0.0,2776.3895829862845,,
+A-target-benign-conditioned,leave_capture_out,ctu13_mcfp_single_network,44,0.01,20.0,17716,scored,,,-11.859957657367314,18009.0,10733.0,936.0,13.0,0.051974012993503245,0.0012112177396813566,51974.012993503246,,
+B-random-forest-conformal,leave_capture_out,ctu13_mcfp_single_network,44,0.0001,,17716,scored,,,,18009.0,10733.0,0.0,0.0,0.0,0.0,,False,True
+B-random-forest-conformal,leave_capture_out,ctu13_mcfp_single_network,44,0.001,,17716,scored,,,,18009.0,10733.0,268.0,10602.0,0.014881448164806486,0.9877946520078263,,True,True
+B-random-forest-conformal,leave_capture_out,ctu13_mcfp_single_network,44,0.01,,17716,scored,,,,18009.0,10733.0,1660.0,10721.0,0.09217613415514465,0.9988819528556787,,True,True
+A-source-only,leave_capture_out,ctu13_mcfp_single_network,45,0.0001,0.0,4777,unresolvable_calibration,4777 calibration normals cannot resolve target FPR 0.0001; need at least 9999,9999.0,,,,,,,,,,
+A-source-only,leave_capture_out,ctu13_mcfp_single_network,45,0.001,0.0,4777,scored,,,250.39736244126902,4376.0,1194.0,4.0,0.0,0.0009140767824497258,0.0,914.0767824497258,,
+A-source-only,leave_capture_out,ctu13_mcfp_single_network,45,0.01,0.0,4777,scored,,,71.64186336023012,4376.0,1194.0,73.0,1.0,0.016681901279707496,0.0008375209380234506,16681.901279707494,,
+A-target-benign-conditioned,leave_capture_out,ctu13_mcfp_single_network,45,0.0001,20.0,4777,unresolvable_calibration,4777 calibration normals cannot resolve target FPR 0.0001; need at least 9999,9999.0,,,,,,,,,,
+A-target-benign-conditioned,leave_capture_out,ctu13_mcfp_single_network,45,0.001,20.0,4777,scored,,,305.8578033366902,4376.0,1194.0,5.0,1.0,0.0011425959780621572,0.0008375209380234506,1142.5959780621572,,
+A-target-benign-conditioned,leave_capture_out,ctu13_mcfp_single_network,45,0.01,20.0,4777,scored,,,87.37306405002604,4376.0,1194.0,65.0,1.0,0.014853747714808043,0.0008375209380234506,14853.747714808043,,
+B-random-forest-conformal,leave_capture_out,ctu13_mcfp_single_network,45,0.0001,,4777,unresolvable_calibration,,9999.0,,,,,,,,,,
+B-random-forest-conformal,leave_capture_out,ctu13_mcfp_single_network,45,0.001,,4777,scored,,,,4376.0,1194.0,0.0,0.0,0.0,0.0,,False,True
+B-random-forest-conformal,leave_capture_out,ctu13_mcfp_single_network,45,0.01,,4777,scored,,,,4376.0,1194.0,16.0,1176.0,0.003656307129798903,0.9849246231155779,,False,True
+A-source-only,leave_capture_out,ctu13_mcfp_single_network,46,0.0001,0.0,860,unresolvable_calibration,860 calibration normals cannot resolve target FPR 0.0001; need at least 9999,9999.0,,,,,,,,,,
+A-source-only,leave_capture_out,ctu13_mcfp_single_network,46,0.001,0.0,860,unresolvable_calibration,860 calibration normals cannot resolve target FPR 0.001; need at least 999,999.0,,,,,,,,,,
+A-source-only,leave_capture_out,ctu13_mcfp_single_network,46,0.01,0.0,860,scored,,,410.42231902673234,660.0,456.0,2.0,20.0,0.0030303030303030303,0.043859649122807015,3030.3030303030305,,
+A-target-benign-conditioned,leave_capture_out,ctu13_mcfp_single_network,46,0.0001,20.0,860,unresolvable_calibration,860 calibration normals cannot resolve target FPR 0.0001; need at least 9999,9999.0,,,,,,,,,,
+A-target-benign-conditioned,leave_capture_out,ctu13_mcfp_single_network,46,0.001,20.0,860,unresolvable_calibration,860 calibration normals cannot resolve target FPR 0.001; need at least 999,999.0,,,,,,,,,,
+A-target-benign-conditioned,leave_capture_out,ctu13_mcfp_single_network,46,0.01,20.0,860,scored,,,777.0875613982829,660.0,456.0,2.0,21.0,0.0030303030303030303,0.046052631578947366,3030.3030303030305,,
+B-random-forest-conformal,leave_capture_out,ctu13_mcfp_single_network,46,0.0001,,860,unresolvable_calibration,,9999.0,,,,,,,,,,
+B-random-forest-conformal,leave_capture_out,ctu13_mcfp_single_network,46,0.001,,860,unresolvable_calibration,,999.0,,,,,,,,,,
+B-random-forest-conformal,leave_capture_out,ctu13_mcfp_single_network,46,0.01,,860,scored,,,,660.0,456.0,1.0,318.0,0.0015151515151515152,0.6973684210526315,,False,True
+A-source-only,leave_capture_out,ctu13_mcfp_single_network,47,0.0001,0.0,6832,unresolvable_calibration,6832 calibration normals cannot resolve target FPR 0.0001; need at least 9999,9999.0,,,,,,,,,,
+A-source-only,leave_capture_out,ctu13_mcfp_single_network,47,0.001,0.0,6832,scored,,,301.3898930625884,9035.0,5354.0,13.0,0.0,0.0014388489208633094,0.0,1438.8489208633093,,
+A-source-only,leave_capture_out,ctu13_mcfp_single_network,47,0.01,0.0,6832,scored,,,54.37473509644496,9035.0,5354.0,74.0,1.0,0.008190370780298838,0.00018677624206200972,8190.370780298837,,
+A-target-benign-conditioned,leave_capture_out,ctu13_mcfp_single_network,47,0.0001,20.0,6832,unresolvable_calibration,6832 calibration normals cannot resolve target FPR 0.0001; need at least 9999,9999.0,,,,,,,,,,
+A-target-benign-conditioned,leave_capture_out,ctu13_mcfp_single_network,47,0.001,20.0,6832,scored,,,302.28966247732706,9035.0,5354.0,20.0,0.0,0.002213613724405091,0.0,2213.6137244050915,,
+A-target-benign-conditioned,leave_capture_out,ctu13_mcfp_single_network,47,0.01,20.0,6832,scored,,,86.82342374600687,9035.0,5354.0,97.0,2.0,0.010736026563364693,0.00037355248412401944,10736.026563364692,,
+B-random-forest-conformal,leave_capture_out,ctu13_mcfp_single_network,47,0.0001,,6832,unresolvable_calibration,,9999.0,,,,,,,,,,
+B-random-forest-conformal,leave_capture_out,ctu13_mcfp_single_network,47,0.001,,6832,scored,,,,9035.0,5354.0,58.0,4744.0,0.006419479800774765,0.886066492342174,,True,True
+B-random-forest-conformal,leave_capture_out,ctu13_mcfp_single_network,47,0.01,,6832,scored,,,,9035.0,5354.0,893.0,5254.0,0.09883785279468733,0.981322375793799,,True,True
+A-source-only,leave_capture_out,ctu13_mcfp_single_network,48,0.0001,0.0,347,unresolvable_calibration,347 calibration normals cannot resolve target FPR 0.0001; need at least 9999,9999.0,,,,,,,,,,
+A-source-only,leave_capture_out,ctu13_mcfp_single_network,48,0.001,0.0,347,unresolvable_calibration,347 calibration normals cannot resolve target FPR 0.001; need at least 999,999.0,,,,,,,,,,
+A-source-only,leave_capture_out,ctu13_mcfp_single_network,48,0.01,0.0,347,scored,,,24.695742323433915,348.0,0.0,20.0,0.0,0.05747126436781609,,57471.26436781609,,
+A-target-benign-conditioned,leave_capture_out,ctu13_mcfp_single_network,48,0.0001,20.0,347,unresolvable_calibration,347 calibration normals cannot resolve target FPR 0.0001; need at least 9999,9999.0,,,,,,,,,,
+A-target-benign-conditioned,leave_capture_out,ctu13_mcfp_single_network,48,0.001,20.0,347,unresolvable_calibration,347 calibration normals cannot resolve target FPR 0.001; need at least 999,999.0,,,,,,,,,,
+A-target-benign-conditioned,leave_capture_out,ctu13_mcfp_single_network,48,0.01,20.0,347,scored,,,45.951190946344916,348.0,0.0,20.0,0.0,0.05747126436781609,,57471.26436781609,,
+B-random-forest-conformal,leave_capture_out,ctu13_mcfp_single_network,48,0.0001,,347,unresolvable_calibration,,9999.0,,,,,,,,,,
+B-random-forest-conformal,leave_capture_out,ctu13_mcfp_single_network,48,0.001,,347,unresolvable_calibration,,999.0,,,,,,,,,,
+B-random-forest-conformal,leave_capture_out,ctu13_mcfp_single_network,48,0.01,,347,scored,,,,348.0,0.0,3.0,0.0,0.008620689655172414,,,False,True
+A-source-only,leave_capture_out,ctu13_mcfp_single_network,49,0.0001,0.0,13315,scored,,,425.55134272021496,14219.0,1571.0,7.0,0.0,0.0004922990365004571,0.0,492.29903650045713,,
+A-source-only,leave_capture_out,ctu13_mcfp_single_network,49,0.001,0.0,13315,scored,,,75.5743008932395,14219.0,1571.0,29.0,0.0,0.002039524579787608,0.0,2039.5245797876082,,
+A-source-only,leave_capture_out,ctu13_mcfp_single_network,49,0.01,0.0,13315,scored,,,42.81885709601985,14219.0,1571.0,124.0,0.0,0.00872072578943667,0.0,8720.725789436668,,
+A-target-benign-conditioned,leave_capture_out,ctu13_mcfp_single_network,49,0.0001,20.0,13315,scored,,,524.2132209549643,14219.0,1571.0,2.0,0.0,0.00014065686757155918,0.0,140.6568675715592,,
+A-target-benign-conditioned,leave_capture_out,ctu13_mcfp_single_network,49,0.001,20.0,13315,scored,,,77.46645454323402,14219.0,1571.0,25.0,0.0,0.0017582108446444898,0.0,1758.2108446444897,,
+A-target-benign-conditioned,leave_capture_out,ctu13_mcfp_single_network,49,0.01,20.0,13315,scored,,,66.98892602803559,14219.0,1571.0,122.0,0.0,0.00858006892186511,0.0,8580.06892186511,,
+B-random-forest-conformal,leave_capture_out,ctu13_mcfp_single_network,49,0.0001,,13315,scored,,,,14219.0,1571.0,0.0,0.0,0.0,0.0,,False,True
+B-random-forest-conformal,leave_capture_out,ctu13_mcfp_single_network,49,0.001,,13315,scored,,,,14219.0,1571.0,145.0,1263.0,0.01019762289893804,0.803946530872056,,True,True
+B-random-forest-conformal,leave_capture_out,ctu13_mcfp_single_network,49,0.01,,13315,scored,,,,14219.0,1571.0,859.0,1565.0,0.06041212462198467,0.9961807765754297,,True,True
+A-source-only,leave_capture_out,ctu13_mcfp_single_network,50,0.0001,0.0,1068,unresolvable_calibration,1068 calibration normals cannot resolve target FPR 0.0001; need at least 9999,9999.0,,,,,,,,,,
+A-source-only,leave_capture_out,ctu13_mcfp_single_network,50,0.001,0.0,1068,scored,,,421.44514619229176,1923.0,502.0,3.0,0.0,0.0015600624024961,0.0,1560.0624024960998,,
+A-source-only,leave_capture_out,ctu13_mcfp_single_network,50,0.01,0.0,1068,scored,,,114.5677041488665,1923.0,502.0,10.0,0.0,0.005200208008320333,0.0,5200.208008320333,,
+A-target-benign-conditioned,leave_capture_out,ctu13_mcfp_single_network,50,0.0001,20.0,1068,unresolvable_calibration,1068 calibration normals cannot resolve target FPR 0.0001; need at least 9999,9999.0,,,,,,,,,,
+A-target-benign-conditioned,leave_capture_out,ctu13_mcfp_single_network,50,0.001,20.0,1068,scored,,,763.1434044699813,1923.0,502.0,1.0,0.0,0.0005200208008320333,0.0,520.0208008320333,,
+A-target-benign-conditioned,leave_capture_out,ctu13_mcfp_single_network,50,0.01,20.0,1068,scored,,,206.91623602200417,1923.0,502.0,8.0,0.0,0.004160166406656267,0.0,4160.166406656266,,
+B-random-forest-conformal,leave_capture_out,ctu13_mcfp_single_network,50,0.0001,,1068,unresolvable_calibration,,9999.0,,,,,,,,,,
+B-random-forest-conformal,leave_capture_out,ctu13_mcfp_single_network,50,0.001,,1068,scored,,,,1923.0,502.0,12.0,475.0,0.0062402496099844,0.9462151394422311,,True,True
+B-random-forest-conformal,leave_capture_out,ctu13_mcfp_single_network,50,0.01,,1068,scored,,,,1923.0,502.0,155.0,500.0,0.08060322412896516,0.9960159362549801,,True,True
+A-source-only,leave_capture_out,ctu13_mcfp_single_network,51,0.0001,0.0,3574,unresolvable_calibration,3574 calibration normals cannot resolve target FPR 0.0001; need at least 9999,9999.0,,,,,,,,,,
+A-source-only,leave_capture_out,ctu13_mcfp_single_network,51,0.001,0.0,3574,scored,,,600.3544968629999,3117.0,39874.0,5.0,9.0,0.0016041065126724415,0.00022571098961729448,1604.1065126724413,,
+A-source-only,leave_capture_out,ctu13_mcfp_single_network,51,0.01,0.0,3574,scored,,,0.9720202370813125,3117.0,39874.0,76.0,660.0,0.02438241899262111,0.016552139238601594,24382.41899262111,,
+A-target-benign-conditioned,leave_capture_out,ctu13_mcfp_single_network,51,0.0001,20.0,3574,unresolvable_calibration,3574 calibration normals cannot resolve target FPR 0.0001; need at least 9999,9999.0,,,,,,,,,,
+A-target-benign-conditioned,leave_capture_out,ctu13_mcfp_single_network,51,0.001,20.0,3574,scored,,,1085.3546199453692,3117.0,39874.0,2.0,9.0,0.0006416426050689766,0.00022571098961729448,641.6426050689765,,
+A-target-benign-conditioned,leave_capture_out,ctu13_mcfp_single_network,51,0.01,20.0,3574,scored,,,13.381051716384665,3117.0,39874.0,75.0,578.0,0.02406159769008662,0.014495661333199579,24061.597690086623,,
+B-random-forest-conformal,leave_capture_out,ctu13_mcfp_single_network,51,0.0001,,3574,unresolvable_calibration,,9999.0,,,,,,,,,,
+B-random-forest-conformal,leave_capture_out,ctu13_mcfp_single_network,51,0.001,,3574,scored,,,,3117.0,39874.0,0.0,0.0,0.0,0.0,,False,True
+B-random-forest-conformal,leave_capture_out,ctu13_mcfp_single_network,51,0.01,,3574,scored,,,,3117.0,39874.0,18.0,18677.0,0.005774783445620789,0.4684004614535788,,False,True
+A-source-only,leave_capture_out,ctu13_mcfp_single_network,52,0.0001,0.0,8832,unresolvable_calibration,8832 calibration normals cannot resolve target FPR 0.0001; need at least 9999,9999.0,,,,,,,,,,
+A-source-only,leave_capture_out,ctu13_mcfp_single_network,52,0.001,0.0,8832,scored,,,238.78770740301752,286.0,24154.0,1.0,0.0,0.0034965034965034965,0.0,3496.5034965034965,,
+A-source-only,leave_capture_out,ctu13_mcfp_single_network,52,0.01,0.0,8832,scored,,,85.74345280748712,286.0,24154.0,7.0,1101.0,0.024475524475524476,0.045582512213298,24475.524475524475,,
+A-target-benign-conditioned,leave_capture_out,ctu13_mcfp_single_network,52,0.0001,20.0,8832,unresolvable_calibration,8832 calibration normals cannot resolve target FPR 0.0001; need at least 9999,9999.0,,,,,,,,,,
+A-target-benign-conditioned,leave_capture_out,ctu13_mcfp_single_network,52,0.001,20.0,8832,scored,,,282.5344760284864,286.0,24154.0,1.0,50.0,0.0034965034965034965,0.0020700505092324253,3496.5034965034965,,
+A-target-benign-conditioned,leave_capture_out,ctu13_mcfp_single_network,52,0.01,20.0,8832,scored,,,98.16021881581813,286.0,24154.0,6.0,1101.0,0.02097902097902098,0.045582512213298,20979.020979020977,,
+B-random-forest-conformal,leave_capture_out,ctu13_mcfp_single_network,52,0.0001,,8832,unresolvable_calibration,,9999.0,,,,,,,,,,
+B-random-forest-conformal,leave_capture_out,ctu13_mcfp_single_network,52,0.001,,8832,scored,,,,286.0,24154.0,0.0,0.0,0.0,0.0,,False,True
+B-random-forest-conformal,leave_capture_out,ctu13_mcfp_single_network,52,0.01,,8832,scored,,,,286.0,24154.0,1.0,21762.0,0.0034965034965034965,0.9009687836383208,,False,True
+A-source-only,leave_capture_out,ctu13_mcfp_single_network,53,0.0001,0.0,99,unresolvable_calibration,99 calibration normals cannot resolve target FPR 0.0001; need at least 9999,9999.0,,,,,,,,,,
+A-source-only,leave_capture_out,ctu13_mcfp_single_network,53,0.001,0.0,99,unresolvable_calibration,99 calibration normals cannot resolve target FPR 0.001; need at least 999,999.0,,,,,,,,,,
+A-source-only,leave_capture_out,ctu13_mcfp_single_network,53,0.01,0.0,99,scored,,,-10.584979781503012,384.0,1793.0,39.0,1793.0,0.1015625,1.0,101562.5,,
+A-target-benign-conditioned,leave_capture_out,ctu13_mcfp_single_network,53,0.0001,20.0,99,unresolvable_calibration,99 calibration normals cannot resolve target FPR 0.0001; need at least 9999,9999.0,,,,,,,,,,
+A-target-benign-conditioned,leave_capture_out,ctu13_mcfp_single_network,53,0.001,20.0,99,unresolvable_calibration,99 calibration normals cannot resolve target FPR 0.001; need at least 999,999.0,,,,,,,,,,
+A-target-benign-conditioned,leave_capture_out,ctu13_mcfp_single_network,53,0.01,20.0,99,scored,,,-8.047990508893854,384.0,1793.0,39.0,1793.0,0.1015625,1.0,101562.5,,
+B-random-forest-conformal,leave_capture_out,ctu13_mcfp_single_network,53,0.0001,,99,unresolvable_calibration,,9999.0,,,,,,,,,,
+B-random-forest-conformal,leave_capture_out,ctu13_mcfp_single_network,53,0.001,,99,unresolvable_calibration,,999.0,,,,,,,,,,
+B-random-forest-conformal,leave_capture_out,ctu13_mcfp_single_network,53,0.01,,99,scored,,,,384.0,1793.0,0.0,1622.0,0.0,0.9046291132180703,,False,True
+A-source-only,leave_capture_out,ctu13_mcfp_single_network,54,0.0001,0.0,1652,unresolvable_calibration,1652 calibration normals cannot resolve target FPR 0.0001; need at least 9999,9999.0,,,,,,,,,,
+A-source-only,leave_capture_out,ctu13_mcfp_single_network,54,0.001,0.0,1652,scored,,,191.16454636565973,1457.0,503.0,5.0,1.0,0.0034317089910775567,0.0019880715705765406,3431.7089910775567,,
+A-source-only,leave_capture_out,ctu13_mcfp_single_network,54,0.01,0.0,1652,scored,,,25.609150224784965,1457.0,503.0,45.0,149.0,0.03088538091969801,0.2962226640159046,30885.38091969801,,
+A-target-benign-conditioned,leave_capture_out,ctu13_mcfp_single_network,54,0.0001,20.0,1652,unresolvable_calibration,1652 calibration normals cannot resolve target FPR 0.0001; need at least 9999,9999.0,,,,,,,,,,
+A-target-benign-conditioned,leave_capture_out,ctu13_mcfp_single_network,54,0.001,20.0,1652,scored,,,76.6253641036368,1457.0,503.0,4.0,0.0,0.002745367192862045,0.0,2745.367192862045,,
+A-target-benign-conditioned,leave_capture_out,ctu13_mcfp_single_network,54,0.01,20.0,1652,scored,,,25.650789565307235,1457.0,503.0,46.0,149.0,0.031571722717913524,0.2962226640159046,31571.722717913523,,
+B-random-forest-conformal,leave_capture_out,ctu13_mcfp_single_network,54,0.0001,,1652,unresolvable_calibration,,9999.0,,,,,,,,,,
+B-random-forest-conformal,leave_capture_out,ctu13_mcfp_single_network,54,0.001,,1652,scored,,,,1457.0,503.0,7.0,0.0,0.004804392587508579,0.0,,True,True
+B-random-forest-conformal,leave_capture_out,ctu13_mcfp_single_network,54,0.01,,1652,scored,,,,1457.0,503.0,44.0,98.0,0.030199039121482498,0.19483101391650098,,True,True
