@@ -1,7 +1,7 @@
 # CTU-13 multi-scenario resume progress
 
-Updated: 2026-12-28. Current work is on `ctu13-protocol-doc`, based at
-`14f0b777eb2b8beb2888836ae69d1ee77d9e71ff`; new results are not yet generated.
+Updated: 2026-12-28. Current work is on `ctu13-protocol-doc`. The validated
+protocol implementation and fixes are committed through `9afd7b3`.
 
 ## Data source and reconciliation
 
@@ -40,18 +40,38 @@ Updated: 2026-12-28. Current work is on `ctu13-protocol-doc`, based at
 - Data-only preflight found nonempty binary-labeled 60/20/20 periods in all
   captures. Scenario 48 has no Botnet rows in its final test period; its FPR
   remains scorable, but its recall must be reported unavailable.
-- Before the current run, `pytest -q tests/test_ctu13_benchmark.py
-  tests/test_paper_numbers.py` passed (22 tests). No model has been trained in
-  this resumed turn yet.
+- Focused tests pass: `pytest -q tests/test_ctu13_benchmark.py
+  tests/test_paper_numbers.py` (24 tests).
+
+## Leave-one-family-out result (seed 42)
+
+- All 13 scenarios were scored for all five models (65 rows); exact input hashes
+  were verified. An independent seed-42 rerun reproduced every non-timing
+  result field exactly. Fit/scoring time and derived throughput vary by run.
+- No model met the achieved-FPR gate (FPR at most 0.2% in at least 11/13
+  scenarios): 1-NN 6/13, logistic 8/13, Random Forest 4/13, RBF OCSVM 7/13,
+  XGBoost 2/13. This is a negative operational result at the specified 0.1%
+  calibration target.
+- Macro recall across scenarios with Botnet test positives was 0.099 for
+  1-NN, 0.358 for logistic, 0.744 for Random Forest, 0.013 for RBF OCSVM,
+  and 0.700 for XGBoost. Median per-scenario FPR ranged from 0.137% (logistic)
+  to 0.350% (XGBoost). Scenario 48 (Sogou) has no Botnet test positives:
+  recall is unavailable there, while FPR remains scorable.
+- The first completed fold run exposed a JSON serialization defect for
+  unavailable family-level recall. It was fixed, regression-tested, committed,
+  and the result report was regenerated from the completed score rows; the
+  repeat run wrote a clean JSON report.
+- Artifacts: `benchmark/results/ctu13_13_scenarios_leave_family_{detailed,summary,family_summary}.csv`
+  and `_summary.json`. They are not yet committed.
 
 ## Next work
 
-1. Run leave-one-family-out and leave-one-scenario-out at seed 42, in that
-   order, saving new outputs without overwriting
+1. Run leave-one-scenario-out at seed 42, preserving
    `ctu13_13_scenarios_future_time_*`.
-2. Validate complete scenario/model matrices, the 11/13 gate, interval/metric
-   output, and deterministic behavior. Commit/push each coherent milestone.
-3. Only after completed outputs exist, update the report/manuscript and
-   generated tables. Do not claim cross-network generalization, detection
-   delay, analyst workload, or quantum advantage from this same-network
-   labeled-flow study.
+2. Validate its complete scenario/model matrix, gate, intervals, metrics, and
+   deterministic non-timing outputs. Commit and push the LOFO milestone before
+   proceeding to manuscript integration.
+3. Only after both hold-out protocols are complete, update the report and
+   manuscript from committed result artifacts. Do not claim cross-network
+   generalization, detection delay, analyst workload, or quantum advantage
+   from this same-network labeled-flow study.
