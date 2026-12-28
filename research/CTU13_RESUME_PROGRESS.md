@@ -62,16 +62,26 @@ protocol implementation and fixes are committed through `9afd7b3`.
   and the result report was regenerated from the completed score rows; the
   repeat run wrote a clean JSON report.
 - Artifacts: `benchmark/results/ctu13_13_scenarios_leave_family_{detailed,summary,family_summary}.csv`
+  and `_summary.json`; committed in `a7ae792`.
+
+## Leave-one-scenario-out result (seed 42)
+
+- All 13 held-out scenarios were scored for all five models (65 rows). An
+  independent fixed-seed rerun reproduced every non-timing result field
+  exactly; only fit/scoring time and derived throughput varied.
+- No model met the 11/13 achieved-FPR gate: 1-NN 6/13, logistic 7/13, Random
+  Forest 3/13, RBF OCSVM 6/13, XGBoost 5/13. Macro recall across scenarios
+  with Botnet test positives was 0.091, 0.437, 0.741, 0.012, and 0.702 in the
+  same model order. Scenario 48 again has no Botnet test positives, so recall
+  is unavailable there, while its FPR is scorable.
+- Artifacts: `benchmark/results/ctu13_13_scenarios_leave_scenario_{detailed,summary,family_summary}.csv`
   and `_summary.json`. They are not yet committed.
 
 ## Next work
 
-1. Run leave-one-scenario-out at seed 42, preserving
-   `ctu13_13_scenarios_future_time_*`.
-2. Validate its complete scenario/model matrix, gate, intervals, metrics, and
-   deterministic non-timing outputs. Commit and push the LOFO milestone before
-   proceeding to manuscript integration.
-3. Only after both hold-out protocols are complete, update the report and
-   manuscript from committed result artifacts. Do not claim cross-network
-   generalization, detection delay, analyst workload, or quantum advantage
-   from this same-network labeled-flow study.
+1. Commit and push the validated LOSO artifacts and checkpoint.
+2. Update the reproducibility report, generated manuscript table, and paper
+   from the committed future-time/LOFO/LOSO result files. Run targeted tests
+   and both available LaTeX build modes.
+3. Do not claim cross-network generalization, detection delay, analyst
+   workload, or quantum advantage from this same-network labeled-flow study.
