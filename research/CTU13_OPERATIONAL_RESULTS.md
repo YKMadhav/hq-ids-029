@@ -91,6 +91,6 @@ derived throughput vary by run.
 ## Correction, 28 Dec 2026
 
 Future-time recall for scenario 48 (no Botnet test rows) was counted as 0; it is now
-unavailable, and the future-time recall summaries were recomputed from the saved
-per-scenario rows without refitting. The future-time models have not yet been rerun
-with the timestamp-group split.
+unavailable, and the future-time models were rerun from the 13 capture files using
+the timestamp-group split. The rerun updated the future-time detailed/summary
+artifacts and the generated CTU-13 table; no LOFO or LOSO artifact was altered.

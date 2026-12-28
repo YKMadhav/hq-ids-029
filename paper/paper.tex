@@ -299,10 +299,6 @@ future-time results existed: supervised models are fitted on at most 500{,}000
 sampled rows (the Random Forest draws at most 100{,}000 per tree), and the 1-NN and
 one-class SVM models on at most 5{,}000 Normal rows. The future-time run has no such
 limits and no 1-NN model.
-%CTU-SPLIT-NOTE
-The future-time results shown were produced with a row-fraction split that can
-divide flows with equal completion times; the held-out protocols keep them together.
-%END-CTU-SPLIT-NOTE
 The
 per-scenario binomial intervals describe row-level test uncertainty, not
 uncertainty over future networks or botnet families; the 13 captures are from

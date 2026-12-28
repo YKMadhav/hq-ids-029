@@ -92,6 +92,7 @@ reproduction/logs/
 # full-data rerun branch: the raw datasets are tens of GB and never go into git (GitHub rejects files over 100 MB)
 datasets/raw/*/*
 !datasets/raw/*/.gitkeep
+datasets/raw/ctu13
 datasets/derived/
 
 .venv-full/
