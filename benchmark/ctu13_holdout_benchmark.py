@@ -349,6 +349,7 @@ def _fit_matrix(
 def fit_models(
     X_fit: np.ndarray,
     y_fit: np.ndarray,
+    group_codes: np.ndarray,
     seed: int,
     supervised: np.ndarray,
 ) -> tuple[dict[str, object], dict[str, int], dict[str, dict[str, int]], dict[str, float]]:
@@ -628,7 +629,7 @@ def evaluate_holdout_protocol(protocol: str, seed: int = 42) -> pd.DataFrame:
         # One shared deterministic sample for all supervised controls.
         supervised_indices = stratified_sample_indices(group_codes, SUPERVISED_FIT_CAP, seed)
         models, fit_counts, fit_class_counts, fit_seconds = fit_models(
-            X_fit, y_fit, seed, supervised_indices
+            X_fit, y_fit, group_codes, seed, supervised_indices
         )
         del X_fit, y_fit, group_codes
         print(

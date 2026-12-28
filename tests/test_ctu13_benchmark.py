@@ -21,6 +21,7 @@ from benchmark.ctu13_holdout_benchmark import (
     design_matrix,
     expected_models,
     exact_binomial_interval,
+    fit_models,
     holdout_folds,
     operating_metrics,
     stratified_sample_indices,
@@ -201,6 +202,22 @@ def test_ctu13_stratified_sample_is_fixed_seed_and_preserves_group_quotas():
     assert np.array_equal(first, second)
     assert np.count_nonzero(groups[first] == 0) == 20
     assert np.count_nonzero(groups[first] == 1) == 10
+
+
+def test_ctu13_normal_only_models_receive_source_group_codes():
+    rng = np.random.default_rng(42)
+    y = np.r_[np.zeros(32, dtype=np.uint8), np.ones(32, dtype=np.uint8)]
+    X = rng.normal(size=(len(y), 4)).astype(np.float32)
+    X[y == 1, 0] += 1.0
+    group_codes = np.r_[np.full(32, 84), np.full(32, 85)]
+    models, row_counts, class_counts, fit_seconds = fit_models(
+        X, y, group_codes, seed=42, supervised=np.arange(len(y))
+    )
+    assert set(expected_models()) == set(models)
+    assert row_counts["1-NN-Normal-Distance"] == 32
+    assert row_counts["RBF-OneClassSVM"] == 32
+    assert class_counts["RBF-OneClassSVM"] == {"normal": 32, "botnet": 0}
+    assert all(seconds >= 0 for seconds in fit_seconds.values())
 
 
 def test_ctu13_holdout_source_is_explicitly_archive_extracted():
