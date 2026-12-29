@@ -261,6 +261,32 @@ test partitions are capture- or campaign-disjoint and chronological where
 appropriate. When onset cannot be established, report family/capture
 classification or flow recall only; do not call it time-to-detection.
 
+## Separate Kaggle multi-dataset evaluation (exploratory)
+
+A separate corrected Kaggle notebook and its run artifacts are in
+[`kaggle_corrected/`](kaggle_corrected/README.md). This is not a continuation
+of the CTU-13 result table above. The uploaded earlier Kaggle run is explicitly
+invalidated because it lacked input hashes, synthesized timestamps from row
+order, and broadly mapped non-benign labels to attacks. The corrected run
+recorded hashes for 228 mounted inputs and completed seeds 42–44 in about 3.45
+hours, with a 3,000,000-row-per-file scan cap and a 20,000-row-per-group/class
+sample cap. Fourteen files were flagged as possibly truncated. All reported
+counts and medians therefore describe the scanned/sample support, not
+necessarily full datasets.
+
+At the nominal 1% FPR target, the corrected artifact medians still show very
+low recall for CSE-CIC-IDS2018 and DAPT 2020 (Laplacian/ZZ figures: 0.310% /
+0.205% and 0% / 0.058%, respectively) and effectively zero recall for
+IoT-23 (0.0025% for its Isolation Forest median). CIC IoT 2023 is a
+non-temporal family evaluation on its original train/validation/test roles;
+the Laplacian median recall (40.111%) exceeded the exact ZZ simulator
+(24.377%) in that run. These are exploratory summaries across three seeds and
+scored file/family groups, not independent replications or confidence
+intervals. CIC IoT chronological/delay evaluation was explicitly skipped for
+missing wall-clock timestamps. DAPT identity/terms and CIC IoT, CSE-CIC-IDS2018
+and Kaggle mirror terms remain unverified where noted in the run metadata.
+No episode-delay, SOC/production, or quantum-hardware/advantage claim follows.
+
 ## Matched quantum/classical follow-up protocol
 
 The existing `uc029/PROTOCOL.md` describes a prior five-seed benchmark on
