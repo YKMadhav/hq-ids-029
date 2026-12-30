@@ -90,6 +90,11 @@ capped at 500 rows.
 | RBF-SVM | `C=10`, `gamma=0.01` | 0.9181 | 99.47% | 14.70% |
 | RFF-SVM | `C=10`, `gamma=0.01`, 512 components | 0.9144 | 99.47% | 15.02% |
 
+**This is not a like-for-like comparison.** The fidelity arm is a one-class
+model fitted on benign rows, while the RBF and RFF arms are supervised models
+fitted on attack labels. The product `RY` kernel is also computable classically
+in closed form.
+
 Only exact simulation was run. Shot simulation, noisy simulation, and hardware
 execution are separate evidence classes and were not run. The target-capture
 FPR exceedance is material; this single bounded fold supports no

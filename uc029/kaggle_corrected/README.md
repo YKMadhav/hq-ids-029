@@ -6,6 +6,16 @@ The run files are observations from run
 `20261229T080412Z_16_712554`; they are exploratory and do not replace the
 repository's CTU-13 results.
 
+## Notebook provenance (corrected 2026-12-30)
+
+An earlier commit stored a different notebook here: one that computed the
+standardisation mean and spread on raw values but applied them to `log1p`
+values, and that could not read IoT-23 files with a merged label header. The
+notebook now stored is the patched one. The run artifacts come from the patched
+run (all 23 IoT-23 files loaded and per-flow scores were written, neither of
+which the earlier notebook does). The artifacts themselves carry no code hash,
+so this attribution rests on that behaviour.
+
 ## Run summary
 
 - Environment: Python 3.13.18, scikit-learn 1.6.1, NumPy 2.1.3, pandas 2.3.3,

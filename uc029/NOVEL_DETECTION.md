@@ -49,6 +49,16 @@ protocols intentionally measure distribution shift; their realized FPR and
 intervals are descriptive under that shift, not a guarantee. Grouped FPR units
 are edge-windows, not individual flows.
 
+**Scoring population.** `transition_features` drops the first flow of every
+(source, destination, protocol) edge because it has no predecessor. Those flows
+are never scored, so one-off connections, which scans often produce, are outside
+every transition-detector recall and FPR below.
+
+**Source residualisation.** A source that is absent from the benign fit rows
+gets only the global intercept subtracted, so it is treated differently from a
+known source. No address-only control has been run; high source-residual recall
+must not be read as attack detection.
+
 ## Results and data availability
 
 The local CTU-13 data became available after the initial implementation. The
