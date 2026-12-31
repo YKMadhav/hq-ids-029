@@ -26,7 +26,7 @@ if STAGE in ('active', 'all'):
             Xa, Xb = Z(L[a]), Z(L[b]); ya, yb = Y[a], Y[b]; Xa_, ya_ = cap(Xa, ya, 40000, s)
             pool, test = train_test_split(np.arange(len(yb)), test_size=.5, stratify=yb, random_state=s)
             p0 = XGB(s).fit(Xa_, ya_).predict_proba(Xb[pool])[:, 1]; rng = np.random.RandomState(s)
-            def kmeans_pick(idx, k): km = MiniBatchKMeans(k, random_state=s, n_init=3).fit(Xb[pool][idx]); d = ((Xb[pool][idx][:, None, :] - km.cluster_centers_[None]) ** 2).sum(2) if len(idx) * k < 2e6 else None; return np.unique(idx[np.argmin(d, 0)]) if d is not None else idx[:k]
+            def kmeans_pick(idx, k): km = MiniBatchKMeans(k, random_state=s, n_init=3).fit(Xb[pool][idx]); Xi = Xb[pool][idx]; return np.unique(idx[[np.argmin(((Xi - c) ** 2).sum(1)) for c in km.cluster_centers_]])   # one centre at a time: exact for any pool size
             for k in (50, 100, 300):
                 unc = np.argsort(np.abs(p0 - .5))
                 sel = {'random': rng.choice(len(pool), k, replace=False), 'uncertainty': unc[:k], 'diversity': kmeans_pick(np.arange(len(pool)), k), 'uncertain_diverse': kmeans_pick(unc[:max(5 * k, int(.3 * len(pool)))], k),
