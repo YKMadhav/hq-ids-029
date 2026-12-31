@@ -1,0 +1,13 @@
+--- a/scripts/run_official_heldout_eval.py
++++ b/scripts/run_official_heldout_eval.py
+@@ -236,6 +236,10 @@
+                   f"AUC {metrics['roc_auc']:.4f} MCC {metrics['mcc']:.4f} FPR {metrics['fpr']:.4f} ({elapsed:.1f}s)")
+             seed_preds[name] = y_pred
+             records.append({"seed": seed, "model": name, **metrics, "seconds": elapsed})
++            _u = ~row_hashes(test).duplicated().values
++            _m = compute_metrics(y_test[_u], np.asarray(y_pred)[_u], np.asarray(y_prob)[_u])
++            print("DEDUP", seed, name, len(y_test[_u]), *[f"{_m[k]:.5f}" for k in ("accuracy","balanced_accuracy","roc_auc","mcc","fpr")], flush=True)
++            print("FULL", seed, name, len(y_test), *[f"{metrics[k]:.5f}" for k in ("accuracy","balanced_accuracy","roc_auc","mcc","fpr")], flush=True)
+ 
+         # Paired bootstrap over TEST FLOWS (accuracy difference vs the classical MLP, same seed).
+         # Captures test-sampling uncertainty only; training variance is the across-seed SD.
