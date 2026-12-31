@@ -13,7 +13,7 @@ The headline negative result (no evidence that the circuit helps) holds. The pap
 | `generate_paper_numbers.py` and `generate_uc029_tables.py`, pinned packages (both heads) | 507 macros and tables byte-identical | That result files are right |
 | `pytest` (both heads) | 110 passed, 1 skipped (raw CTU-13 capture absent) | Paper claims |
 | `reproduction/verify_reproduction.py` (both heads) | exit 0, 87 files identical, 2 hardware JSON skipped | On a clean clone it compares committed files with themselves |
-| Primary protocol retrained, 5 seeds | XGBoost 86.35 and RF 85.54 match the paper exactly; neural models differ from the paper's values (platform dependence, which the paper reports) | Other platforms |
+| Primary protocol retrained, 5 seeds | XGBoost 86.35 and RF 85.54 match the paper exactly; hybrid 83.39 and MLP 84.76 fall inside the platform ranges the paper reports | Other platforms |
 | Within-source novelty arm, NetFlow v3 samples | Leak confirmed (fixed on `main` since) | |
 | Recomputations from committed CSV/JSON | See findings | |
 
