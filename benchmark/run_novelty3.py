@@ -62,6 +62,6 @@ if stage == 'nov':
                         rows.append(dict(family=F, target=T, seed=seed, arm=arm, k=k, model=model, auc=auc(yte, s_te), tpr=float(pred[yte == 1].mean()), fpr=float(pred[yte == 0].mean()), n_F_test=int(len(tF)), n_B_test=int(len(tB))))
         # within-source reference: train on the target's own other families (balanced pool), test the same F-vs-benign
         iT = np.flatnonzero((dT.pool == 'balanced').values & (famT != F)); rs = np.random.RandomState(0); sel = rs.choice(iT, min(NTR, len(iT)), replace=False)
-        m = XG(0); m.fit(X[T][sel], yT[sel]); Xte = np.vstack([X[T][pF], X[T][pB[:20000]]]); yte = np.r_[np.ones(len(pF), int), np.zeros(min(20000, len(pB)), int)]
-        rows.append(dict(family=F, target=T, seed=0, arm='within_source_family_unseen', k=0, model='xgb', auc=auc(yte, m.predict_proba(Xte)[:, 1]), tpr=float('nan'), fpr=float('nan'), n_F_test=int(len(pF)), n_B_test=int(len(pB))))
+        m = XG(0); m.fit(X[T][sel], yT[sel]); bT = pB[~np.isin(pB, sel)][:20000]; Xte = np.vstack([X[T][pF], X[T][bT]]); yte = np.r_[np.ones(len(pF), int), np.zeros(len(bT), int)]   # never test on a training row
+        rows.append(dict(family=F, target=T, seed=0, arm='within_source_family_unseen', k=0, model='xgb', auc=auc(yte, m.predict_proba(Xte)[:, 1]), tpr=float('nan'), fpr=float('nan'), n_F_test=int(len(pF)), n_B_test=int(len(bT))))
         print(F, T, 'done', flush=True); pd.DataFrame(rows).to_csv('results/v3_novelty.csv', index=False)
