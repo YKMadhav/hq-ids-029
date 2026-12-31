@@ -360,7 +360,8 @@ def main() -> None:
     mc = json.load(open(os.path.join(RES, "multiclass_summary.json")))["models"]
     rows = []
     for m, label in [("XGBoost", "XGBoost"), ("RandomForest", "Random forest"), ("ClassicalMLP", "Classical MLP"),
-                     ("HybridVQC_Bitstrings", "Hybrid VQC (bitstrings)"), ("HybridQCNN", "Hybrid QCNN"), ("QSVM", "QSVM")]:
+                     ("HybridVQC_Bitstrings", "Hybrid VQC (bitstrings)"),
+                     ("HybridVQC_Expectations", "Hybrid VQC (expectations)"), ("HybridQCNN", "Hybrid QCNN"), ("QSVM", "QSVM")]:
         v = mc[m]
         rows.append([label, pm(v["accuracy"]["mean"], v["accuracy"]["std"]), pm(v["f1_macro"]["mean"], v["f1_macro"]["std"])])
     write("tab_multiclass.tex", booktabs(["Model", "Acc.\\ (\\%)", "Macro-F1 (\\%)"], rows, "lrr"))

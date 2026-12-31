@@ -118,13 +118,13 @@ A proxy restricted to five fields (protocol, source/destination TTL and window) 
 \subsection{Zero-day (unseen attack families) and noise}
 Anomaly detectors trained on benign flows only separate unseen families poorly (Table~\ref{tab:zd}). For readout noise on the simulated circuit ($p_{\text{readout}}=\noisePReadout$, \noiseShots{} shots, \noiseSamples{} flows), classification accuracy changes by at most \noiseAccDelta{} points, while the mean absolute expectation error versus the analytic value falls from \maeNoisyLo--\maeNoisyHi{} to \maeMitLo--\maeMitHi{} after inverting the simulator's own (known) readout assignment matrix and projecting onto the probability simplex, so no calibration error is modelled (\mitRecoveryPct\% of the total deviation; shot noise alone contributes \maeShot{}). The correction improves expectation fidelity but not detection.
 
-\begin{table}[t]\centering\caption{Zero-day detection (benign-only training), mean $\pm$ s.d. over five seeds.}\label{tab:zd}\small
+\begin{table}[t]\centering\caption{Zero-day detection (benign-only training) on the 5{,}000-flow sample, mean $\pm$ s.d. over five seeds. The test attacks come from seven families; Exploits is used only in validation and Generic is left out. The sample is not de-duplicated here: a few per cent of benign test flows in each seed have the same model inputs as a training flow.}\label{tab:zd}\small
 \fit{\input{tab_zeroday}}\end{table}
 
 \subsection{Multiclass (exploratory)}
 On the 5{,}000-flow sample, tree ensembles lead all neural and quantum models in macro-F1 (Table~\ref{tab:mc}); rare classes (Worms, about five flows) are unestimable, so we regard this as exploratory.
 
-\begin{table}[t]\centering\caption{Multiclass results on the 5{,}000-flow sample.}\label{tab:mc}\small\fit{\input{tab_multiclass}}\end{table}
+\begin{table}[t]\centering\caption{Multiclass results on the 5{,}000-flow sample. The MLP, VQC and QCNN models train with a class-weighted focal loss; the tree ensembles and the QSVM are unweighted.}\label{tab:mc}\small\fit{\input{tab_multiclass}}\end{table}
 
 
 \section{Searching for a Quantum Advantage: Controlled Negative Results}\label{sec:qa}
