@@ -307,7 +307,7 @@ def run_benchmark():
             "seeds": SEEDS,
             "train_set": "100% Benign (Normal, n=1100)",
             "val_set": "Benign (n=150) + Known Attack (Exploits, n=150)",
-            "test_set": "Benign (n=347) + Unseen Zero-Days (n=1304)",
+            "test_set": f"Benign (n={meta['test_cat_counts']['Normal']}) + Unseen Zero-Days (n={meta['n_test'] - meta['test_cat_counts']['Normal']})",
             "unseen_zero_day_categories": meta["zero_day_categories"],
             "threshold_rule": "tau_95: 95th percentile of benign validation reconstruction error",
         },

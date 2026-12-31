@@ -118,7 +118,7 @@ A proxy restricted to five fields (protocol, source/destination TTL and window) 
 \subsection{Zero-day (unseen attack families) and noise}
 Anomaly detectors trained on benign flows only separate unseen families poorly (Table~\ref{tab:zd}). For readout noise on the simulated circuit ($p_{\text{readout}}=\noisePReadout$, \noiseShots{} shots, \noiseSamples{} flows), classification accuracy changes by at most \noiseAccDelta{} points, while the mean absolute expectation error versus the analytic value falls from \maeNoisyLo--\maeNoisyHi{} to \maeMitLo--\maeMitHi{} after inverting the simulator's own (known) readout assignment matrix and projecting onto the probability simplex, so no calibration error is modelled (\mitRecoveryPct\% of the total deviation; shot noise alone contributes \maeShot{}). The correction improves expectation fidelity but not detection.
 
-\begin{table}[t]\centering\caption{Zero-day detection (benign-only training) on the 5{,}000-flow sample, mean $\pm$ s.d. over five seeds. The test attacks come from seven families; Exploits is used only in validation and Generic is left out. The sample is not de-duplicated here: a few per cent of benign test flows in each seed have the same model inputs as a training flow.}\label{tab:zd}\small
+\begin{table}[t]\centering\caption{Zero-day detection (benign-only training) on the 5{,}000-flow sample, mean $\pm$ s.d. over five seeds. The test attacks come from seven families; Exploits is used only in validation and Generic is left out. The sample is first de-duplicated on the model inputs, so no test flow has an identical twin in training.}\label{tab:zd}\small
 \fit{\input{tab_zeroday}}\end{table}
 
 \subsection{Multiclass (exploratory)}

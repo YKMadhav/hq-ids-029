@@ -76,6 +76,9 @@ def get_zeroday_anomaly_dataloaders(
     - Test split contains unseen zero-day attacks completely absent from train and val.
     """
     df = load_flow_dataframe(data_path=data_path, require_real=True)
+    # One row per distinct model-input vector, so no test flow has an identical twin in training.
+    inputs = FlowPreprocessor()._extract_features(df)
+    df = df[~inputs.duplicated().values].reset_index(drop=True)
 
     # Normalize category names
     cat_col = "attack_cat" if "attack_cat" in df.columns else "attack_category"
