@@ -405,6 +405,15 @@ def main() -> None:
     macro("fsQkOne", qk_fs[1], "{:.2f}"); macro("fsRbfOne", rbf_fs[1], "{:.2f}")
     macro("fsQkTwenty", qk_fs[20], "{:.2f}"); macro("fsRbfTwenty", rbf_fs[20], "{:.2f}")
 
+    # duplicate-input sensitivity (qadv/dedup_sensitivity.py)
+    meta = json.load(open(os.path.join(qa, "dedup_meta.json")))
+    macro("dupCopies", meta["extra_copies"], "{:,d}"); macro("dupShare", 100 * meta["extra_copies"] / meta["rows"], "{:.1f}")
+    dz = pd.read_csv(os.path.join(qa, "dedup_zeroday.csv")).groupby("detector")["auc"].mean()
+    macro("dupQkAuc", dz[QK], "{:.3f}"); macro("dupKnnAuc", dz["kNN(k=10, 8d PCA)"], "{:.3f}"); macro("dupLapAuc", dz["OCSVM-Laplacian(8d,gamma=10.0)"], "{:.3f}")
+    df_ = pd.read_csv(os.path.join(qa, "dedup_fewshot.csv")).pivot_table(index="model", columns="k", values="auc")
+    for tag, k in (("One", 1), ("Twenty", 20)):
+        macro(f"dupQk{tag}", df_.loc["QuantumKernelSVM(8q)", k], "{:.2f}"); macro(f"dupRbf{tag}", df_.loc["RBF-SVM(8d,gamma=0.3)", k], "{:.2f}")
+
     # ------------------------------------------------- post-quantum TLS handshake sizes (measured)
     hs = pd.read_csv(os.path.join(RES, "qadv", "handshake_sizes.csv")); hs = hs[hs["ok"]]
     hm = hs.groupby(["cert", "group"])[["c2s", "s2c", "first_c2s"]].mean()
