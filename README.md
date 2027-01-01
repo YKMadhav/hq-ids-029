@@ -122,12 +122,12 @@ sample is committed as `data/cic_aligned_5k.csv`.
 model weights are not. Retraining is required for `scripts/run_scaled_inference.py` and
 the Phase 4 early-packet-proxy scripts. All other experiments retrain from scratch.
 
-**Results at a glance (corrected protocol, 5 seeds, 5k sample, mean accuracy):** XGBoost 0.9325, Random Forest
-0.9318, MLP 0.9284, Hybrid QNN 0.9269, one-threshold stump 0.9126. On the official UNSW train-to-test split:
-XGBoost 0.854, Hybrid 0.818, stump 0.762. The quantum layer shows no benefit. Source: `SCIENTIFIC_STATUS.md`.
+**Results at a glance (mean accuracy over 5 seeds).** 5k sample: XGBoost 0.9325, Random Forest 0.9318, MLP 0.9275,
+Hybrid QNN 0.9275, one-threshold stump 0.9126. Official UNSW train-to-test split: XGBoost 0.864, Hybrid 0.841, MLP 0.841,
+stump 0.749. No benefit from the quantum layer was found. Source: `results/metrics.csv` and `paper/paper.tex`.
 - **Ablation (legacy numbers, superseded):** the older 30-seed run found the full VQC and a bypassed control close in accuracy, and the corrected 30-seed run in the first environment found the full circuit slightly worse than bypassed and frozen controls (p = 0.015 and 0.007). A rerun on a second platform did not (p = 0.391 and 0.651), so the direction of this small difference is not stable. No equivalence claim is made; earlier TOST figures used an assumed margin and the old leaky protocol. See `SCIENTIFIC_STATUS.md`.
 - **Fourier surrogate comparison (legacy, superseded):** the Random Fourier Feature and trainable Fourier controls are not parameter-matched to the VQC, so differences or similarities in them do not establish equivalence. Cross-dataset inputs lack verified field semantics (`data/ALIGNED_DATA_PROVENANCE.md`).
-- **Unsupervised Zero-Day Detection (Phase 3 Negative Result):** Unsupervised anomaly detection on benign-trained autoencoders yields near-chance detection on novel zero-day attack families (CAE ROC-AUC $0.6939 \pm 0.0232$, QAE $0.6912 \pm 0.1042$, Hybrid Ensemble $0.7447 \pm 0.0775$, recall at operational $\tau_{95}$ of only $7\%$--$13\%$; Hybrid vs CAE $p = 0.2432$, non-significant). See `PROJECT_FINAL_REPORT.md` for complete disclosures.
+- **Unsupervised zero-day detection (negative result):** benign-only autoencoders detect unseen attack families poorly: ROC-AUC 0.659 ± 0.025 (classical), 0.735 ± 0.114 (quantum), 0.743 ± 0.087 (hybrid ensemble), with recall of only 8% to 16% at the 95th-percentile benign threshold. Source: `results/zeroday_summary.json`.
 
 **Key artifacts:**
 - `results/metrics.csv` — aggregated benchmark, one row per model

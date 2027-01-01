@@ -227,7 +227,7 @@ def figure_noise_degradation(noise: pd.DataFrame) -> None:
 
     recovery = 100 * (1 - values[2] / values[1])
     right.text(
-        0.97, 0.95, f"M3 recovers\n{recovery:.1f}% of the\nreadout-induced drift",
+        0.97, 0.95, f"M3 recovers\n{recovery:.1f}% of the\nnoisy-run drift",
         transform=right.transAxes, ha="right", va="top", fontsize=9,
         bbox={"facecolor": "#E8F1F8", "edgecolor": "#2878B5", "boxstyle": "round,pad=0.5"},
     )
