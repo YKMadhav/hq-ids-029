@@ -51,10 +51,24 @@ def add(macro, write, booktabs):
     g = s.groupby("model").agg(acc=("acc", "mean"), sd=("acc", "std"), auc=("auc", "mean")).sort_values("acc", ascending=False)
     write("tab_xseeds.tex", booktabs(["Model", "Accuracy (\\%)", "AUC"], [[NAME[m], f"{100 * r.acc:.2f}\\,$\\pm$\\,{100 * r.sd:.2f}", f3(r.auc)] for m, r in g.iterrows()], "lrr"))
     macro("xSeedN", s.seed.nunique(), "{:d}"); macro("xXgbAcc", 100 * g.loc["xgb", "acc"], "{:.2f}"); macro("xXgbSd", 100 * g.loc["xgb", "sd"], "{:.2f}")
+    ev = R("classical/directions/extra.csv").set_index("model"); tv = R("classical/tuning/tuned_vs_default.csv")
+    hg = tv[(tv.model == "histgb") & (tv.setting == "default") & (tv.protocol == "B_official")].acc.iloc[0]
+    assert ev.loc["stacking", "accB"] > hg, "stacking wording in paper.tex no longer matches"
+    macro("xStackOff", 100 * ev.loc["stacking", "accB"], "{:.2f}"); macro("xHgbOff", 100 * hg, "{:.2f}")
+    full = json.load(open(os.path.join(REPO, "results/official_heldout_summary_official_30k.json")))["partitions"]
+    dd = json.load(open(os.path.join(REPO, "results/official_heldout_summary_official_30k_dedup_test.json")))
+    rep = full["test_rows_final"] - dd["partitions"]["test_rows_final"]
+    macro("testDupRows", rep, "{:,d}"); macro("testDupPct", 100 * rep / full["test_rows_final"], "{:.1f}"); macro("testDedupN", dd["partitions"]["test_rows_final"], "{:,d}")
+    ac = {m: v["accuracy"]["mean"] for m, v in dd["models"].items()}
+    assert ac["HybridQNN"] < max(ac["XGBoost"], ac["ClassicalMLP"]), "de-duplicated-test wording no longer matches"
+    macro("tdXgb", 100 * ac["XGBoost"], "{:.2f}"); macro("tdMlp", 100 * ac["ClassicalMLP"], "{:.2f}"); macro("tdHq", 100 * ac["HybridQNN"], "{:.2f}")
+    nv3 = R("benchmark/results/v3_novelty.csv"); nv3 = nv3[(nv3.arm == "novel") & (nv3.k == 50)].groupby(["seed", "model"]).auc.mean().unstack()
+    macro("novFcFifty", (nv3.full - nv3.classical).mean(), "{:+.4f}")
+    e = R("classical/directions/extra.csv")
     # ---------------- extra model families ----------------
     e = R("classical/directions/extra.csv")
     write("tab_xextra.tex", booktabs(["Model", "Acc.\\ random", "Acc.\\ official", "AUC random", "$\\mu$s / flow", "Size (kB)"],
-          [[NAME.get(r.model, r.model), pc(r.acc), pc(r.accB), f3(r.auc), f"{r.us_per_flow:.2f}", f"{r.size_kb:,.0f}"] for r in e.itertuples()], "lrrrrr"))
+          [[NAME.get(r.model, r.model), pc(r.acc), (pc(r.accB) if r.accB == r.accB else "--"), f3(r.auc), f"{r.us_per_flow:.2f}", f"{r.size_kb:,.0f}"] for r in e.itertuples()], "lrrrrr"))
     # ---------------- unsupervised / few labels ----------------
     u = R("classical/directions/unsup.csv")
     up = u.pivot_table(index=["group", "model"], columns="protocol", values="auc")

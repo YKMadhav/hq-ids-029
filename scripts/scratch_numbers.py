@@ -80,6 +80,10 @@ def add(macro, write, booktabs):
 
     # ---- matched-control gap check (10 seeds, 16 pairs, 50+50 shots) ----
     g = pd.read_csv(os.path.join(BR, "v3_gap.csv"))
+    for ep, tag in ((8, "Short"), (20, "Long")):
+        pair = g[g.epochs == ep].groupby(["family", "target", "model"]).auc.mean().unstack()
+        mu, lo, hi = _ci(pair["full"] - pair["classical"])
+        macro(f"scPair{tag}D", mu, "{:+.4f}"); macro(f"scPair{tag}Lo", lo, "{:+.4f}"); macro(f"scPair{tag}Hi", hi, "{:+.4f}")
     macro("scGapSeeds", g.seed.nunique(), "{:d}"); macro("scGapPairs", g[["family", "target"]].drop_duplicates().shape[0], "{:d}")
     grow = []
     for ep in sorted(g.epochs.unique()):

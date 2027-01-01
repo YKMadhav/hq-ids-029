@@ -427,6 +427,7 @@ def main() -> None:
     macro("hsSrvHybridMldsa", hm.loc[("ML-DSA-65", "X25519MLKEM768"), "s2c"], "{:.0f}")
     macro("hsSrvRatio", hm.loc[("ML-DSA-65", "X25519MLKEM768"), "s2c"] / hm.loc[("ECDSA-P256", "X25519"), "s2c"], "{:.0f}")
     macro("hsStdMax", hs.groupby(["cert", "group"])["c2s"].std().max(), "{:.0f}")
+    macro("hsStdMaxSrv", hs.groupby(["cert", "group"])["s2c"].std().max(), "{:.0f}")
     import json as _json
     rt = _json.load(open(os.path.join(RES, "qadv", "real_trace_check.json")))
     macro("hsGoCh", rt["first_client_payload"], "{:d}")
