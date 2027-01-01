@@ -231,4 +231,7 @@ def add(macro, write, booktabs):
         rows.append([f"{r.k}", f"{NAME.get(r.a, r.a)}$-$" + NAME.get(r.b, r.b), cell(r.mean_diff, r.ci_lo, r.ci_hi), f"{r.a_wins}/{r.n}", f"{r.p_holm:.3f}"])
     write("tab_qnov.tex", booktabs(["Shots $k$", "Comparison", "AUC difference", "Wins", "Holm $p$"], rows, "llrrr"))
     x0 = nv[(nv.a == "xgb") & (nv.b == "full")]; macro("qNovXfLo", x0.mean_diff.min(), "{:+.3f}"); macro("qNovXfHi", x0.mean_diff.max(), "{:+.3f}")
+    x1 = nv[(nv.a == "full") & (nv.b == "classical")].set_index("k")
+    macro("qNovFcLo", x1.loc[[0, 5, 20]].mean_diff.min(), "{:+.3f}"); macro("qNovFcHi", x1.loc[[0, 5, 20]].mean_diff.max(), "{:+.3f}"); macro("qNovFcFifty", x1.loc[50].mean_diff, "{:+.3f}")
+    assert (x1.loc[[0, 5, 20]].p_holm > 0.05).all() and x1.loc[50].p_holm < 0.05, "novel-family wording in paper.tex no longer matches"
     macro("qNovFam", int(nv.n.max()), "{:d}")

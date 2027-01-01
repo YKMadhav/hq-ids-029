@@ -37,12 +37,15 @@ for ds, (X, att) in data.items():
             o_tr = io[:int(.7 * len(io))]
             base = np.concatenate([b_tr, o_tr]); base = rs.choice(base, min(NTRAIN, len(base)), replace=False)
             Xs = {'te': np.concatenate([X[b_te], X[f_te]]), 'va_b': X[b_va]}; yte = np.r_[np.zeros(len(b_te)), np.ones(len(f_te))].astype(int)
+            mu, sd = X[base].mean(0), X[base].std(0) + 1e-9   # scale from the base training rows, as in the other experiments
+            X_in = (X - mu) / sd
+            Xs = {n: (v - mu) / sd for n, v in Xs.items()}
             for k in KS:
                 shots = f_pool[:k]; idx = np.concatenate([base, shots]); ytr = np.r_[(att[base] != 'Benign').astype(int), np.ones(k, dtype=int)]; w = np.r_[np.ones(len(base)), np.full(k, SHOT_W)]
                 if k == 0:
                     pass
                 for model in ['xgb', 'full', 'classical']:
-                    sc, npar = fit_score(model, X[idx], ytr, w, seed, Xs); st = sc['te']
+                    sc, npar = fit_score(model, X_in[idx], ytr, w, seed, Xs); st = sc['te']
                     rows.append(dict(dataset=ds, family=fam, n_family=int(vc[fam]), seed=seed, k=k, model=model, n_params=npar, auc=roc_auc_score(yte, st), tpr5=tpr_at_fpr(sc['va_b'], st[yte == 1])))
         pd.DataFrame(rows).to_csv(OUT, index=False); print(ds, fam, 'done', len(rows), flush=True)
     if done > MAXP: break
