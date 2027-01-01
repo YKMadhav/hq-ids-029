@@ -167,6 +167,8 @@ else
     if [ -f data/UNSW_NB15_training-set.csv ] && [ -f data/UNSW_NB15_testing-set.csv ]; then
         "$PYTHON" scripts/run_official_heldout_eval.py --train-source official --max-train 30000 --tag _official_30k
         "$PYTHON" scripts/run_official_heldout_eval.py --train-source official --max-train 30000 \
+            --dedup-test --tag _official_30k_dedup_test
+        "$PYTHON" scripts/run_official_heldout_eval.py --train-source official --max-train 30000 \
             --models ClassicalMLP,HybridQNN,QNN_Bypassed,QNN_Frozen --tag _official_30k_ablation
         "$PYTHON" scripts/run_official_heldout_eval.py --train-source official \
             --models Majority,Stump,RandomForest,XGBoost,ClassicalMLP --tag _official_full

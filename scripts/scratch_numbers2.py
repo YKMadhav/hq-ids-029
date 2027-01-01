@@ -60,7 +60,8 @@ def add(macro, write, booktabs):
     rep = full["test_rows_final"] - dd["partitions"]["test_rows_final"]
     macro("testDupRows", rep, "{:,d}"); macro("testDupPct", 100 * rep / full["test_rows_final"], "{:.1f}"); macro("testDedupN", dd["partitions"]["test_rows_final"], "{:,d}")
     ac = {m: v["accuracy"]["mean"] for m, v in dd["models"].items()}
-    assert ac["HybridQNN"] < max(ac["XGBoost"], ac["ClassicalMLP"]), "de-duplicated-test wording no longer matches"
+    assert ac["HybridQNN"] < min(ac["XGBoost"], ac["ClassicalMLP"], ac["QNN_Bypassed"], ac["QNN_Frozen"]), "de-duplicated-test wording no longer matches"
+    macro("tdByp", 100 * ac["QNN_Bypassed"], "{:.2f}"); macro("tdFrz", 100 * ac["QNN_Frozen"], "{:.2f}")
     macro("tdXgb", 100 * ac["XGBoost"], "{:.2f}"); macro("tdMlp", 100 * ac["ClassicalMLP"], "{:.2f}"); macro("tdHq", 100 * ac["HybridQNN"], "{:.2f}")
     nv3 = R("benchmark/results/v3_novelty.csv"); nv3 = nv3[(nv3.arm == "novel") & (nv3.k == 50)].groupby(["seed", "model"]).auc.mean().unstack()
     macro("novFcFifty", (nv3.full - nv3.classical).mean(), "{:+.4f}")
