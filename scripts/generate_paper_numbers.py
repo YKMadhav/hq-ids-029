@@ -198,6 +198,34 @@ def testbed_table() -> None:
     macro("tbXgbWins", int((wins.xgb > wins.full).sum()), "{}"); macro("tbXgbOf", len(wins), "{}")
 
 
+def rerun_table():
+    """Outcome counts of the second-platform rerun, from the two archived macro files."""
+    from decimal import Decimal
+    def load(name):
+        with open(os.path.join(REPO, "reproduction", "replication_runs", name)) as f:
+            return dict(re.findall(r"\\newcommand\{\\(\w+)\}\{(.*)\}\s*$", f.read(), re.M))
+    a, b = load("rerun_table_before.tex"), load("rerun_table_after.tex")
+    def one_step(u, v):
+        p, q = Decimal(u.replace(",", "")), Decimal(v.replace(",", ""))
+        return abs(p - q) <= Decimal(1).scaleb(min(p.as_tuple().exponent, q.as_tuple().exponent))
+    rows, total = [], [0, 0, 0, 0]
+    for prefix, label, largest in (("x", "Classical extension", r"\rrXMax{} points (a false-positive rate)"),
+                                   ("sc", "NetFlow benchmark (v3)", r"\rrNfMax{} AUC"),
+                                   ("q", "Quantum, rebuilt pipeline", r"\rrQMax{} AUC")):
+        # hardware-run values (scHw*, except the sample count) are not rerun stages
+        keys = [k for k in a if re.match("[a-z]+", k).group() == prefix and not (k.startswith("scHw") and k != "scHwN")]
+        changed = [k for k in keys if a[k] != b[k]]
+        last = sum(one_step(a[k], b[k]) for k in changed)
+        counts = [len(keys), len(keys) - len(changed), last, len(changed) - last]
+        total = [t + c for t, c in zip(total, counts)]
+        rows.append(" & ".join([label] + [str(c) for c in counts] + [largest]) + r" \\")
+    head = [r"\begin{tabular}{lrrrrr}", r"\toprule",
+            r"Stage group & Numbers & Same & Last digit & Different & Largest change \\", r"\midrule"]
+    tail = [r"\midrule", " & ".join(["Total"] + [str(t) for t in total]) + r" & \\", r"\bottomrule", r"\end{tabular}"]
+    with open(os.path.join(REPO, "paper", "tab_rerun.tex"), "w") as f:
+        f.write("\n".join(head + rows + tail) + "\n")
+
+
 def main() -> None:
     # ---------------------------------------------------------------- data audit
     from common import deduplicate_flows, stratified_split  # noqa: E402
@@ -655,6 +683,7 @@ def main() -> None:
     macro("sixtyNegMax", int(_w.neg_seeds), "{}")
     macro("sixtyNegMaxSet", {"UNSW_orig": "UNSW-NB15", "NF_UNSW": "NF-UNSW", "NF_CIC18": "NF-CIC18", "NF_TON": "NF-ToN-IoT"}[_w.dataset], "{}")
     macro("sixtyNegMin", int(e60.neg_seeds.min()), "{}")
+    rerun_table()
     rr = json.load(open(os.path.join(REPO, "reproduction", "rerun_comparison.json")))
     for _name, _key in (("rrQMax", "quantum_max_auc_change"), ("rrNfMax", "netflow_max_auc_change"),
                         ("rrMedMax", "median_change_max"), ("rrTuneDiff", "tuning_table_diff_between_two_second_platform_runs"),
