@@ -563,7 +563,7 @@ def main() -> None:
             f"{r['recall_q25']:.3f}--{r['recall_q75']:.3f}",
             f"{r['false_alerts_per_million_flows_median']:,.0f}",
         ])
-    write("tab_direction6_qkd.tex", booktabs(["Model", "Recall median", "Recall IQR", "False alerts / 1M windows"], rows, "lrrr"))
+    write("tab_direction6_qkd.tex", booktabs(["Model", "Recall median", "Recall IQR", "False alerts / 1M benign windows"], rows, "lrrr"))
 
 
     # ================= quantum-advantage extension tables (qadv) =================
