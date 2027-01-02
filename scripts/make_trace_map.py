@@ -129,7 +129,6 @@ def main():
             f"- {len(have)} tables and figures are listed; {len(gaps)} are not fully covered by a one-command runner: " + ", ".join(f"`{g}`" for g in gaps) + ".",
             "- Numbers written only in the running text are not listed here; find the macro name in `paper/paper.tex`",
             "  and search for it in `scripts/`.",
-            "- `data/netflow_v3_reports/*.json` has no generating script in the repository.",
             "- The CTU-13, CIC-IDS2017, QKD and NetFlow results need raw or private data that is not in the repository.", ""]
     open("paper/TRACE_MAP.md", "w").write("\n".join(out))
     print(len(have), "rows;", len(gaps), "without runner:", gaps)

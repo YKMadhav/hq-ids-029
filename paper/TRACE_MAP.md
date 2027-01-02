@@ -101,5 +101,4 @@ All tables are written by `scripts/generate_paper_numbers.py` (with `scratch_num
 - 52 tables and figures are listed; 11 are not fully covered by a one-command runner: `tab:grp`, `tab:tmp`, `tab:qkdreal`, `tab:qstate`, `tab:hs`, `tab:scdedup`, `tab:testbed`, `tab:ctu13`, `tab:ctu13operational`, `tab:d6qkd`, `tab:multi`.
 - Numbers written only in the running text are not listed here; find the macro name in `paper/paper.tex`
   and search for it in `scripts/`.
-- `data/netflow_v3_reports/*.json` has no generating script in the repository.
 - The CTU-13, CIC-IDS2017, QKD and NetFlow results need raw or private data that is not in the repository.
