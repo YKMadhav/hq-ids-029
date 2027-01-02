@@ -1,5 +1,7 @@
 # Quantum-advantage search for UC-029 (UNSW-NB15, de-duplicated) - findings
 
+> **Dated record, do not cite numbers from here.** Written by 2026-12-02. Many result files in this folder were replaced afterwards by reruns (2026-12-20 and 21), so figures below can differ from them. Current numbers are in `paper/paper.tex`.
+
 Scope: exact classical simulation, 4-8 qubits, UNSW-NB15 training CSV de-duplicated. Code in `qadv/`, raw results in `results/qadv/`.
 Hyperparameter grids were chosen with knowledge of the evaluation families, so every "best of grid" number is optimistic - for quantum and classical detectors alike.
 

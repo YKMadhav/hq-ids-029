@@ -101,6 +101,8 @@ scenarios with no attack test rows (24 observations). These are not pooled
 estimates; the two threshold methods share calibration/test data. Flow
 detectors report flow-level FPR, while grouped-edge FPR is per edge-window.
 
+In this table the medians and ranges pool both threshold methods (seed 42).
+
 | protocol | detector | median realized FPR (range) | median recall (range, scorable scenarios) |
 |---|---|---:|---:|
 | future-time | benign transition 1-NN | 3.131% (0.992–14.286%) | 12.471% (2.134–100%) |

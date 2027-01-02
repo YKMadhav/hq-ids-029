@@ -66,7 +66,9 @@ an observed test FPR above the nominal target and does not claim a cause.
 |---:|---:|---:|---:|---:|---:|
 | 0.01% | 2 | 0 / 2 | 0.0000% | 0.00% | 0.0000% (0.0000–0.0000%) |
 | 0.1% | 10 | 6 / 10 | 0.4458% | 39.29% | 0.4665% (0.1840–0.7846%) |
-| 1% | 13 | 7 / 13 | 1.1417% | 91.47% | 2.8120% (1.3503–4.5386%) |
+| 1% | 13 | 7 / 13 | 1.0969% | 92.26% | 3.1395% (1.3469–5.1863%) |
+
+The 1% row was corrected on 2027-01-02 to match `benchmark/results/uc029_algorithm_followup/a_b_fixed_fpr.csv` and `a_b_summary.json` (it read 1.1417%, 91.47% and 2.8120%, 1.3503–4.5386%). Why it differed is not established.
 
 The narrow nominal targets are unresolvable in 11 captures at 0.01% and 3
 captures at 0.1%, owing to too few Normal calibration rows. The observed
