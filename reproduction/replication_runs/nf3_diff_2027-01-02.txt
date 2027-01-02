@@ -1,0 +1,16 @@
+== NF-UNSW-NB15-v3
+rows: paper 85,542  new 85,542
+rows that differ at the same position: 254
+   column SRC_TO_DST_SECOND_BYTES: 88 cells differ, 88 of them are the same number written differently
+   column DST_TO_SRC_SECOND_BYTES: 166 cells differ, 166 of them are the same number written differently
+rows only in the paper file: 254   only in the new file: 254
+pool counts: same
+Attack counts: same
+== NF-BoT-IoT-v3
+rows: paper 52,961  new 52,961
+rows that differ at the same position: 114
+   column SRC_TO_DST_SECOND_BYTES: 53 cells differ, 53 of them are the same number written differently
+   column DST_TO_SRC_SECOND_BYTES: 62 cells differ, 62 of them are the same number written differently
+rows only in the paper file: 114   only in the new file: 114
+pool counts: same
+Attack counts: same
