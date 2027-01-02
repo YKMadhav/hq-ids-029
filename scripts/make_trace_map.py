@@ -50,7 +50,7 @@ ROWS = {
   ("tab:xevasion", [C + "netflow_dir/evasion.csv"], ["classical/netflow_directions.py"], ""),
  ],
  "NetFlow v3 benchmark and hardware": [
-  ("tab:scdedup", ["data/netflow_v3_reports/*.json"], [], "NOT ESTABLISHED: no script in the repository writes these reports"),
+  ("tab:scdedup", ["data/netflow_v3_reports/*.json"], ["data_prep/make_v3_samples.py"], "run through datasets/prepare.py or alone; needs the raw UQ files; check with data_prep/check_v3_reports.py"),
   ("tab:scloso", [BR + "v3_invariant.csv"], ["benchmark/run_invariant3.py"], ""),
   ("tab:scgap", [BR + "v3_gap.csv"], ["benchmark/run_gap3.py"], "99 10"),
   ("tab:schw", ["quantum/hw_package/results/*_200pc.json"], ["quantum/hw_package/run_ibm.py", "quantum/hw_package/analyze.py"], "ideal/noisy rerunnable; hardware file is the one IBM run"),

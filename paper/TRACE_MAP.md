@@ -61,7 +61,7 @@ All tables are written by `scripts/generate_paper_numbers.py` (with `scratch_num
 
 | Paper | Result files | Script | Runner | Command or note |
 |---|---|---|---|---|
-| `tab:scdedup` | `data/netflow_v3_reports/*.json` | - | none | NOT ESTABLISHED: no script in the repository writes these reports |
+| `tab:scdedup` | `data/netflow_v3_reports/*.json` | `data_prep/make_v3_samples.py` | none | run through datasets/prepare.py or alone; needs the raw UQ files; check with data_prep/check_v3_reports.py |
 | `tab:scloso` | `benchmark/results/v3_invariant.csv` | `benchmark/run_invariant3.py` | run_all.py |  |
 | `tab:scgap` | `benchmark/results/v3_gap.csv` | `benchmark/run_gap3.py` | run_all.py | 99 10 |
 | `tab:schw` | `quantum/hw_package/results/*_200pc.json` | `quantum/hw_package/run_ibm.py`<br>`quantum/hw_package/analyze.py` | run_all.py | ideal/noisy rerunnable; hardware file is the one IBM run |
