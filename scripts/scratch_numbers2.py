@@ -55,10 +55,14 @@ def add(macro, write, booktabs):
     hg = tv[(tv.model == "histgb") & (tv.setting == "default") & (tv.protocol == "B_official")].acc.iloc[0]
     assert ev.loc["stacking", "accB"] > hg, "stacking wording in paper.tex no longer matches"
     macro("xStackOff", 100 * ev.loc["stacking", "accB"], "{:.2f}"); macro("xHgbOff", 100 * hg, "{:.2f}")
+    xr, sv = ev.loc["xgb", "acc"], ev.loc["voting_soft", "acc"]
+    assert sv > xr > ev.loc["histgb", "acc"], "soft-voting wording in paper.tex no longer matches"
+    macro("xSoftRnd", 100 * sv, "{:.1f}"); macro("xXgbRnd", 100 * xr, "{:.1f}")
     full = json.load(open(os.path.join(REPO, "results/official_heldout_summary_official_30k.json")))["partitions"]
     dd = json.load(open(os.path.join(REPO, "results/official_heldout_summary_official_30k_dedup_test.json")))
     rep = full["test_rows_final"] - dd["partitions"]["test_rows_final"]
     macro("testDupRows", rep, "{:,d}"); macro("testDupPct", 100 * rep / full["test_rows_final"], "{:.1f}"); macro("testDedupN", dd["partitions"]["test_rows_final"], "{:,d}")
+    macro("offTestRawPct", 100 * dd["partitions"]["official_test_attack_rate"], "{:.1f}")
     ac = {m: v["accuracy"]["mean"] for m, v in dd["models"].items()}
     assert ac["HybridQNN"] < min(ac["XGBoost"], ac["ClassicalMLP"], ac["QNN_Bypassed"], ac["QNN_Frozen"]), "de-duplicated-test wording no longer matches"
     macro("tdByp", 100 * ac["QNN_Bypassed"], "{:.2f}"); macro("tdFrz", 100 * ac["QNN_Frozen"], "{:.2f}")
@@ -128,6 +132,7 @@ def add(macro, write, booktabs):
           "multisource_zscore": "Two source datasets, $z$-score", "fewlabel_100": "100 labelled target flows", "fewlabel_1000": "1,000 labelled target flows"}
     write("tab_xtransfer.tex", booktabs(["Method", "Logistic reg.", "XGBoost"], [[vn[v], f3(tp.loc[v, "logreg"]), f3(tp.loc[v, "xgb"])] for v in vn if v in tp.index], "lrr"))
     macro("xTfRaw", tp.loc["raw", "xgb"], "{:.2f}"); macro("xTfZ", tp.loc["zscore", "xgb"], "{:.2f}")
+    macro("xTfBest", tp.loc[["zscore", "quantile", "coral", "shape", "multisource_zscore"], "xgb"].max(), "{:.2f}")
     macro("xTfFewA", tp.loc["fewlabel_100", "xgb"], "{:.2f}"); macro("xTfFewB", tp.loc["fewlabel_1000", "xgb"], "{:.2f}")
     # ---------------- calibration ----------------
     cs = R("classical/calib/calibration_summary.csv")

@@ -1,9 +1,9 @@
 # Building the manuscript
 
 `paper.tex` uses the IEEE conference class when `IEEEtran.cls` is installed and
-falls back to a plain two-column article otherwise. On 2027-01-02 the fallback build had 21 pages and no
-undefined references. The IEEE build was not repeated on that date; it was 18 pages on 2026-12-28, above the
-usual 6-8 page conference limit. To produce the IEEE version, install
+falls back to a plain two-column article otherwise. On 2027-01-02 the committed `paper.pdf` was an IEEE-mode build of
+21 pages, above the usual 6-8 page conference limit, and a fallback build had 22 pages with no undefined
+references. To produce the IEEE version, install
 MacTeX/TeX Live (or `texlive-publishers` on Debian-based systems), then run
 `cd paper && latexmk -pdf paper.tex`. The `\fit` helper uses `graphicx` to
 shrink only tables that exceed their available width; no extra table package is
