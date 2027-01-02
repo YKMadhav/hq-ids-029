@@ -15,7 +15,7 @@ Direction 1 (cross-dataset novelty) was run on four NetFlow-v3 sources: `benchma
 ## Status update 2026-12-12 (b)
 Source-invariant features (feature dropping, benign-referenced normalisation, gradient-reversal adversary) were tested: `benchmark/INVARIANT_V3_RESULTS.md`. None improved zero-shot transfer; the source stayed readable (95-100%) in every representation. Still open: stronger adversaries or more source domains, and a held-out source outside these four.
 
-## Direction 2 status: CTU-13 blocked on licensing/provenance
+## Direction 2 status: CTU-13 (licence confirmed; later run on all 13 scenarios, see `research/CTU13_OPERATIONAL_RESULTS.md`)
 
 **License confirmed, 2026-12-27: Scenario 1 (Botnet-42) downloaded and benchmarked.**
 The publisher overview explicitly states CTU-13 is released under CC-BY 2.0.

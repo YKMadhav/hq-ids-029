@@ -4,7 +4,7 @@ One command (`run_everything.py`) reruns the rebuilt-pipeline stages from the ra
 
 ## 0. Read this first
 
-* **It will not give the paper's exact numbers for everything.** The NetFlow samples are drawn again from your full files. The v3 samples and the new v2 samples should be identical to the paper's (the sampler is deterministic and `datasets/prepare.py` tells you), but the three older v2 samples cannot be reproduced, so the classical NetFlow and quantum numbers will move by sampling variation. See `datasets/README.md`, section 2.
+* **It will not give the paper's exact numbers for everything.** The NetFlow samples are drawn again from your full files. The v3 and new v2 samples may not be byte-identical to the paper's (a v3 check matched the counts of all four files but the bytes of only two; `datasets/prepare.py` tells you), and the three older v2 samples cannot be reproduced, so the classical NetFlow and quantum numbers will move by sampling variation. See `datasets/README.md`, section 2.
 * It takes about **14 hours** on a 2-core laptop (estimate, not measured; more cores do not speed it up much). Put the Mac on power. The script uses `caffeinate` so the Mac does not sleep.
 * It overwrites the tracked result files in this clone. **Do not `git commit`.** To restore the paper's files: `git checkout -- classical benchmark/results quantum/results quantum/hw_package results paper`.
 * It never asks for a key or password. Do not type any. The IBM part is not run.

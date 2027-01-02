@@ -1,5 +1,7 @@
 # Next steps (for review; nothing large starts before approval)
 
+> **Historical.** Proposals written before the CTU-13 work; several have since been done.
+
 | Rank | Step | Value | Complexity | Compute | Data available | Paper relevance |
 |---|---|---|---|---|---|---|
 | 1 | Time-ordered splits, intervals, alert counts (E1, E2) | high | low | hours, CPU | yes | high |

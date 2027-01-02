@@ -1,4 +1,4 @@
-> **Historical snapshot.** Preparation notes written before the 2026-12-26 corrections. Current numbers and their limits are in `paper/paper.tex`.
+> Preparation notes, last revised 2027-01-02. `paper/paper.tex` is the authoritative account, with limits.
 
 # Presentation prep: story and likely questions
 

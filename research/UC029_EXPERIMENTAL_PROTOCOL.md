@@ -1,5 +1,7 @@
 # Experimental protocol (proposed; not yet run)
 
+> **Historical proposal.** "Not yet run" describes the date it was written.
+
 Commit this, with any changes, before the first run.
 
 - **Splits:** train and calibrate on earlier time, test on later; leave-family-out and leave-scenario-out. A random row split is never called zero-day.

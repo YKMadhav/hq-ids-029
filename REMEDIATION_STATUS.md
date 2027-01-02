@@ -1,5 +1,7 @@
 # Remediation status: evaluation boundary audit
 
+> **Historical status record.** For the present state see `README.md`.
+
 An audit found that the former `classical/tune.py` pooled official UNSW-NB15
 training and testing rows before selecting hyperparameters. This is a status
 record, not a new result report.

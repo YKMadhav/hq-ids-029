@@ -13,27 +13,29 @@ Scripts: `bcommon3.py`, `run_novelty3.py` (stages `e1`, `nov`). Data: v3 samples
 | temporal_only | 0.7615 | 0.9339 |
 | attack_only | 0.9967 | 1.0000 |
 | DoS_only | 0.9998 | 1.0000 |
+The within-source column was regenerated on 2027-01-02 from the results of the 2026-12-31 rerun, which removed a train/test overlap in that arm.
+
 ## Per-pair AUC (mean of 3 seeds), family F held out of training, tested in a different source
 
 | Family | Target | XGB novel k=0 | XGB seen-elsewhere k=0 | XGB within-source | XGB k=5 | XGB k=20 | XGB k=50 | Full k=0 | Classical k=0 | Full k=50 | Classical k=50 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Backdoor | NF3_TON | 0.618 | 0.570 | 0.411 | 0.957 | 0.987 | 0.996 | 0.756 | 0.756 | 0.991 | 0.961 |
+| Backdoor | NF3_TON | 0.618 | 0.570 | 0.412 | 0.957 | 0.987 | 0.996 | 0.756 | 0.756 | 0.991 | 0.961 |
 | Backdoor | NF3_UNSW | 0.139 | 0.373 | 1.000 | 0.899 | 0.997 | 1.000 | 0.491 | 0.571 | 0.965 | 0.961 |
 | BruteForce | NF3_CIC18 | 0.916 | 0.869 | 1.000 | 1.000 | 1.000 | 1.000 | 0.892 | 0.819 | 0.998 | 0.988 |
-| BruteForce | NF3_TON | 0.730 | 0.710 | 0.881 | 0.924 | 0.969 | 0.980 | 0.870 | 0.907 | 0.930 | 0.925 |
+| BruteForce | NF3_TON | 0.730 | 0.710 | 0.877 | 0.924 | 0.969 | 0.980 | 0.870 | 0.907 | 0.930 | 0.925 |
 | DDoS | NF3_BOT | 0.742 | 0.700 | 1.000 | 0.934 | 0.994 | 0.998 | 0.328 | 0.422 | 0.990 | 0.990 |
 | DDoS | NF3_CIC18 | 0.281 | 0.228 | 0.997 | 0.885 | 0.997 | 1.000 | 0.622 | 0.428 | 0.973 | 0.970 |
-| DDoS | NF3_TON | 0.794 | 0.799 | 0.901 | 0.825 | 0.880 | 0.918 | 0.689 | 0.727 | 0.867 | 0.865 |
+| DDoS | NF3_TON | 0.794 | 0.799 | 0.898 | 0.825 | 0.880 | 0.918 | 0.689 | 0.727 | 0.867 | 0.865 |
 | DoS | NF3_BOT | 0.607 | 0.691 | 1.000 | 0.929 | 0.982 | 0.998 | 0.262 | 0.404 | 0.983 | 0.984 |
-| DoS | NF3_CIC18 | 0.801 | 0.814 | 0.859 | 0.973 | 0.997 | 0.999 | 0.653 | 0.506 | 0.983 | 0.868 |
-| DoS | NF3_TON | 0.499 | 0.411 | 0.855 | 0.750 | 0.894 | 0.948 | 0.339 | 0.365 | 0.734 | 0.694 |
+| DoS | NF3_CIC18 | 0.801 | 0.814 | 0.855 | 0.973 | 0.997 | 0.999 | 0.653 | 0.506 | 0.983 | 0.868 |
+| DoS | NF3_TON | 0.499 | 0.411 | 0.850 | 0.750 | 0.894 | 0.948 | 0.339 | 0.365 | 0.734 | 0.694 |
 | DoS | NF3_UNSW | 0.385 | 0.400 | 1.000 | 0.848 | 0.996 | 1.000 | 0.489 | 0.616 | 0.968 | 0.960 |
-| Recon | NF3_BOT | 0.819 | 0.871 | 0.988 | 0.904 | 0.946 | 0.975 | 0.835 | 0.762 | 0.945 | 0.950 |
-| Recon | NF3_TON | 0.699 | 0.740 | 0.518 | 0.851 | 0.906 | 0.932 | 0.728 | 0.738 | 0.882 | 0.842 |
+| Recon | NF3_BOT | 0.819 | 0.871 | 0.987 | 0.904 | 0.946 | 0.975 | 0.835 | 0.762 | 0.945 | 0.950 |
+| Recon | NF3_TON | 0.699 | 0.740 | 0.517 | 0.851 | 0.906 | 0.932 | 0.728 | 0.738 | 0.882 | 0.842 |
 | Recon | NF3_UNSW | 0.411 | 0.398 | 1.000 | 0.965 | 0.998 | 1.000 | 0.419 | 0.599 | 0.995 | 0.985 |
-| Web | NF3_CIC18 | 0.577 | 0.552 | 0.783 | 0.717 | 0.917 | 0.986 | 0.544 | 0.566 | 0.886 | 0.850 |
-| Web | NF3_TON | 0.712 | 0.712 | 0.720 | 0.758 | 0.804 | 0.907 | 0.658 | 0.665 | 0.766 | 0.772 |
-| **Mean** |  | **0.608** | **0.615** | **0.869** | **0.882** | **0.954** | **0.977** | **0.598** | **0.616** | **0.929** | **0.910** |
+| Web | NF3_CIC18 | 0.577 | 0.552 | 0.780 | 0.717 | 0.917 | 0.986 | 0.544 | 0.566 | 0.886 | 0.850 |
+| Web | NF3_TON | 0.712 | 0.712 | 0.719 | 0.758 | 0.804 | 0.907 | 0.658 | 0.665 | 0.766 | 0.772 |
+| **Mean** |  | **0.608** | **0.615** | **0.868** | **0.882** | **0.954** | **0.977** | **0.598** | **0.616** | **0.929** | **0.910** |
 ## Paired tests over the 16 (family, target) pairs (Wilcoxon, Holm over these 5 tests)
 
 | A - B | Mean AUC diff | A wins | Raw p | Holm p |
@@ -56,12 +58,12 @@ Scripts: `bcommon3.py`, `run_novelty3.py` (stages `e1`, `nov`). Data: v3 samples
 1. Source identity is readable from benign flows alone (99.6%), with or without the 8 temporal features. The temporal features alone give 76.1%, well below the 99.6% of the other 39 features, so they add no separation beyond them.
 2. Removing family F from training changes nothing measurable: XGBoost's zero-shot AUC is 0.608 when F is removed and 0.615 when F stays in the other sources' training data (p = 0.74). So the zero-shot failure is source shift, not novelty. A family that is seen elsewhere is still missed in a new network. A non-significant test on 16 pairs cannot exclude a small novelty effect.
 3. 5 of 16 pairs are below chance zero-shot, for example Backdoor to UNSW (0.14) and DDoS to CIC18 (0.28), which means a confident wrong direction.
-4. A within-source detector that has never seen F reaches 0.869 on average, so most of the gap to a few-shot detector is the missing source, not the missing family.
+4. A within-source detector that has never seen F reaches 0.868 on average, so most of the gap to a few-shot detector is the missing source, not the missing family.
 5. Few labelled target flows fix most of it: XGBoost reaches 0.882 at 5+5 shots, 0.954 at 20+20 and 0.977 at 50+50.
 6. XGBoost beats both hybrids at k=50 in 16/16 pairs (+0.049 over Full, +0.067 over the matched classical layer; Holm p = 0.0002). The Full hybrid is ahead of the parameter-matched classical layer at k=50 (+0.018 AUC, 12/16 pairs, raw p = 0.0063, Holm p = 0.019). That difference is small, and it comes from 8 epochs, one 4-qubit design, 3 seeds and 16 pairs that share sources, so I do not claim an advantage; `GAP_V3_RESULTS.md` (10 seeds) puts the matched-layer gap at +0.0087 with a seed-level interval that includes zero. At k=0 the two are indistinguishable (-0.017, 4/16 wins, Holm p = 0.60).
 
 ## Agreement with the paper
-Macros `\scSrcAll`, `\scSrcNoT`, `\scSrcTemp` (99.6, 99.6, 76.1), `\scNovRem`/`\scNovKept`/`\scNovWithin`/`\scNovP` (0.608, 0.615, 0.869, 0.74), `\scNovBelow` (5 of 16), `\scShotFive`/`Twenty`/`Fifty` (0.882, 0.954, 0.977), `\scFprLo`/`Hi` (5.4%, 5.6%) and `\scXgbMinusFull`/`Cls` (+0.049, +0.067) agree with this report. The paper says XGBoost "wins on 16 of 16 pairs" (`\scXgbWins`), which agrees with finding 6. The paper does not report the Full-minus-matched-classical test at k=0 or k=50 for this 3-seed run; for the 10-seed run see `GAP_V3_RESULTS.md`. No disagreement.
+Macros `\scSrcAll`, `\scSrcNoT`, `\scSrcTemp` (99.6, 99.6, 76.1), `\scNovRem`/`\scNovKept`/`\scNovWithin`/`\scNovP` (0.608, 0.615, 0.868, 0.74), `\scNovBelow` (5 of 16), `\scShotFive`/`Twenty`/`Fifty` (0.882, 0.954, 0.977), `\scFprLo`/`Hi` (5.4%, 5.6%) and `\scXgbMinusFull`/`Cls` (+0.049, +0.067) agree with this report. The paper says XGBoost "wins on 16 of 16 pairs" (`\scXgbWins`), which agrees with finding 6. The paper does not report the Full-minus-matched-classical test at k=0 or k=50 for this 3-seed run; for the 10-seed run see `GAP_V3_RESULTS.md`. No disagreement.
 
 ## Caveats
 

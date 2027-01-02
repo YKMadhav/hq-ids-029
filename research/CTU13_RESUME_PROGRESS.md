@@ -1,5 +1,7 @@
 # CTU-13 multi-scenario resume progress
 
+> **Historical checkpoint.** The work described here is now on `main`; the branch and commit names are past ones.
+
 Updated: 2026-12-28. Current work is on `ctu13-protocol-doc`. The validated
 protocol implementation and fixes are committed through `9afd7b3`.
 

@@ -1,4 +1,6 @@
 # Classical-from-scratch baseline (branch `classical-from-scratch`)
+
+> **Historical.** First classical baseline; the branch named above has since been merged. Current numbers are in `paper/paper.tex`.
 Run: `python3 -I classical/run_pipeline.py DATA_DIR classical/results` (3 seeds; outputs `results_all.csv`, `results_summary.csv`, `data_audit.json`).
 
 Data: full official UNSW-NB15 train (175,341) + test (82,332) pooled = 257,673 flows; CIC-IDS2017 subsample (56,661) for zero-shot only.
