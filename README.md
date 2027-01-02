@@ -12,6 +12,7 @@ deployable detector: false-positive rates are high.
 |---|---|
 | Manuscript (the authoritative account, with limits) | `paper/paper.tex` |
 | Numbers in the manuscript | `results/PAPER_NUMBERS.json`, `paper/generated_numbers.tex` (made by `scripts/generate_paper_numbers.py`; some reproducibility figures are filled in by hand in `reproduction/rerun_comparison.json`) |
+| Which file and script each table and figure comes from | `paper/TRACE_MAP.md` |
 | How to rerun | `REPRODUCE.md`, `RUN_ON_MAC.md`, `datasets/README.md` |
 | Reruns on other machines and audits | `reproduction/` |
 | Historical, do not cite | `PROJECT_FINAL_REPORT.md`, `EXECUTION_LOG.md`, `SCIENTIFIC_STATUS.md`, `archive/` |
