@@ -1,0 +1,50 @@
+== NF-UNSW-NB15-v3
+   file_rows          same
+   full_counts        same
+   dedup_counts       same
+   conflicts_dropped  same
+   balanced_rows      same
+   realistic_rows     same
+   kept_balanced      same
+   kept_realistic     same
+   feature_columns    same
+   sample SHA-256     DIFFERENT
+== NF-ToN-IoT-v3
+   file_rows          same
+   full_counts        same
+   dedup_counts       same
+   conflicts_dropped  same
+   balanced_rows      same
+   realistic_rows     same
+   kept_balanced      same
+   kept_realistic     same
+   feature_columns    same
+   sample SHA-256     same
+== NF-BoT-IoT-v3
+   file_rows          same
+   full_counts        same
+   dedup_counts       same
+   conflicts_dropped  same
+   balanced_rows      same
+   realistic_rows     same
+   kept_balanced      same
+   kept_realistic     same
+   feature_columns    same
+   sample SHA-256     DIFFERENT
+== NF-CICIDS2018-v3
+   file_rows          same
+   full_counts        same
+   dedup_counts       same
+   conflicts_dropped  same
+   balanced_rows      same
+   realistic_rows     same
+   kept_balanced      same
+   kept_realistic     same
+   feature_columns    same
+   sample SHA-256     same
+== column types across chunks
+   NF-BoT-IoT-v3.csv: all columns keep one type
+   NF-CICIDS2018-v3.csv: all columns keep one type
+   NF-ToN-IoT-v3.csv: all columns keep one type
+   NF-UNSW-NB15-v3.csv: all columns keep one type
+RESULT: 2 item(s) differ or were not checked

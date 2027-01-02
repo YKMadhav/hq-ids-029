@@ -44,7 +44,7 @@ Rows are data rows without the header. `n/a` means the file was not available wh
 
 - `nf2_legacy` (3 files): **no.** The first sampler was not preserved; only the hashes identify these files.
 - `nf2` (3 files): the sampler is in `datasets/prepare.py`, but a run on a second machine did **not** return the same files. For UNSW v2, 29 of 68,721 rows differed (swapped Fuzzers rows, 0.04 percent); that regenerated file has SHA-256 `5ee58b551e77...` and is not a paper input. The ToN-IoT results moved as well. Use the exact files for reproduction.
-- `nf3` (4 files): made by `data_prep/make_v3_samples.py` on the author's machine. Bit-exact regeneration has not been tested.
+- `nf3` (4 files): made by `data_prep/make_v3_samples.py` on the author's machine. A rerun on Kaggle (2027-01-02, `reproduction/replication_runs/nf3_check_2027-01-02.txt`) matched the report counts of all four files. The ToN-IoT and CICIDS2018 samples were byte-identical to the paper's; the UNSW-NB15 and BoT-IoT samples were not (a few hundred bytes or less apart in size). The cause is not established, and the origin of the raw copies used on Kaggle was not verified. Use the exact files for reproduction.
 - `classical_raw` (5 files): copies of public downloads (UNSW-NB15, ToN-IoT, CIC-IDS2017); the CIC-IDS2017 file is the paper's own sample, made by `scripts/make_cic2017_sample.py`.
 
 ## Sources and licences
